@@ -1,36 +1,9 @@
 /** @type {import('next').NextConfig} */
-
-const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "storage.googleapis.com",
-      },
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com",
-      },
-      {
-        protocol: "http",
-        hostname: "localhost",
-      },
-      {
-        protocol: "http",
-        hostname: "api-rwikistat.usk.ac.id",
-      },
-      {
-        protocol: "http",
-        hostname: "rwikistat.my.id",
-      },
-      {
-        protocol: "http",
-        hostname: "backend.rwikistat.my.id",
-      },
-    ],
-  },
-
-  turbopack: {},
+module.exports = {
+  outputFileTracingRoot: __dirname,
+  experimental: { cpus: 2 },
+  images: { remotePatterns: [
+    { protocol: "http", hostname: new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080").hostname },
+    { protocol: "http", hostname: "127.0.0.1" },
+  ] },
 };
-
-module.exports = nextConfig;

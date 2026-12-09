@@ -1,6 +1,9 @@
-import { Redirect } from "expo-router";
-import React from "react";
+import React from 'react';
+import { Redirect } from 'expo-router';
+import { useAuth } from '@/context/authContext';
 
 export default function App() {
-  return <Redirect href="/onBoarding" />;
+  const { user, initializing } = useAuth();
+  if (initializing) return null;
+  return <Redirect href={user ? '/main/Materi' : '/onBoarding'}/>;
 }

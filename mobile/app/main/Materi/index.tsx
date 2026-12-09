@@ -1,148 +1,53 @@
-import React, { useEffect, useCallback, useState } from "react";
-import {
-  ScrollView,
-  Text,
-  View,
-  TouchableOpacity,
-  RefreshControl,
-  StatusBar,
-  TextInput,
-  Image,
-  useColorScheme,
-} from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-import { Stack, useRouter } from "expo-router";
-import { useAuth } from "@/context/authContext";
-import { FontAwesome } from "@expo/vector-icons";
-import config from "@/config";
+import React, { useCallback, useState } from 'react';
+import { Image, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+import { apiFetch } from '@/lib/api';
+import { useAuth } from '@/context/authContext';
+import { useResource } from '@/lib/useResource';
+import { AccountGate, Loading, Notice, Page } from '@/components/ui';
+import type { ModuleEntry } from '@/lib/modules';
 
-const logo = require("../../../assets/images/icon.png");
+const logo = require('../../../assets/images/icon.png');
 
-const Home = () => {
+export default function Materi() {
   const router = useRouter();
-  const { getAccessToken } = useAuth();
-  const [modules, setModules] = useState([]);
-  const [filteredModules, setFilteredModules] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [refreshing, setRefreshing] = useState(false);
-  const scheme = useColorScheme();
-
-  const fetchMateri = useCallback(async () => {
-    const accessToken = await getAccessToken();
-    try {
-      const response = await fetch(`${config.API_URL}/api/modul`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      const data = await response.json();
-
-      const sortedModules = data.sort((a: any, b: any) => {
-        const numA = parseInt(a.data.namaModul.replace(/\D/g, ""), 10);
-        const numB = parseInt(b.data.namaModul.replace(/\D/g, ""), 10);
-        return numA - numB;
-      });
-
-      setModules(sortedModules);
-      setFilteredModules(sortedModules);
-    } catch (error: any) {
-      console.error("Error modul:", error.message);
-    }
-  }, [getAccessToken]);
-
-  useEffect(() => {
-    fetchMateri();
-  }, [fetchMateri]);
-
-  const onRefresh = useCallback(async () => {
-    setRefreshing(true);
-    try {
-      await fetchMateri();
-    } finally {
-      setRefreshing(false);
-    }
-  }, [fetchMateri]);
-
-  useEffect(() => {
-    const filtered = modules.filter(
-      (mod: any) =>
-        mod.data.namaModul.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        mod.data.judulModul.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-    setFilteredModules(filtered);
-  }, [searchQuery, modules]);
-
-  return (
-    <>
-      <StatusBar
-        barStyle={scheme === "dark" ? "dark-content" : "dark-content"}
-        backgroundColor="#ffffff"
-        translucent
-      />
-      <Stack.Screen
-        options={{
-          title: "Belajar Statistika",
-          headerStyle: { backgroundColor: "#ffffff" },
-          headerTintColor: "#00726B",
-          headerTitleStyle: { fontFamily: "poppinsSemiBold", fontSize: 20 },
-        }}
-      />
-
-      <View className="flex-1 bg-gray-100">
-        <View className="px-5 pt-4 pb-2 bg-white">
-          <View className="flex-row items-center px-4 py-2 bg-gray-100 border rounded border-primary">
-            <Image source={logo} className="w-8 h-8 rounded-full" />
-            <TextInput
-              placeholder="Cari Modul..."
-              placeholderTextColor="#9CA3AF"
-              value={searchQuery}
-              onChangeText={(text) => setSearchQuery(text)}
-              className="flex-1 ml-4 text-black font-poppins"
-            />
-            {searchQuery ? (
-              <TouchableOpacity onPress={() => setSearchQuery("")}>
-                <FontAwesome name="times" size={20} color="#00726B" />
-              </TouchableOpacity>
-            ) : null}
-          </View>
-        </View>
-
-        <ScrollView
-          className="flex-1 px-5 py-1"
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              colors={["#38B68D"]}
-              tintColor="#38B68D"
-            />
-          }
-        >
-          {filteredModules.map((module: any) => (
-            <TouchableOpacity
-              key={module.id}
-              className="m-3 mb-6 overflow-hidden rounded-xl"
-              onPress={() => {
-                router.push(`/Detail/${module.id}`);
-              }}
-            >
-              <LinearGradient colors={["#38B68D", "#01736C"]}>
-                <View className="flex flex-col items-start justify-end h-40 pb-6 mx-5">
-                  <Text className="text-2xl mt-8 text-[#fff] font-poppinsBold">
-                    {module.data.namaModul}
-                  </Text>
-                  <Text className="font-normal text-lg text-[#fff] font-poppins">
-                    {module.data.judulModul}
-                  </Text>
-                </View>
-              </LinearGradient>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
-      </View>
-    </>
+  const { user } = useAuth();
+  const [query, setQuery] = useState('');
+  const modules = useResource(useCallback(async () => {
+    const entries: ModuleEntry[] = await (await apiFetch('/api/modul')).json();
+    return entries.filter(entry => !entry.data.deleting);
+  }, []), !!user, user?.uid);
+  const needle = query.trim().toLowerCase();
+  const visible = (modules.data || []).filter(({ data }) =>
+    (data.namaModul + ' ' + data.judulModul).toLowerCase().includes(needle)
   );
-};
 
-export default Home;
+  return <Page title="Belajar Statistika" refreshControl={user ? <RefreshControl refreshing={modules.loading} onRefresh={() => void modules.reload()} tintColor="#38B68D"/> : undefined}>
+    <AccountGate>
+      <View style={styles.search}>
+        <Image source={logo} style={styles.logo} accessibilityIgnoresInvertColors/>
+        <TextInput style={styles.input} accessibilityLabel="Cari modul" placeholder="Cari Modul..." value={query} onChangeText={setQuery}/>
+      </View>
+      <Notice error message={modules.error} retry={() => void modules.reload()}/>
+      {modules.loading && !modules.data && <Loading label="Memuat modul…"/>}
+      {!modules.loading && !modules.error && visible.length === 0 && <Notice message="Modul tidak ditemukan."/>}
+      {visible.map(({ id, data }) => <Pressable key={id} accessibilityRole="button" style={styles.card} onPress={() => router.push({ pathname: '/Detail/[moduleId]', params: { moduleId: id } })}>
+        <LinearGradient style={styles.cardFill} colors={['#38B68D', '#01736C']}>
+          <Text style={styles.chapter}>{data.namaModul}</Text>
+          <Text style={styles.title}>{data.judulModul}</Text>
+        </LinearGradient>
+      </Pressable>)}
+    </AccountGate>
+  </Page>;
+}
+
+const styles = StyleSheet.create({
+  search: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#f3f4f6', borderColor: '#00726B', borderWidth: 1, borderRadius: 6 },
+  logo: { width: 32, height: 32, borderRadius: 16 },
+  input: { flex: 1, fontFamily: 'poppins', color: '#111827' },
+  card: { borderRadius: 12, overflow: 'hidden', marginHorizontal: 10, marginBottom: 9 },
+  cardFill: { minHeight: 160, justifyContent: 'flex-end', padding: 20 },
+  chapter: { color: 'white', fontFamily: 'poppinsBold', fontSize: 24 },
+  title: { color: 'white', fontFamily: 'poppins', fontSize: 18 },
+});

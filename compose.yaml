@@ -1,0 +1,25 @@
+name: rwikistat-local
+services:
+  firebase:
+    image: rwikistat-firebase-local:dev
+    build: ./infra/firebase
+    init: true
+    stop_grace_period: 40s
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx1024m
+    ports:
+      - "9099:9099"
+      - "127.0.0.1:8090:8090"
+      - "127.0.0.1:9199:9199"
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:4400:4400"
+    volumes:
+      - ./.local/firebase:/state
+    networks: [emulators]
+  r-runtime:
+    image: rwikistat-r-local:dev
+    build: ./backend/runtime
+    profiles: [build]
+    network_mode: none
+networks:
+  emulators:

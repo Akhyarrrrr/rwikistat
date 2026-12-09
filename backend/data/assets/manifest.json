@@ -1,0 +1,1007 @@
+{
+  "version": 1,
+  "references": 91,
+  "assets": {
+    "https://github.com/user-attachments/assets/081512ad-2155-43d0-8852-b7e35d3a6ec3": {
+      "status": "available",
+      "file": "1fc851bcd2f666e09925c06d6442a9e4619e049b70254f17c49d8e23bc15d23b.png",
+      "objectPath": "modules/legacy-assets/1fc851bcd2f666e09925c06d6442a9e4619e049b70254f17c49d8e23bc15d23b.png",
+      "contentType": "image/png",
+      "bytes": 25511,
+      "sha256": "a3df07f0098853105042f14f0149b54155a35d39f78c2be0fb6262c4c09e475e",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/0b5a7d9f-774f-41b4-bcb8-18bae00b0c92": {
+      "status": "available",
+      "file": "b4d0f37db4816c2a89ed538417e579c6889cf85c6b445af4343dbb0f4f5c4b44.png",
+      "objectPath": "modules/legacy-assets/b4d0f37db4816c2a89ed538417e579c6889cf85c6b445af4343dbb0f4f5c4b44.png",
+      "contentType": "image/png",
+      "bytes": 379,
+      "sha256": "da26e6af4713c42c69da75fbe1285e5060f551040c283ef26a9c43e6b686d569",
+      "sourceFiles": [
+        "Modul-10.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/0b64106e-e988-455a-bbf5-7462c5d64584": {
+      "status": "available",
+      "file": "f92c8ad2cbf773891aa4d20e1ccb6d997acd47e06f0b30ee9bc3f25e0102d9d3.png",
+      "objectPath": "modules/legacy-assets/f92c8ad2cbf773891aa4d20e1ccb6d997acd47e06f0b30ee9bc3f25e0102d9d3.png",
+      "contentType": "image/png",
+      "bytes": 608011,
+      "sha256": "c89ee8f98f7de7caea17d82401a61a0a046bd5ce77873b48796d7f3808af1d7c",
+      "sourceFiles": [
+        "Modul-1.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/0bdc8d26-b097-40b9-a8ed-9f2a9491353f": {
+      "status": "available",
+      "file": "ea85ce578b13092dc0a9a1ebf02fcae30582473b94ff3db97027fa55750f9115.png",
+      "objectPath": "modules/legacy-assets/ea85ce578b13092dc0a9a1ebf02fcae30582473b94ff3db97027fa55750f9115.png",
+      "contentType": "image/png",
+      "bytes": 1236,
+      "sha256": "fd9302bdbd9f5b7835bf5ab6a1600302c68ca0306c9107a81e089cd3ce6e89d5",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/0c6a04d0-4246-439b-8b2b-a52d0d4e24dc": {
+      "status": "available",
+      "file": "6e966fc5276c822056c66221de40ddaafcac7fa7ffd29bc410eac58c9678b54c.png",
+      "objectPath": "modules/legacy-assets/6e966fc5276c822056c66221de40ddaafcac7fa7ffd29bc410eac58c9678b54c.png",
+      "contentType": "image/png",
+      "bytes": 519,
+      "sha256": "259869de02caafe6079284099d82a1f8873b6b81fbe7e662686f1a0ec330cfc3",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/0f2d2a4d-fcb4-4467-a7e4-cedf61c28329": {
+      "status": "available",
+      "file": "4de96bf43c3fdaefceb0f25d8a89482d8ef2b98a497126672587eb7ffab0333c.png",
+      "objectPath": "modules/legacy-assets/4de96bf43c3fdaefceb0f25d8a89482d8ef2b98a497126672587eb7ffab0333c.png",
+      "contentType": "image/png",
+      "bytes": 1339,
+      "sha256": "099f592b2166cd0765895b91d6bb320c49e60a6447a3f39ba708b5e55b7ca670",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/1497a6ac-480f-41d0-9b8d-1a8b8f77c3b5": {
+      "status": "available",
+      "file": "f6107919056060d3993923ee83ab181aae12fc0a145f2d6225273ba2331fc4c9.png",
+      "objectPath": "modules/legacy-assets/f6107919056060d3993923ee83ab181aae12fc0a145f2d6225273ba2331fc4c9.png",
+      "contentType": "image/png",
+      "bytes": 448,
+      "sha256": "cdc9c78fa5e819f5139f6e020c2adb66dc32fdbc76aaf97d491d70b78832b2a9",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/192a7dbc-4fa7-426c-9389-faca9ef6688b": {
+      "status": "available",
+      "file": "651baa170f98cb183bc3bc8afd1814d4bd21f1bb222e319e5d97a1acff7981e6.png",
+      "objectPath": "modules/legacy-assets/651baa170f98cb183bc3bc8afd1814d4bd21f1bb222e319e5d97a1acff7981e6.png",
+      "contentType": "image/png",
+      "bytes": 667,
+      "sha256": "2a9892559868b31069cc257b4cd5af97cb649ce34fc695bcafb8934497ee8012",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/19e0f079-8367-4b16-9adb-7d810853ae36": {
+      "status": "available",
+      "file": "70915c3d6b0c57698655bfb60769c5f29bf954c7203b577bdabc56477985ae58.png",
+      "objectPath": "modules/legacy-assets/70915c3d6b0c57698655bfb60769c5f29bf954c7203b577bdabc56477985ae58.png",
+      "contentType": "image/png",
+      "bytes": 1918,
+      "sha256": "7066002c171b23bc4bb1987c4b8f28c354b4e67b16d5f74c13ead652dd155277",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/1c29082e-b67f-481f-a637-0060adb518ee": {
+      "status": "available",
+      "file": "b51d601941b21bdf822af1e06526081965b0856a633e4510fb6f10fe4cd5b2b4.png",
+      "objectPath": "modules/legacy-assets/b51d601941b21bdf822af1e06526081965b0856a633e4510fb6f10fe4cd5b2b4.png",
+      "contentType": "image/png",
+      "bytes": 1240,
+      "sha256": "2e167701770d46d0bc51b008965e2fed3aa18d85988dae5a5b7ab9888dd6a26b",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/1d679768-4d87-4b92-8c94-331d04ea64f9": {
+      "status": "available",
+      "file": "a4a143a3d7569e66f1447aa6a9bb839b3e8a8782eb745de99f7c502831426d83.png",
+      "objectPath": "modules/legacy-assets/a4a143a3d7569e66f1447aa6a9bb839b3e8a8782eb745de99f7c502831426d83.png",
+      "contentType": "image/png",
+      "bytes": 27969,
+      "sha256": "447733890a029d5cbca5115fef68dbdf3490bbb06e77a03c07cff68c99b96a31",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/1e4977e3-6203-4f32-8e60-d15d1dbc161d": {
+      "status": "available",
+      "file": "10e01ad08680d78b7d8564058648fccf4f5df9e3fe5507a7d3b700972399de3b.png",
+      "objectPath": "modules/legacy-assets/10e01ad08680d78b7d8564058648fccf4f5df9e3fe5507a7d3b700972399de3b.png",
+      "contentType": "image/png",
+      "bytes": 17323,
+      "sha256": "ca51212dcbc65380f2f4d10fd8d6f91fea69586602c0d3bf471d0841303752d9",
+      "sourceFiles": [
+        "Modul-3.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/27da170e-babc-4b8f-82b7-5066b221856d": {
+      "status": "available",
+      "file": "a61bd1f41d4fd17e04abbafbd996b7e37b5a8508b813751eb88117a1d79a1fe8.png",
+      "objectPath": "modules/legacy-assets/a61bd1f41d4fd17e04abbafbd996b7e37b5a8508b813751eb88117a1d79a1fe8.png",
+      "contentType": "image/png",
+      "bytes": 956,
+      "sha256": "6967654a813467cf09aee868fb264100c584cab4b0eb5b2a75ce825af4c85dbe",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/28147123-c4f9-4a87-863f-06b2f7a31172": {
+      "status": "available",
+      "file": "fe6bd186e101e91aa451ddac1151f2be99de74d0b84dc75e1480ae92e2162d94.png",
+      "objectPath": "modules/legacy-assets/fe6bd186e101e91aa451ddac1151f2be99de74d0b84dc75e1480ae92e2162d94.png",
+      "contentType": "image/png",
+      "bytes": 1058,
+      "sha256": "bc35d94740011a5adb2ec83fc46ffbc4abaf770ee753671b14af9cedd2d496ef",
+      "sourceFiles": [
+        "Modul-5.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/2821d378-9e8d-4143-b451-3bbbd4f518fb": {
+      "status": "available",
+      "file": "406723c2f22edd058cca9b5f64b678a955983acb870fe69a6426fb94661c20a1.png",
+      "objectPath": "modules/legacy-assets/406723c2f22edd058cca9b5f64b678a955983acb870fe69a6426fb94661c20a1.png",
+      "contentType": "image/png",
+      "bytes": 574,
+      "sha256": "ca3723e3ddb9ba0c9384827d235198ce8cf4e2910e655568fee04c8b27e231eb",
+      "sourceFiles": [
+        "Modul-10.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/29008ba2-f186-46ca-92cb-88f42c160de5": {
+      "status": "available",
+      "file": "100465154ea2ea6670ba25f95f8b927188bd30d19864c4f1310641ab58f38678.png",
+      "objectPath": "modules/legacy-assets/100465154ea2ea6670ba25f95f8b927188bd30d19864c4f1310641ab58f38678.png",
+      "contentType": "image/png",
+      "bytes": 48965,
+      "sha256": "38be1e57a07890ad2d9c51464fffb953b915b56488b5a477ac9e5dc883bb813d",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/2d320242-685a-470f-812d-29c7713e906d": {
+      "status": "available",
+      "file": "94aecc182cda44950b5c2cc37abc376920e47b114cca223883d29d26ccc8125d.png",
+      "objectPath": "modules/legacy-assets/94aecc182cda44950b5c2cc37abc376920e47b114cca223883d29d26ccc8125d.png",
+      "contentType": "image/png",
+      "bytes": 1391,
+      "sha256": "e4022f17d6b58b24d43e8784972f994fa2c019e5ea126791c63494efc52d8fe7",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/2edbeaf7-22ac-4e5e-8f4c-b12640e8a072": {
+      "status": "available",
+      "file": "d46f2a1ec92907eeda3c143006534ad8332ce5fc6fef444675286c46cc69719a.png",
+      "objectPath": "modules/legacy-assets/d46f2a1ec92907eeda3c143006534ad8332ce5fc6fef444675286c46cc69719a.png",
+      "contentType": "image/png",
+      "bytes": 572,
+      "sha256": "86f3a9f55ddf3731741f2a954680fcfb997a715800d2934192de964508ace882",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/3028b0c8-8433-47f0-af01-49c349b3f3c5": {
+      "status": "available",
+      "file": "af92849dc82f0fb358c4837abe06ba4172288ceddaa5a65fcee1e61442c59769.png",
+      "objectPath": "modules/legacy-assets/af92849dc82f0fb358c4837abe06ba4172288ceddaa5a65fcee1e61442c59769.png",
+      "contentType": "image/png",
+      "bytes": 872,
+      "sha256": "dc5d003b4fb7ad07f335426c41e7d868f3be6ce9e1baee1452fe51c226d2fba8",
+      "sourceFiles": [
+        "Modul-5.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/354700c4-5254-442b-8931-c6ba06dd2d09": {
+      "status": "available",
+      "file": "4e92f316a70ce2fde03b91ef13d1c60a5dd789c94c52ffe351d9971658505473.png",
+      "objectPath": "modules/legacy-assets/4e92f316a70ce2fde03b91ef13d1c60a5dd789c94c52ffe351d9971658505473.png",
+      "contentType": "image/png",
+      "bytes": 1075,
+      "sha256": "1487b6a2e5f3a8b3037b2e86c3d4c4bf7b197f447cbf979dd725d51e98bb600e",
+      "sourceFiles": [
+        "Modul-5.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/36c767e9-b7f6-45f8-b31d-2bd6a06f378d": {
+      "status": "available",
+      "file": "7b3e2390fb2604942ebb65f18b9a40df7f7f3221bb1f585092c2928f65f42c4d.png",
+      "objectPath": "modules/legacy-assets/7b3e2390fb2604942ebb65f18b9a40df7f7f3221bb1f585092c2928f65f42c4d.png",
+      "contentType": "image/png",
+      "bytes": 394,
+      "sha256": "8d65193e8639bb536fc0073d4b01c193431ca60ccd805d1947e446b804f37abf",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/3858faa7-286b-48ff-b0a1-6f5e2757f407": {
+      "status": "available",
+      "file": "ce22b33f236cd9285f856752b0b50db000c830c3bf03901d6f0cce4417fa9b13.png",
+      "objectPath": "modules/legacy-assets/ce22b33f236cd9285f856752b0b50db000c830c3bf03901d6f0cce4417fa9b13.png",
+      "contentType": "image/png",
+      "bytes": 819,
+      "sha256": "dd0bfcb5a803972bc86b3f128795d37ce0b3dc055244a74eb02fefa960b0e155",
+      "sourceFiles": [
+        "Modul-10.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/3dcc071c-eedd-407e-ad8b-aa138d693389": {
+      "status": "available",
+      "file": "3ee82ceab0e369006e8ba3c20b63dce74ce54c17899e8c92e477143a3054daef.png",
+      "objectPath": "modules/legacy-assets/3ee82ceab0e369006e8ba3c20b63dce74ce54c17899e8c92e477143a3054daef.png",
+      "contentType": "image/png",
+      "bytes": 1333,
+      "sha256": "ea53b9462f522303c7078b955b1336d6c6537d0be004ce248829184a289893fe",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/3f302a72-a629-41cd-93c8-bd00693e8f72": {
+      "status": "available",
+      "file": "40e2c3cd0cce5c6d78ba6cfe2f46f709296f018828471152fd980c11c515d9dc.png",
+      "objectPath": "modules/legacy-assets/40e2c3cd0cce5c6d78ba6cfe2f46f709296f018828471152fd980c11c515d9dc.png",
+      "contentType": "image/png",
+      "bytes": 320407,
+      "sha256": "630408659ed1702b459c0d5b4fce3289ebaa2bd2e4be668d6c2e5f15c7dfeb03",
+      "sourceFiles": [
+        "Modul-1.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/400eac0d-15f5-45e5-b5dc-f257a951dcc9": {
+      "status": "available",
+      "file": "86bc97d6440e800417a80ff76e1c62111ab394303033eef4972b006dcf52720e.png",
+      "objectPath": "modules/legacy-assets/86bc97d6440e800417a80ff76e1c62111ab394303033eef4972b006dcf52720e.png",
+      "contentType": "image/png",
+      "bytes": 1312,
+      "sha256": "4c8b71c16b08a38538fb44667a4c907ce64b6096ab861268b6d6a24cfeaa9245",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/40bdd5b1-d8fc-40d4-a67c-27bc45b63efa": {
+      "status": "available",
+      "file": "c451b1e7c325db203fdd13dc30e155eac5934305adb727946a7cf698d619b90b.png",
+      "objectPath": "modules/legacy-assets/c451b1e7c325db203fdd13dc30e155eac5934305adb727946a7cf698d619b90b.png",
+      "contentType": "image/png",
+      "bytes": 1082,
+      "sha256": "59b0aab91893944a3ec3326a8fd8ac5d5e42e303834fcc279dfe2b8dcaba17ad",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/46f2f41c-6614-4f4f-9a77-8d83804fedac": {
+      "status": "available",
+      "file": "9fa813bbb5a6c9e08f9765868706c260a8ae960a941524c2995546547ac2d5af.png",
+      "objectPath": "modules/legacy-assets/9fa813bbb5a6c9e08f9765868706c260a8ae960a941524c2995546547ac2d5af.png",
+      "contentType": "image/png",
+      "bytes": 324,
+      "sha256": "2fe27c10a8dbc501c808be7fc9b9717d27f555c87640c27f5448a6d20408c5fd",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/4916f091-fa7a-449a-a5f0-23b1834730da": {
+      "status": "available",
+      "file": "06f49c7c8ce5405e877434c4fc3ba0cc27265678f2a24c520a14731c6b7022c4.png",
+      "objectPath": "modules/legacy-assets/06f49c7c8ce5405e877434c4fc3ba0cc27265678f2a24c520a14731c6b7022c4.png",
+      "contentType": "image/png",
+      "bytes": 837,
+      "sha256": "0a7ed045efbfc2ed4d1c87c332cf2cde0472d19268364307fac23f0669124eae",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/4d15469a-7e08-4f8f-b192-7ae33fbb7f21": {
+      "status": "available",
+      "file": "d6369a9a6741cdbd1da3cf1dc4e90459dd302657daf0c8039e3bbd426449182f.png",
+      "objectPath": "modules/legacy-assets/d6369a9a6741cdbd1da3cf1dc4e90459dd302657daf0c8039e3bbd426449182f.png",
+      "contentType": "image/png",
+      "bytes": 428,
+      "sha256": "86654a81fc60e4f6b4028e708a75db2dacdca3b56bf8d67461b9a55dc953e861",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/4e328588-ecc2-41c5-8efa-4a0274cdf8c0": {
+      "status": "available",
+      "file": "cf633574261374a448b2ee84be1d8b2fb3e07c40035a230e9e9694fec6bb65ec.png",
+      "objectPath": "modules/legacy-assets/cf633574261374a448b2ee84be1d8b2fb3e07c40035a230e9e9694fec6bb65ec.png",
+      "contentType": "image/png",
+      "bytes": 1289,
+      "sha256": "85e8871f98cae6852a88cb6cc905fe80c5a4f3b3a2be12f33256388800262ae9",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/4fa4662b-7a1b-4d34-b5dd-16c0c2c24f73": {
+      "status": "available",
+      "file": "1e494766dbc3a5fc5ac6d70a4efcba072866b471e75ed32f76cf4939376b4452.png",
+      "objectPath": "modules/legacy-assets/1e494766dbc3a5fc5ac6d70a4efcba072866b471e75ed32f76cf4939376b4452.png",
+      "contentType": "image/png",
+      "bytes": 716,
+      "sha256": "2e0a2e6149cf7a1bd51c951df1680980963f8f83bc3a5f4f8c6e20479456bdb4",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/52fc43df-830c-498d-9ebd-174a3147f6fe": {
+      "status": "available",
+      "file": "6220339bd188e402a24277020f1214499f9a05d76b504421d16aa2a934ff4313.png",
+      "objectPath": "modules/legacy-assets/6220339bd188e402a24277020f1214499f9a05d76b504421d16aa2a934ff4313.png",
+      "contentType": "image/png",
+      "bytes": 781161,
+      "sha256": "53a87992bd72dbdb25c1d2f8de7920c4af8dc042bdc1f01f2ea8afc7d434b323",
+      "sourceFiles": [
+        "Modul-1.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/52ffa26e-efaa-4bcb-877f-ef7ef9303016": {
+      "status": "available",
+      "file": "5ec923c4713ac95e4e6420f1db05d798bcc251a58212afa0167a26153782804e.png",
+      "objectPath": "modules/legacy-assets/5ec923c4713ac95e4e6420f1db05d798bcc251a58212afa0167a26153782804e.png",
+      "contentType": "image/png",
+      "bytes": 1096,
+      "sha256": "c4578c420abc3a2b00240da709008d6112899e7e0c603e1d7ec28f9e6b310cce",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/55d8d296-9621-479f-bd76-76130af62d23": {
+      "status": "available",
+      "file": "3d61ec160ed7715192c8975e5cd4b8e2984316828d6d94d891df71f95553ca3d.png",
+      "objectPath": "modules/legacy-assets/3d61ec160ed7715192c8975e5cd4b8e2984316828d6d94d891df71f95553ca3d.png",
+      "contentType": "image/png",
+      "bytes": 345,
+      "sha256": "1e217b3bf970923554c870aeb88055bf9a8f3234522875896e4a3ff2399bad4f",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/5cb1b3c4-02f5-4125-bff4-570fa6fb6a43": {
+      "status": "available",
+      "file": "b4f1de9e8d3115bb4e4e5f605870d8dd5dfee79587f008e71f6cfdca82b39e7e.png",
+      "objectPath": "modules/legacy-assets/b4f1de9e8d3115bb4e4e5f605870d8dd5dfee79587f008e71f6cfdca82b39e7e.png",
+      "contentType": "image/png",
+      "bytes": 1502,
+      "sha256": "86e8c744d6b8a28c9ae0b34122ace2031e5f99323516932297f6598c301ffccb",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/5d9f461f-5980-42ce-ae69-5d33e20f6b98": {
+      "status": "available",
+      "file": "b0277df7c765ffa7972e5a8dfe7f65fbb918022b4674a254d281b860e872fc2f.png",
+      "objectPath": "modules/legacy-assets/b0277df7c765ffa7972e5a8dfe7f65fbb918022b4674a254d281b860e872fc2f.png",
+      "contentType": "image/png",
+      "bytes": 411,
+      "sha256": "3ed0108a3f3b4ffffcb6147ada966ccf1f01b664de92f651fae221968863bc8a",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/5f51f569-5e73-4e59-b4a9-8fa3359dc6d6": {
+      "status": "available",
+      "file": "27c43865e5c78a6386dfd22f6656e6f0f1d6df0db77b5c1173e8188478637892.png",
+      "objectPath": "modules/legacy-assets/27c43865e5c78a6386dfd22f6656e6f0f1d6df0db77b5c1173e8188478637892.png",
+      "contentType": "image/png",
+      "bytes": 731,
+      "sha256": "03f1bfab621fcefac7b5a6325493a118c3e5b123eaf999802154ffef1df6f5c1",
+      "sourceFiles": [
+        "Modul-10.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/60e8c75f-238a-4b91-b18b-9e5b816b7f49": {
+      "status": "available",
+      "file": "96d15114f5141dadc73a4fac3b7433e03f10c6a5adc97fe8085f03ff930176fd.png",
+      "objectPath": "modules/legacy-assets/96d15114f5141dadc73a4fac3b7433e03f10c6a5adc97fe8085f03ff930176fd.png",
+      "contentType": "image/png",
+      "bytes": 1676,
+      "sha256": "45a93efae7c01b2ec753b8aca4ed3e8c1afd40094eec254ee709121bea874bd5",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/635e33f0-fe8a-4672-a616-6bfeb27c159f": {
+      "status": "available",
+      "file": "193816b812c4cd1d378b23f714bbfa591769499b698a21e12a0a14f8aa9f331c.png",
+      "objectPath": "modules/legacy-assets/193816b812c4cd1d378b23f714bbfa591769499b698a21e12a0a14f8aa9f331c.png",
+      "contentType": "image/png",
+      "bytes": 940,
+      "sha256": "9808b61ed24c33e34d816cb9520588501c2c09f007649f8ac021dd84c24d1c76",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/6892d114-1fb7-4dac-be49-8dff3db13fe7": {
+      "status": "available",
+      "file": "76e021a0d2cc861f5a447a06142b860d261c6468de4878c328899ac627e13094.png",
+      "objectPath": "modules/legacy-assets/76e021a0d2cc861f5a447a06142b860d261c6468de4878c328899ac627e13094.png",
+      "contentType": "image/png",
+      "bytes": 1416,
+      "sha256": "e1d3ba56f5fb3b2b9d2090b122407dbb8f0ab85aa6e84f31032834fc31304752",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/69b45859-3a51-4dd2-8312-8f31c3ce1b69": {
+      "status": "available",
+      "file": "9db106aa3a7bef0570a5d7b5b59b0bfd84ba7b13b32fa90b194657bef29d54ea.png",
+      "objectPath": "modules/legacy-assets/9db106aa3a7bef0570a5d7b5b59b0bfd84ba7b13b32fa90b194657bef29d54ea.png",
+      "contentType": "image/png",
+      "bytes": 43034,
+      "sha256": "6d6d292d7413ecd7afa0ab4adbf5977370f38f250065708f1a41b9648ec18c86",
+      "sourceFiles": [
+        "Modul-3.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/6cb2b007-f015-4d4e-b042-284e08eb4ed6": {
+      "status": "available",
+      "file": "9440c76152c8cd17908de8241743c57362b6e16d4030c87a39466fb4220b15b4.png",
+      "objectPath": "modules/legacy-assets/9440c76152c8cd17908de8241743c57362b6e16d4030c87a39466fb4220b15b4.png",
+      "contentType": "image/png",
+      "bytes": 3142,
+      "sha256": "d53a426b558af097966a764d1cd84c74d86eb539e9e5aa9759657ec38ed44a36",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/6e5e720f-371e-47cd-aad2-805aef6601c8": {
+      "status": "available",
+      "file": "233e475396c6136151bef966f1f0d3d87d4407b42cda31a6d96319b551cd273c.png",
+      "objectPath": "modules/legacy-assets/233e475396c6136151bef966f1f0d3d87d4407b42cda31a6d96319b551cd273c.png",
+      "contentType": "image/png",
+      "bytes": 49834,
+      "sha256": "8aeaf94f4fce792a5762c7af5e349e691bea47731cf7ec53980f65dbfe69cd45",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/6e78e45d-cfb2-4eed-b598-8a13e2d80331": {
+      "status": "available",
+      "file": "57466f19fc088c3679da430e7e526069d1153a67b1307e414130cdcbe29ab2aa.png",
+      "objectPath": "modules/legacy-assets/57466f19fc088c3679da430e7e526069d1153a67b1307e414130cdcbe29ab2aa.png",
+      "contentType": "image/png",
+      "bytes": 1122,
+      "sha256": "e0636c84193cf1d91763806ad4121ca1f3fd7a684e7d0600afdffd6b659b18a2",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/6e7f05be-1696-487f-af67-91f16025ed77": {
+      "status": "available",
+      "file": "842cae5b7b2ac3babbece789de689cf9dce1e72e58754aeea66c9a70ac72cc9d.png",
+      "objectPath": "modules/legacy-assets/842cae5b7b2ac3babbece789de689cf9dce1e72e58754aeea66c9a70ac72cc9d.png",
+      "contentType": "image/png",
+      "bytes": 1203,
+      "sha256": "2f434e9544e9ff3bb41fdac61e361cf86b5380ee04b9e15d1144abe142526bdb",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/6e892588-27fc-4a81-a472-f915cd896388": {
+      "status": "available",
+      "file": "351d2a98179451a26457f2a6bb18821cabd7449fde0b4f3e53688512d8edbfd1.png",
+      "objectPath": "modules/legacy-assets/351d2a98179451a26457f2a6bb18821cabd7449fde0b4f3e53688512d8edbfd1.png",
+      "contentType": "image/png",
+      "bytes": 532,
+      "sha256": "134f5094282503e178a965733af315b809cef72cea0ddb5daacee28e01765c14",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/7f453cf8-b71d-4c16-b16e-6e416e17d221": {
+      "status": "available",
+      "file": "e6710ad856946b3308cb1a20658ecb4dd32941c302865bc1e6ed6cb64c16d693.png",
+      "objectPath": "modules/legacy-assets/e6710ad856946b3308cb1a20658ecb4dd32941c302865bc1e6ed6cb64c16d693.png",
+      "contentType": "image/png",
+      "bytes": 41344,
+      "sha256": "78225e9daa11cad8b0248ed757086ec9100bd5593140ce0b18cf61be659cf014",
+      "sourceFiles": [
+        "Modul-3.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/82faf217-11f4-4dd0-9acb-58aaa74b1fc5": {
+      "status": "available",
+      "file": "115216f1e107d0c45a7065c6bb9778221ea4410385fe2b6d6c950b5b3b7e50bf.png",
+      "objectPath": "modules/legacy-assets/115216f1e107d0c45a7065c6bb9778221ea4410385fe2b6d6c950b5b3b7e50bf.png",
+      "contentType": "image/png",
+      "bytes": 1019,
+      "sha256": "d54f1be11e3da9eaf2eb34db24d3711047e683fbd091b15b7ee92a564dbe5fae",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/8396c4d9-dcbd-41b4-824c-8ac4adfbbbd9": {
+      "status": "available",
+      "file": "976a8a5ce0a3712cfb62821727a0702a1f2f5e5f46e009fba6a611d304c0f4dd.png",
+      "objectPath": "modules/legacy-assets/976a8a5ce0a3712cfb62821727a0702a1f2f5e5f46e009fba6a611d304c0f4dd.png",
+      "contentType": "image/png",
+      "bytes": 2205,
+      "sha256": "3649fd03d1037a6322887839f6f819dff81491582486336ad20ce86d7c3ce2c7",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/84b2a926-5749-482a-892a-922b5f418ab5": {
+      "status": "available",
+      "file": "036739e84a43996ecaedf62a9c4e5ed1034e24bca6588a720e1fd6fb0f49bdfa.png",
+      "objectPath": "modules/legacy-assets/036739e84a43996ecaedf62a9c4e5ed1034e24bca6588a720e1fd6fb0f49bdfa.png",
+      "contentType": "image/png",
+      "bytes": 404,
+      "sha256": "c3d34a1816972485f0a064fb8d8a0976fec846f8321b1a2183a55fdb3769978b",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/95a97ab4-93e6-4f3a-b2f5-8c206c46f6d4": {
+      "status": "available",
+      "file": "cf9a16746611668f07e9e7f8b9fa5272790304621bf0813bf504d2b2b7140068.png",
+      "objectPath": "modules/legacy-assets/cf9a16746611668f07e9e7f8b9fa5272790304621bf0813bf504d2b2b7140068.png",
+      "contentType": "image/png",
+      "bytes": 1597,
+      "sha256": "ff79494b858035393255bdf6b3f15bd8d568ec8875448eca611c707cd5282445",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/9ee57560-a8f9-40b3-81eb-98675b964cec": {
+      "status": "available",
+      "file": "ab213177ce0bfdc794231a8207f30c786f432220dd3f49b85fa97f13a0b1a807.png",
+      "objectPath": "modules/legacy-assets/ab213177ce0bfdc794231a8207f30c786f432220dd3f49b85fa97f13a0b1a807.png",
+      "contentType": "image/png",
+      "bytes": 317,
+      "sha256": "4d059cb32ff94426fbf4e45f5b78f64113662d9feb5ccb3fc52705622a05a4ae",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/a526349e-3148-4919-b063-e62715438f5a": {
+      "status": "available",
+      "file": "b6410f9591bf08858a1d736d8d4c5c38172086369aac7c51f8af270bb8d91f27.png",
+      "objectPath": "modules/legacy-assets/b6410f9591bf08858a1d736d8d4c5c38172086369aac7c51f8af270bb8d91f27.png",
+      "contentType": "image/png",
+      "bytes": 1428,
+      "sha256": "84449d8983b2f6056697df1357e4649de271fce7de518c42660e28fbb78bb9c0",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/a595dadc-07be-4a7e-bd15-27434516e5f7": {
+      "status": "available",
+      "file": "ffafa6f758eec86cb0a0ca6ad3877a258bc171af33a47df48220c9a976b4a337.png",
+      "objectPath": "modules/legacy-assets/ffafa6f758eec86cb0a0ca6ad3877a258bc171af33a47df48220c9a976b4a337.png",
+      "contentType": "image/png",
+      "bytes": 602,
+      "sha256": "c007b4ba73dae922e425f8a4131c1abf46bff25eab615550a909d8049ff87d2b",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/a99fcd01-47c5-4aaa-8dd0-d9fd17c358bf": {
+      "status": "available",
+      "file": "697cb5e79b5f1a664a00b71bd6c5240cfafab2f0c27cf1d06d8449cda32bb6f6.png",
+      "objectPath": "modules/legacy-assets/697cb5e79b5f1a664a00b71bd6c5240cfafab2f0c27cf1d06d8449cda32bb6f6.png",
+      "contentType": "image/png",
+      "bytes": 552,
+      "sha256": "1d0fc14c660335c5a3636be42323cc03c4dee25e9f7e290a3e911c782dea8cd5",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/ae39b6fa-535d-4bc5-b4ac-7d06c9254526": {
+      "status": "available",
+      "file": "6f47a754f71ae30b654c23da66f57e6d7d54bbfa684db26a65e9f7cc3fd56ac5.png",
+      "objectPath": "modules/legacy-assets/6f47a754f71ae30b654c23da66f57e6d7d54bbfa684db26a65e9f7cc3fd56ac5.png",
+      "contentType": "image/png",
+      "bytes": 317,
+      "sha256": "0843cfcf8e0644c66f1685744cb7ee3073f0229244053b37c62a910a8ad462e5",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/af67b89d-19ec-4367-b814-a779e625ad0a": {
+      "status": "available",
+      "file": "253dfd5b8ef73ce0e3b39b4298a68ca85fe7ea4a64006a9907ea7e0c2102b8b5.png",
+      "objectPath": "modules/legacy-assets/253dfd5b8ef73ce0e3b39b4298a68ca85fe7ea4a64006a9907ea7e0c2102b8b5.png",
+      "contentType": "image/png",
+      "bytes": 1541,
+      "sha256": "bdd4a5e4e917262de1c67fe8db85b49a4c93ad3a9096ca94b069541f1c9011bc",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/b107c641-b3c5-4b87-a1af-5dfa125733cc": {
+      "status": "available",
+      "file": "3ecbb4e56d4cc121902409367b90bd2cd37183155cf4045ec68505424185e7a4.png",
+      "objectPath": "modules/legacy-assets/3ecbb4e56d4cc121902409367b90bd2cd37183155cf4045ec68505424185e7a4.png",
+      "contentType": "image/png",
+      "bytes": 1408,
+      "sha256": "562f0831a846473c2bb851845ea1f996c6b8b3f853dcec4ac84a4816c34f167b",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/b6166c50-8476-49c8-a5eb-6735a989dd6d": {
+      "status": "available",
+      "file": "2c5a80fffeccde7eb3f0d1c0f2eec60c4a4026db4121062749a87181ad4ba017.png",
+      "objectPath": "modules/legacy-assets/2c5a80fffeccde7eb3f0d1c0f2eec60c4a4026db4121062749a87181ad4ba017.png",
+      "contentType": "image/png",
+      "bytes": 33967,
+      "sha256": "254284ebc03cef701c48a3f3ab140a695dbb8f6b367e596de9e9731d36bd0112",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/b64b81b4-1746-4430-b757-2ee3efcc8ce7": {
+      "status": "available",
+      "file": "0b476cddc0e47ea851f5c3c1f5d685df1a5511a092ee71d3f8091c70789fa704.png",
+      "objectPath": "modules/legacy-assets/0b476cddc0e47ea851f5c3c1f5d685df1a5511a092ee71d3f8091c70789fa704.png",
+      "contentType": "image/png",
+      "bytes": 12424,
+      "sha256": "724820ae2695e735f261c79bdfdebeb1c0af08790fdb678b37cd56b2413dab23",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/b9dd4df8-30e8-4730-8812-619c3ba42415": {
+      "status": "available",
+      "file": "47e1fe3972595f2fde4ea763ca905eb5089a6da598d550486f1f1a4f22babc56.png",
+      "objectPath": "modules/legacy-assets/47e1fe3972595f2fde4ea763ca905eb5089a6da598d550486f1f1a4f22babc56.png",
+      "contentType": "image/png",
+      "bytes": 444,
+      "sha256": "5f5e693583a776797196bd5076343e84f3ea1134d7d6b56f1fea6cadcca92f82",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/bd1e29a1-93b4-48a4-a1f2-3eeba462acc8": {
+      "status": "available",
+      "file": "35d925c9a35c5592d1c5923fd107392d81fe74c149ad3992aeff24efacab0030.png",
+      "objectPath": "modules/legacy-assets/35d925c9a35c5592d1c5923fd107392d81fe74c149ad3992aeff24efacab0030.png",
+      "contentType": "image/png",
+      "bytes": 461,
+      "sha256": "c5f6043d02b462b51024be972443cd19868b4ce7dc839de3ffc3881ad5f29ddf",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/be598014-73ff-4e78-8f7f-0b916b442515": {
+      "status": "available",
+      "file": "09940038bde910210503a2ae4f83db337fadf5fe1354c4b937cd39cd17516919.png",
+      "objectPath": "modules/legacy-assets/09940038bde910210503a2ae4f83db337fadf5fe1354c4b937cd39cd17516919.png",
+      "contentType": "image/png",
+      "bytes": 2251,
+      "sha256": "8cb6a21c9d5c2ae3310b0820d3f52bc436be6dc9f0bd05ce0c3c6b2f762d36c6",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/c1ae129c-c41e-462c-988c-9c0ed8635b6e": {
+      "status": "available",
+      "file": "7bff2a746cfe87866dcbe96215db2ff6111c0afa5249d449323b49f5b629c71c.png",
+      "objectPath": "modules/legacy-assets/7bff2a746cfe87866dcbe96215db2ff6111c0afa5249d449323b49f5b629c71c.png",
+      "contentType": "image/png",
+      "bytes": 488,
+      "sha256": "1b69b1d02a393e56040be45398dd0de5dfaee5ac5f4614accfa074d75b89d3c1",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/c764844c-f81f-4cff-901b-9c5f9bfa256e": {
+      "status": "available",
+      "file": "52081b0759d83deaf8322bd454ecf737194c0f3adae658dcfe4b81af6c2af634.png",
+      "objectPath": "modules/legacy-assets/52081b0759d83deaf8322bd454ecf737194c0f3adae658dcfe4b81af6c2af634.png",
+      "contentType": "image/png",
+      "bytes": 3761,
+      "sha256": "948a803b0ac2500441d2bba724d88320c99b81e74fa560d0eb21ed12ed99d646",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/c885d10a-fb53-4a39-a0ed-03eb575ceba9": {
+      "status": "available",
+      "file": "5ac6c1eb0909ff6403c1458c58cb0af19bc099c547e452ff6293f35abe7daa05.png",
+      "objectPath": "modules/legacy-assets/5ac6c1eb0909ff6403c1458c58cb0af19bc099c547e452ff6293f35abe7daa05.png",
+      "contentType": "image/png",
+      "bytes": 1601,
+      "sha256": "3c89d8f06a66545720e3b79afd879bfd487acd12320d5dff9ff48773f1f5f352",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/cb9c9cc0-f42d-497b-b792-059612489a54": {
+      "status": "available",
+      "file": "01a5e57ffe8627c3bbe8bf645eb3d5dadd54deae5312dcbba80fc12156a6665b.png",
+      "objectPath": "modules/legacy-assets/01a5e57ffe8627c3bbe8bf645eb3d5dadd54deae5312dcbba80fc12156a6665b.png",
+      "contentType": "image/png",
+      "bytes": 886,
+      "sha256": "b91520eb81c548e2082ecba04793d68eb071d34be647471594d32fd085aedfe8",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/ce5656ae-b0ec-49d5-83d5-d90cfd434de6": {
+      "status": "available",
+      "file": "41d1124fb89a6edf45e0f9604e59f8fea83da42250707b9e5dfd5fc69b4b4ad1.png",
+      "objectPath": "modules/legacy-assets/41d1124fb89a6edf45e0f9604e59f8fea83da42250707b9e5dfd5fc69b4b4ad1.png",
+      "contentType": "image/png",
+      "bytes": 41878,
+      "sha256": "4eb97e0d3b5daa1c363885659b3242a0d4341e635348836d088f95e54870eca2",
+      "sourceFiles": [
+        "Modul-3.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/ced0e529-7290-4dbd-9566-5806dbc79181": {
+      "status": "available",
+      "file": "992b01d9add1f6d2b79125a56140b83fcc05ecb3805e5460ca7e31f8ab3f7b79.png",
+      "objectPath": "modules/legacy-assets/992b01d9add1f6d2b79125a56140b83fcc05ecb3805e5460ca7e31f8ab3f7b79.png",
+      "contentType": "image/png",
+      "bytes": 428,
+      "sha256": "86654a81fc60e4f6b4028e708a75db2dacdca3b56bf8d67461b9a55dc953e861",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/cfd5e7e3-4343-4046-ab06-21d35b3c201f": {
+      "status": "available",
+      "file": "8c7473c6d6a868264fb10acc4bababe37de87c30fe9b127d90c09d4e1ec7b506.png",
+      "objectPath": "modules/legacy-assets/8c7473c6d6a868264fb10acc4bababe37de87c30fe9b127d90c09d4e1ec7b506.png",
+      "contentType": "image/png",
+      "bytes": 805,
+      "sha256": "4a8cc88afd3cdb67cb6fa8d5c453b02620e334546e73c1743019089c671f34ba",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/cfddd640-3d01-4a28-8d5e-984591513407": {
+      "status": "available",
+      "file": "088abc3e807544920253179d8938b3567c2974a9d10d5604d313c3b2bea9b2a3.png",
+      "objectPath": "modules/legacy-assets/088abc3e807544920253179d8938b3567c2974a9d10d5604d313c3b2bea9b2a3.png",
+      "contentType": "image/png",
+      "bytes": 315,
+      "sha256": "f9158ee0e248ffbd3840bad25a89cd6c3da4eb0d2bd3bf06420d33137a9a3f69",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/d23f8ab1-9607-49c7-bdfd-b092fe906c1c": {
+      "status": "available",
+      "file": "3cdd2116cc3d7b04ba7ed6a31309b6a80336d015173b1411de7f57495a655697.png",
+      "objectPath": "modules/legacy-assets/3cdd2116cc3d7b04ba7ed6a31309b6a80336d015173b1411de7f57495a655697.png",
+      "contentType": "image/png",
+      "bytes": 517,
+      "sha256": "48cd1ec2052c5f5af5e6397ccf4965e1837d3d7366b25ee26dd299b0b376ac81",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/d243657a-799b-4baf-b7ad-c480b4645f06": {
+      "status": "available",
+      "file": "a4817995e6dec4b3a2fb186d2c02640c288b8ee21245e3ae838adae08907ae6f.png",
+      "objectPath": "modules/legacy-assets/a4817995e6dec4b3a2fb186d2c02640c288b8ee21245e3ae838adae08907ae6f.png",
+      "contentType": "image/png",
+      "bytes": 26274,
+      "sha256": "d2a3ac482a75e24475743d30ee18e4673be76eef896691b67e8df764cadf6a73",
+      "sourceFiles": [
+        "Modul-10.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/d26aae67-6990-4413-9819-ec573655524e": {
+      "status": "available",
+      "file": "0bc6c537af6e450fa27b1abafc308b336c4874fe17a589425504e426e4132ae9.png",
+      "objectPath": "modules/legacy-assets/0bc6c537af6e450fa27b1abafc308b336c4874fe17a589425504e426e4132ae9.png",
+      "contentType": "image/png",
+      "bytes": 342,
+      "sha256": "2ab7562dbb5a5ce88b5ed448c4c7da46a9bfc073d6ad3cc529cc11a4ca53e4e0",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/d31cc05b-8f83-4a0f-b527-20fb806b6237": {
+      "status": "available",
+      "file": "5e13445cda969fd5aa9fe2963aa610888087643f0846c979dd4e76af25d6761a.png",
+      "objectPath": "modules/legacy-assets/5e13445cda969fd5aa9fe2963aa610888087643f0846c979dd4e76af25d6761a.png",
+      "contentType": "image/png",
+      "bytes": 713,
+      "sha256": "3dbc597fc63cccd7353c66b9a0e536d3c853709437941c384c7d2114289001e4",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/d4e72f54-8461-4e0e-ad15-316c91cfdf25": {
+      "status": "available",
+      "file": "d6d17c6377c19375a0e04435bc5c5a9f4f4442ac27f1329e864296de76ea3de4.png",
+      "objectPath": "modules/legacy-assets/d6d17c6377c19375a0e04435bc5c5a9f4f4442ac27f1329e864296de76ea3de4.png",
+      "contentType": "image/png",
+      "bytes": 284,
+      "sha256": "06a572283d7fa762eea2ce7be47fbebe961cbe72bb2676d82751a46d67608794",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/d8fb173a-5e64-4416-ba2e-1ac6ea9509b1": {
+      "status": "available",
+      "file": "0d8035d08b5ff3c3cc7ddf66e17d803622c9c533a300ee89a57a658fa4725b18.png",
+      "objectPath": "modules/legacy-assets/0d8035d08b5ff3c3cc7ddf66e17d803622c9c533a300ee89a57a658fa4725b18.png",
+      "contentType": "image/png",
+      "bytes": 1869,
+      "sha256": "ae54aa19be9786825b02bdd582400a89d3fe2ee869943cf8325635e5bd465d28",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/dea3936f-5bde-4f94-a41a-4be91b599e10": {
+      "status": "available",
+      "file": "a99508cecfe7d866f96b76218cfcf6c37c78aab2dd40e68902403ff887a0978a.png",
+      "objectPath": "modules/legacy-assets/a99508cecfe7d866f96b76218cfcf6c37c78aab2dd40e68902403ff887a0978a.png",
+      "contentType": "image/png",
+      "bytes": 688,
+      "sha256": "9f66683297dfc1139faad3def7555fea15fdd6c3ae344cf259ce3f0bc8d14cad",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/e0ac9b2a-5658-4b53-926a-76113ff411d9": {
+      "status": "available",
+      "file": "276de8878ba46125c6b948b06e45faa928f6ffdc7f1c8bbd42ee4a829f288d6c.png",
+      "objectPath": "modules/legacy-assets/276de8878ba46125c6b948b06e45faa928f6ffdc7f1c8bbd42ee4a829f288d6c.png",
+      "contentType": "image/png",
+      "bytes": 1017,
+      "sha256": "905de2802fa0001bb5aeb36bc7e6a339c4849ce410958bbfd53304bf354a81af",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/e579b28c-403f-4c7b-8d05-bf4b5559585c": {
+      "status": "available",
+      "file": "816c218b9c255f878b0e7f89f3b780adb6d374c25e16e3c497711c172713d7b0.png",
+      "objectPath": "modules/legacy-assets/816c218b9c255f878b0e7f89f3b780adb6d374c25e16e3c497711c172713d7b0.png",
+      "contentType": "image/png",
+      "bytes": 1257,
+      "sha256": "716500e2039822dfefe2eeda94150ec131b18db97971391b56b712984ae5996a",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/e5ac6b88-6988-4ad6-a1bf-0ed52d67c692": {
+      "status": "available",
+      "file": "5bf92544922afb452fb50f0fdbbdbb64173c93a084f25a5e2e917b42e50d4cd5.png",
+      "objectPath": "modules/legacy-assets/5bf92544922afb452fb50f0fdbbdbb64173c93a084f25a5e2e917b42e50d4cd5.png",
+      "contentType": "image/png",
+      "bytes": 18775,
+      "sha256": "e8f04485ac6edba936c2effe01e95c33fffe3708b8a0d086146e23679d764f90",
+      "sourceFiles": [
+        "Modul-3.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/e85e99a2-01bc-463c-b2fe-72f4087e660b": {
+      "status": "available",
+      "file": "a5ab3c8af05dd29b245362527eee529a8f2d810fa83ada64936ef7b48145e2c2.png",
+      "objectPath": "modules/legacy-assets/a5ab3c8af05dd29b245362527eee529a8f2d810fa83ada64936ef7b48145e2c2.png",
+      "contentType": "image/png",
+      "bytes": 1310,
+      "sha256": "51f81bb318c0f53e6fe7dd943f175afa09df3591465edcb982d973e5670e3b31",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/ebd79c85-761d-48b3-b514-77767412577f": {
+      "status": "available",
+      "file": "1587353acd30178ce37b682c402cad6bfa29064a208387fd79e38b10a544f35e.png",
+      "objectPath": "modules/legacy-assets/1587353acd30178ce37b682c402cad6bfa29064a208387fd79e38b10a544f35e.png",
+      "contentType": "image/png",
+      "bytes": 672,
+      "sha256": "3266e4b229b75d3b2f8a1e1a5414dfb2576706e7e5ab557ef64195e7f1a65b3c",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/ee08d504-39b6-40a7-b4a6-99118ddd1468": {
+      "status": "available",
+      "file": "e98cdd0fe0a011a8627735a4b3a38888e5988a207963af237426208dd2223718.png",
+      "objectPath": "modules/legacy-assets/e98cdd0fe0a011a8627735a4b3a38888e5988a207963af237426208dd2223718.png",
+      "contentType": "image/png",
+      "bytes": 926,
+      "sha256": "3e2a7911feab7d67f06064e2b0309ab157deeb63a45363118dbb642fa765c852",
+      "sourceFiles": [
+        "Modul-6.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/f05e13d9-b412-40f7-bc7c-f859c93b23c2": {
+      "status": "available",
+      "file": "b7bc2f02fbd21a93756986b92934137cc1a8115d7d871eac748d7ab20bd3f5c5.png",
+      "objectPath": "modules/legacy-assets/b7bc2f02fbd21a93756986b92934137cc1a8115d7d871eac748d7ab20bd3f5c5.png",
+      "contentType": "image/png",
+      "bytes": 716,
+      "sha256": "2e0a2e6149cf7a1bd51c951df1680980963f8f83bc3a5f4f8c6e20479456bdb4",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/f0d26b1b-5c75-404b-9faf-fcc13ac6a472": {
+      "status": "available",
+      "file": "e2c52236972a0b6d55928e4e425369cf5af686dd9c95197ebb5b0f28a506db46.png",
+      "objectPath": "modules/legacy-assets/e2c52236972a0b6d55928e4e425369cf5af686dd9c95197ebb5b0f28a506db46.png",
+      "contentType": "image/png",
+      "bytes": 784,
+      "sha256": "b2954eda8449cd4e47ae4a4c6bc9b60fad413bb573c36e253b3aa470baf95492",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/f6608770-9681-4d21-bb60-4f18ac120bb6": {
+      "status": "available",
+      "file": "64a5cb6ba74f415c5c2fa11254c466ab575cb24cec1880ec612d3c4661e66e31.png",
+      "objectPath": "modules/legacy-assets/64a5cb6ba74f415c5c2fa11254c466ab575cb24cec1880ec612d3c4661e66e31.png",
+      "contentType": "image/png",
+      "bytes": 1676,
+      "sha256": "45a93efae7c01b2ec753b8aca4ed3e8c1afd40094eec254ee709121bea874bd5",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/f7fe7caa-4e35-49ad-8fc8-a4c8fa36ff92": {
+      "status": "available",
+      "file": "fa08cb192f7adab9fca5d8d0972944c284b84cd3c71816da4959b0160b2bd27f.png",
+      "objectPath": "modules/legacy-assets/fa08cb192f7adab9fca5d8d0972944c284b84cd3c71816da4959b0160b2bd27f.png",
+      "contentType": "image/png",
+      "bytes": 344,
+      "sha256": "5a5018bd95840e39ef65809b65cf1fcd8c6dbbf01bcc2dcef844cdd7c2497b26",
+      "sourceFiles": [
+        "Modul-8.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/fa1cb10f-d6a7-4787-9440-d2042afff953": {
+      "status": "available",
+      "file": "cf694793c399646946ec9ebf8288c41081973c40024120bb3f84ed1bfc0dc1be.png",
+      "objectPath": "modules/legacy-assets/cf694793c399646946ec9ebf8288c41081973c40024120bb3f84ed1bfc0dc1be.png",
+      "contentType": "image/png",
+      "bytes": 36261,
+      "sha256": "e72f87ed7f84f9e94010d41e1beb40a9c9b0f649ff5cff3d9b55495a3d6980d6",
+      "sourceFiles": [
+        "Modul-9.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/fef13ace-ff17-4cb4-9533-c77c0129f1e6": {
+      "status": "available",
+      "file": "fc9c096230ab335e903862c950069a4e35310101e93185916484578c9dd8100d.png",
+      "objectPath": "modules/legacy-assets/fc9c096230ab335e903862c950069a4e35310101e93185916484578c9dd8100d.png",
+      "contentType": "image/png",
+      "bytes": 656,
+      "sha256": "76d160a5ac4ef2e8c4a63444db6e0b2c0f767af81727c27d953482e5c08220cc",
+      "sourceFiles": [
+        "Modul-7.md"
+      ]
+    },
+    "https://github.com/user-attachments/assets/ffbb66ed-f028-4d1d-85fa-dc4e515ac243": {
+      "status": "available",
+      "file": "ab3d4a439b2ddb2dcb2338cfb0abb68b5efdc368884d52516bc0bb082ef9f0f4.png",
+      "objectPath": "modules/legacy-assets/ab3d4a439b2ddb2dcb2338cfb0abb68b5efdc368884d52516bc0bb082ef9f0f4.png",
+      "contentType": "image/png",
+      "bytes": 740,
+      "sha256": "bafd0f89a083ca598b7defffe423451e006334369d74d7c5b91eeb33897d1eaa",
+      "sourceFiles": [
+        "Modul-4.md"
+      ]
+    }
+  }
+}

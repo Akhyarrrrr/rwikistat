@@ -1,29 +1,11 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import ClientWrapper from "./ClientWrapper";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-body",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-mono",
-});
 
 export const metadata: Metadata = {
-  title: "RWikiStat",
-  description: "Platform belajar statistika dengan R, compiler, modul, forum, dan AI.",
+  title: "RWikiStat | Belajar statistika dengan R",
+  description: "Belajar statistika dan pemrograman R bersama RWikiStat",
   verification: {
     google: "11Xtq9cHvNyWjdeZUEQJriO-737INPZVdPCkjC8LTpc",
   },
@@ -35,9 +17,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-ink-50 text-ink-900 antialiased font-sans">
-        <ClientWrapper>{children}</ClientWrapper>
+    <html lang="id">
+      <body className="antialiased bg-white text-gray-900 tracking-tight">
+        <ClientWrapper>
+          <div className="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip font-poppins">
+            {children}
+          </div>
+        </ClientWrapper>
       </body>
     </html>
   );

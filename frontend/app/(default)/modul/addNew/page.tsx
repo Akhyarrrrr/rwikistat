@@ -1,210 +1,26 @@
 "use client";
-
-import { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import MarkdownPreview from "@uiw/react-markdown-preview";
-import Editor from "@monaco-editor/react";
-import config from "@/lib/config";
-
-export default function Page() {
-  useEffect(() => {
-    document.title = "Tambah Modul | Rwikistat";
-    return () => {};
-  }, []);
-
-  const [codeSampel, setCodeSampel] = useState("");
-  const [namaModul, setNamaModul] = useState("");
-  const [judulModul, setJudulModul] = useState("");
-  const [urlShiny, setUrlShiny] = useState("");
-  const [textData, setTextData] = useState("");
-  const [pdfFile, setPdfFile] = useState<File | null>(null);
-
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setPdfFile(file);
-    }
-  };
-
-  const handleFormSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-
-    if (!namaModul || !codeSampel || !pdfFile) {
-      alert("Harap lengkapi semua field.");
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append("pdfFile", pdfFile);
-    formData.append("namaModul", namaModul);
-    formData.append("codeSampel", codeSampel);
-    formData.append("judulModul", judulModul);
-    formData.append("urlShiny", urlShiny);
-    formData.append("textData", textData);
-    formData.append("textMarkdown", textData);
-
+import { useRef, useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { communityApi, errorMessage } from '@/components/community/api';
+export default function AddLegacyModule() {
+  const [fields, setFields] = useState({ namaModul: '', judulModul: '', textMarkdown: '', codeSampel: '' });
+  const [pdf, setPdf] = useState<File | null>(null);
+  const [error, setError] = useState('');
+  const [created, setCreated] = useState('');
+  const [busy, setBusy] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const lock = useRef(false);
+  async function submit(event: FormEvent) {
+    event.preventDefault(); if (lock.current) return;
+    if (!pdf) { setError('Pilih berkas PDF untuk arsip ini.'); return; }
+    if (pdf.size > 15 * 1024 * 1024 || !pdf.name.toLowerCase().endsWith('.pdf')) { setError('Gunakan PDF dengan ukuran maksimal 15 MB.'); return; }
+    lock.current = true; setBusy(true); setError(''); setCreated('');
     try {
-      // Mendapatkan token dari localStorage atau sumber lainnya
-      const storedToken = localStorage.getItem("customToken");
-
-      // Membuat header dengan menyertakan token
-      const headers = {
-        Authorization: `Bearer ${storedToken}`,
-      };
-      // Menggunakan fetch untuk mengirim data ke endpoint
-      const response = await fetch(`${config.API_URL}/api/modul`, {
-        method: "POST",
-        body: formData,
-        headers,
-      });
-
-      if (response.ok) {
-        window.location.href = "/modul";
-      } else {
-        alert("Gagal menambahkan modul.");
-      }
-    } catch (error) {
-      alert("Gagal menambahkan modul.");
-      console.error(error);
-    }
-  };
-  return (
-    <main className="rw-page">
-      <section className="rw-reveal">
-        <p className="rw-kicker">Admin Modul</p>
-        <h1 className="rw-heading mt-2">Tambah modul pembelajaran.</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-600">
-          Upload PDF ke storage, lalu lengkapi metadata, contoh kode R, dan markdown modul.
-        </p>
-      </section>
-
-      <div className="rw-card mt-7 p-5 md:p-7">
-        <form
-          className="space-y-6"
-          onSubmit={handleFormSubmit}
-          action=""
-          method=""
-        >
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div>
-              <label className="mb-2 block text-sm font-semibold text-ink-800">
-                Nama modul
-              </label>
-              <input
-                type="namaModul"
-                name="namaModul"
-                id="namaModul"
-                value={namaModul}
-                onChange={(e) => setNamaModul(e.target.value)}
-                placeholder="Contoh: Modul 1"
-                className="input-field"
-              />
-            </div>
-            <div>
-              <label className="mb-2 block text-sm font-semibold text-ink-800">
-                Judul modul
-              </label>
-              <input
-                type="judulModul"
-                name="judulModul"
-                id="judulModul"
-                value={judulModul}
-                onChange={(e) => setJudulModul(e.target.value)}
-                placeholder="Contoh: Belajar Dasar Statistik"
-                className="input-field"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-ink-800">
-              URL Shiny
-            </label>
-            <input
-              type="urlShiny"
-              name="urlShiny"
-              id="urlShiny"
-              value={urlShiny}
-              onChange={(e) => setUrlShiny(e.target.value)}
-              placeholder="local"
-              className="input-field"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-ink-800">
-              Contoh kode R
-            </label>
-            <textarea
-              value={codeSampel}
-              onChange={(e) => setCodeSampel(e.target.value)}
-              autoCorrect="false"
-              placeholder="Contoh: summary(cars)"
-              className="input-field h-44 font-mono"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-ink-800">
-              Upload PDF modul
-            </label>
-
-            <div className="rounded-2xl border border-dashed border-brand-200 bg-brand-50/50 px-5 py-8">
-              <input
-                name="file"
-                id="file"
-                type="file"
-                accept=".pdf"
-                onChange={handleFileChange}
-                className="block w-full cursor-pointer rounded-xl border border-ink-200 bg-white text-sm text-ink-600 file:mr-4 file:border-0 file:bg-brand-600 file:px-4 file:py-3 file:text-sm file:font-semibold file:text-white focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-ink-800">
-              Markdown modul
-            </label>
-
-            <div className="overflow-hidden rounded-2xl border border-ink-800 bg-ink-950">
-              <Editor
-                height="55vh"
-                width={`100%`}
-                language="markdown"
-                value={textData}
-                theme="vs-dark"
-                defaultValue="# Add some markdown text here"
-                onChange={(value) => setTextData(value || "")}
-                options={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 14,
-                  minimap: { enabled: false },
-                  padding: { top: 16, bottom: 16 },
-                }}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-ink-800">
-              Preview markdown
-            </label>
-            <article
-              className="rounded-2xl border border-ink-200 bg-white p-3"
-              data-color-mode="light"
-            >
-              <MarkdownPreview source={textData} className="px-8 py-3" />
-            </article>
-          </div>
-
-          <div>
-            <button
-              type="submit"
-              className="btn-primary w-full py-3 text-base"
-            >
-              Tambah Modul Baru
-            </button>
-          </div>
-        </form>
-      </div>
-    </main>
-  );
+      const body = new FormData(); Object.entries(fields).forEach(([name, value]) => body.append(name, value)); body.append('pdfFile', pdf);
+      const result = await communityApi<{ id: string }>('/api/modul', { method: 'POST', body });
+      setCreated(result.id); setFields({ namaModul: '', judulModul: '', textMarkdown: '', codeSampel: '' }); setPdf(null); if (fileInput.current) fileInput.current.value = '';
+    } catch (failure) { setError(errorMessage(failure)); }
+    finally { lock.current = false; setBusy(false); }
+  }
+  return <div className="community-page community-narrow"><Link className="community-link" href="/modul">Kembali ke modul</Link><header><h1>Tambah Modul</h1></header><form className="community-panel community-stack" onSubmit={submit}><label className="community-field">Nama modul<input required maxLength={100} disabled={busy} value={fields.namaModul} onChange={event => setFields({ ...fields, namaModul: event.target.value })} /></label><label className="community-field">Judul modul<input required maxLength={200} disabled={busy} value={fields.judulModul} onChange={event => setFields({ ...fields, judulModul: event.target.value })} /></label><label className="community-field">Berkas PDF<input ref={fileInput} required type="file" accept="application/pdf,.pdf" disabled={busy} onChange={event => setPdf(event.target.files?.[0] || null)} /><small>Maksimal 15 MB. Isi berkas diperiksa oleh server.</small></label><label className="community-field">Bacaan Markdown, opsional<textarea rows={8} maxLength={500000} disabled={busy} value={fields.textMarkdown} onChange={event => setFields({ ...fields, textMarkdown: event.target.value })} /></label><label className="community-field">Contoh kode R, opsional<textarea rows={6} maxLength={500000} disabled={busy} value={fields.codeSampel} onChange={event => setFields({ ...fields, codeSampel: event.target.value })} /></label>{error && <p role="alert" className="community-alert">{error} Isian tetap ada; periksa lalu coba kembali.</p>}{created && <p role="status" className="community-notice">Arsip tersimpan. <Link className="community-link" href={`/modul/${encodeURIComponent(created)}`}>Buka arsip baru</Link></p>}<button className="learning-button" disabled={busy}>{busy ? 'Menyimpan arsip…' : 'Simpan arsip PDF'}</button></form></div>;
 }

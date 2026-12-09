@@ -15,7 +15,12 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "tailwind.config.js",
-    "nativewind-env.d.ts", 
-    "app/auth/index.tsx"  ]
+    "app/auth/index.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    ".migration-cache",
+    "dist",
+    "dist-*"
+  ]
 }

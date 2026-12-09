@@ -1,67 +1,42 @@
 # RWikiStat
 
-Monorepo untuk RWikiStat: backend API, web app, dan mobile app.
+Monorepo untuk RWikiStat dengan web Next.js, API Express/Firebase, dan aplikasi Expo. Versi ini memulihkan landing serta menu aplikasi lama dengan 10 modul asli, R Compiler, Forum, Chat Bot, Profil, dan Riwayat Gambar.
 
-## Struktur
+## Menjalankan secara lokal
 
-- `backend/` - Express API, Firebase Admin, modul, forum, compiler, chatbot.
-- `frontend/` - Next.js web app.
-- `mobile/` - Expo React Native app.
+Dibutuhkan Node.js 24 dan Docker Desktop dengan mesin Linux. Dari akar repo, jalankan:
 
-## Setup Lokal
-
-1. Buat Firebase project baru.
-2. Salin env example:
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-cp mobile/.env.example mobile/.env
-```
-
-3. Isi credential Firebase baru di masing-masing env.
-4. Cek kesiapan env/Firebase lokal:
-
-```bash
-node scripts/check-local-readiness.js
-```
-
-Checker ini tidak menampilkan nilai secret. Jika gagal, lengkapi field yang dilaporkan dulu.
-
-5. Jalankan backend:
-
-```bash
-cd backend
-npm install
-npm start
-```
-
-6. Cek backend:
-
-```bash
-curl http://localhost:8080/health
-```
-
-7. Jalankan web:
-
-```bash
-cd frontend
-npm install
+```powershell
+npm run setup
 npm run dev
 ```
 
-`npm run build` di frontend juga membutuhkan nilai `NEXT_PUBLIC_FIREBASE_*` di `frontend/.env`.
+`setup` memasang dependensi dari lockfile, menyiapkan emulator serta image R, dan mengisi data demo jika belum ada. `dev` menjalankan API dan web.
 
-8. Jalankan mobile:
+| Layanan | Alamat lokal |
+| --- | --- |
+| Web | http://localhost:3000 |
+| API | http://localhost:8080/health |
+| Firebase Emulator UI | http://localhost:4000 |
+| Expo Metro | http://localhost:8081 |
 
-```bash
-cd mobile
-npm install
-npm start
+Untuk menjalankan Metro di terminal terpisah, gunakan `npm run dev:mobile`. Ponsel harus bisa mengakses laptop melalui jaringan lokal. `npm run qr:iphone` menampilkan lokasi gambar QR untuk Expo Go.
+
+Akun demo menggunakan NIM `0000000000001` (admin), `0000000000002`, atau `0000000000003` dan kata sandi `LocalDemo123!`. Format emailnya adalah NIM diikuti `@example.com`. Admin mengelola pengguna di `/verified` dan modul di `/modul`.
+
+`npm run doctor` memeriksa kesiapan layanan. Gunakan `npm run stop` agar Firebase Emulator mengekspor data ke `.local/firebase` saat berhenti normal.
+
+## Pengujian
+
+```powershell
+npm test
+npm --prefix frontend test
+npm --prefix frontend run build
+npm --prefix mobile test
+npm --prefix mobile run typecheck
+npm run test:integration
+node --test backend/tests/compiler.integration.js
+node --test backend/tests/lessons.integration.js
 ```
 
-Untuk Expo di device fisik, ganti `EXPO_PUBLIC_API_URL` ke IP LAN komputer backend.
-
-## Catatan Keamanan
-
-Jangan commit `.env`, service account Firebase, Google services file, credential EAS, atau seed data asli.
+Integrasi memerlukan layanan lokal. Chat Bot memakai konfigurasi Gemini pada `backend/.env.local`. Simpan nilai key hanya di file lokal itu. Hasil pengujian pemulihan awal Oktober tersedia di [catatan verifikasi](docs/verification-report.md).

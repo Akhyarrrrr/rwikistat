@@ -1,11 +1,3 @@
-import { AuthProvider } from "@/context/authContext";
-import { Slot } from "expo-router";
-import React from "react";
-
-export default function authLayout() {
-  return (
-    <AuthProvider>
-      <Slot />
-    </AuthProvider>
-  );
-}
+import React from 'react';
+import {Stack} from 'expo-router';
+export default function AuthLayout(){return <Stack screenOptions={{headerShown:true}}/>;}

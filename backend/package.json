@@ -1,13 +1,29 @@
 {
+  "name": "rwikistat-local-api",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed/local.js",
+    "seed:local": "node seed/local.js",
+    "test": "node --test tests/*.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/*.integration.test.js",
+    "test:practice": "node --test tests/practice.integration.js",
+    "test:presets": "node --test tests/presets.integration.js"
+  },
   "dependencies": {
     "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "ejs": "^6.0.1",
-    "express": "^5.2.1",
-    "firebase-admin": "^14.1.0",
-    "multer": "^2.2.0"
-  },
-  "overrides": {
-    "uuid": "^11.1.1"
+    "dotenv": "^18.0.8",
+    "express": "^4.22.3",
+    "firebase-admin": "^14.5.0",
+    "http-proxy-middleware": "^3.0.5",
+    "jpeg-js": "^0.4.4",
+    "multer": "^2.4.0",
+    "pdf-lib": "^1.17.1",
+    "pngjs": "^7.0.0"
   }
 }

@@ -1,107 +1,52 @@
-<div align="center">
-  <h1><b>RWikiStat Mobile App</b></h1>
-</div>
+# RWikiStat mobile — Expo Go lokal
 
-![RWikiStat (1024 x 500 px)](https://github.com/user-attachments/assets/85d0991e-974b-403b-8f5b-95942d453c3e)
+Target: Expo Go SDK 58, Expo 58.0.19, React 19.3.0, React Native 0.88.0. Gunakan Node 24.18 atau lebih baru. Tidak diperlukan native build untuk alur ini.
 
-**RwikiStat Mobile App** adalah aplikasi pembelajaran interaktif berbasis **React Native** yang dirancang untuk mendukung pembelajaran statistika. Aplikasi ini memungkinkan pengguna menjalankan sintaks R, mengakses modul pembelajaran, dan berdiskusi melalui forum langsung dari perangkat mobile, baik **iOS** maupun **Android**.
+## Menjalankan di iPhone
 
-## 🎯 Tujuan Proyek
+1. Jalankan emulator Firebase, API, dan runtime R dari root repository.
+2. Hubungkan komputer dan iPhone ke Wi-Fi/hotspot yang sama.
+3. Isi `.env.local` seperti `.env.example`: `EXPO_PUBLIC_API_URL=http://<IP-LAN>:8080` dan `EXPO_PUBLIC_AUTH_EMULATOR_HOST=<IP-LAN>:9099`.
+4. Jalankan `npm ci`, lalu `npm start -- --lan`. Buka QR dengan Expo Go SDK 58.
 
-1. Mengembangkan aplikasi **RwikiStat** sebagai media interaktif untuk pembelajaran statistika.
-2. Memberikan pengalaman belajar yang mudah digunakan, fokus pada materi R.
-3. Menyediakan fitur eksekusi sintaks R dan modul pembelajaran terstruktur.
-4. Menghadirkan dukungan lintas platform untuk pengguna **Android** dan **iOS**.
+Firebase JS SDK web/mobile disamakan ke 13.1.0. UI memakai StyleSheet React Native; NativeWind/Tailwind lama sudah diarsipkan karena tidak ada pemakainya.
 
----
+Tanpa env, host berasal dari Expo `hostUri`. Endpoint cloud ditolak; `localhost` pada iPhone menunjuk ke iPhone sendiri. API 8080, Auth Emulator 9099, dan port Metro harus terjangkau melalui LAN.
 
-## 🚀 Fitur Utama
+## Alur aplikasi
 
-- **Forum Diskusi:** Wadah untuk bertukar ide dan berdiskusi tentang statistika.
-- **Eksekusi Sintaks R:** Kemampuan menjalankan kode R secara langsung.
-- **Modul Pembelajaran:** Materi statistika yang terstruktur dan interaktif.
-- **Dukungan Lintas Platform:** Responsif di perangkat **Android** dan **iOS**.
+- **Belajar:** katalog dan seluruh pelajaran publik tanpa login. Pelajaran berisi tujuan, materi, praktik, latihan, serta navigasi berikutnya. Revisi dikirim saat memeriksa jawaban dan menyelesaikan pelajaran; perubahan admin meminta pengguna memuat materi terbaru.
+- **Akun:** daftar nama/email/kata sandi melalui API, lalu login Firebase JS. Akun seed lama masih dapat memakai email `<NIM/NPM>@example.com`. Firebase menyimpan sesi melalui AsyncStorage. Gangguan sinkronisasi profil menampilkan retry dan mempertahankan sesi.
+- **Praktik:** 14 preset diperoleh dari API. Form generik mengirim angka/pilihan ke R, tanpa menggandakan rumus di klien. Satu tombol menjalankan kode dan menampilkan konsol, tabel, semua grafik, atau Shiny. Kode opsional tersedia pada praktik terpandu; jalur compiler materi lama memakai komponen yang sama.
+- **Hasil:** pilih grafik, beri nama, simpan ke riwayat akun, buka kembali, unduh/bagikan PNG, atau hapus dengan konfirmasi. Unduhan memakai bearer dan file cache lokal; iPhone menampilkan lembar berbagi untuk Simpan ke File. Android belum termasuk verifikasi tahap ini. Entri penyimpanan yang belum selesai hanya menawarkan pembersihan.
+- **Sesi R:** ditutup sebelum hasil diganti, saat ditutup, halaman ditinggalkan, aplikasi masuk latar, atau setelah 15 menit. Hasil yang datang terlambat dibersihkan. Cleanup yang sedang berlangsung ditunggu sebelum run berikutnya; kegagalan mempertahankan ID untuk dicoba lagi.
+- **Latihan/progres:** pilihan dan kode diperiksa server, bukan AI. Progres mengikuti UID dan revisi yang sama di web/mobile. Draft kode, jawaban, komentar, dan diskusi tersimpan lokal per UID/pelajaran/revisi.
+- **Forum:** feed, simpanan, dan diskusi sendiri memakai kartu serta penghitung yang sama. Navigasi detail memakai ID API. Lampiran maksimal tiga foto, mempertahankan seluruh gambar, diperkecil pada sisi terpanjang 1280 piksel, lalu diubah ke JPEG termasuk HEIC. Pemilihan/pemrosesan/pengiriman dikunci selama berlangsung. Draft tetap tersedia setelah API gagal.
+- **Bantuan AI:** chat umum atau konteks pelajaran/kode/error. Konteks ditampilkan dan dapat diubah sebelum tombol Kirim eksplisit; request membawa `contextReviewed:true`. Riwayat terikat UID, pesan gagal tetap menjadi draft, dan penghapusan memerlukan konfirmasi. Kunci Gemini hanya di backend.
+- **Profil:** progres dan pencapaian pelajaran menggantikan skor/reputasi posting. Admin mengelola data melalui web; mobile hanya menyediakan tautannya.
 
----
+Tampilan mengikuti pola BAB4 yang disetujui: terang, hijau `#00726b`, logo/Poppins yang ada, teks panjang yang dapat diperbesar, kontrol minimal 48 piksel, safe area, dan form yang dapat digulir saat keyboard terbuka. Tabel/kode memiliki area gulir sendiri.
 
-## 🛠️ Teknologi yang Digunakan
+## Verifikasi
 
-- **Framework:** [React Native](https://reactnative.dev/) dengan [Expo](https://expo.dev/)
-- **Backend:** [Node.js](https://nodejs.org/) + [Express.js](https://expressjs.com/)
-- **Database:** [Firebase](https://firebase.google.com/)
-- **Build Tools:** [Expo Application Services (EAS)](https://expo.dev/eas)
-
----
-
-## 📖 Panduan Instalasi
-
-### 1. Clone Repository
-
-```bash
-git clone https://github.com/Akhyarrrrr/iOS-version
-cd iOS-version
+```powershell
+npm test
+npm run typecheck
+npm run lint -- --no-cache
+npx expo install --check
+npx expo-doctor
+npx expo export --platform ios --output-dir dist-renewal-ios
 ```
 
-### 2. Install Dependencies
-Pastikan sudah menginstall [Node.js](https://nodejs.org/) dan [Expo CLI](https://docs.expo.dev/get-started/installation/).
-```bash
-npm install
-```
+Tes mencakup validasi form numerik/pilihan, identitas/restorasi draft, public/protected API, media LAN, pagination forum, serta lifecycle sesi termasuk cleanup tertunda dan kegagalan retry. Patch kompatibilitas gambar Markdown tetap digunakan dan diuji. Modal lama beserta patch BackHandler sudah diarsipkan karena tidak lagi dipakai. Parser klien juga diperiksa terhadap seluruh 14 preset dan 21 praktik pelajaran dari API lokal.
 
----
+Ekspor iOS dan tes otomatis belum membuktikan penggunaan di perangkat fisik. Periksa di iPhone Yar:
 
-## Build dengan EAS
-
-EAS (Expo Application Services) digunakan untuk membangun aplikasi **Preview**, **Development**, dan **Production** untuk platform **iOS** dan **Android**.
-
-### 1. Login ke Expo CLI
-```bash
-expo login
-```
-
-### 2. Setup EAS
-Jika belum ada file `eas.json`, jalankan:
-```bash
-eas build:configure
-```
-
-File `eas.json` akan dibuat dengan konfigurasi default. Kamu bisa menyesuaikan sesuai kebutuhan.
-
----
-
-### 📱 Membuat Build untuk Android dan iOS
-
-#### **Preview Build**
-Untuk menguji aplikasi tanpa harus mendaftar ke Play Store/App Store.
-```bash
-eas build --profile preview --platform all
-```
-
-#### **Development Build**
-Untuk pengujian lokal dengan debug tools.
-```bash
-eas build --profile development --platform all
-```
-
-#### **Production Build**
-Untuk mengunggah ke Play Store atau App Store.
-```bash
-eas build --profile production --platform all
-```
-
----
-
-### 🚀 Instalasi Build di Perangkat
-1. Setelah build selesai, kamu akan mendapatkan link dari **Expo CLI**.
-2. Gunakan aplikasi **Expo Go** atau unduh file `.apk` / `.ipa` untuk instalasi langsung.
-
----
-
-## 📬 Kontak
-
-📧 Email: [ahyar12324@gmail.com](mailto:ahyar12324@gmail.com)  
-🌐 LinkedIn: [linkedin.com/in/akhyarrrrr](https://www.linkedin.com/in/akhyarrrrr)
-
----
-
-⭐ Jangan lupa beri **star** pada repository ini jika kamu merasa proyek ini bermanfaat! 😊
+- Buka QR sebagai tamu, cari dan baca pelajaran; masuk/daftar dari tindakan akun lalu kembali ke layar asal.
+- Force-close/buka ulang untuk memeriksa sesi; putuskan API sementara dan pastikan retry tidak mengeluarkan akun.
+- Jalankan praktik terpandu, ubah data, lihat tabel/PNG/Shiny, simpan beberapa plot, unduh ke File, serta hapus riwayat.
+- Jalankan R lalu pindah tab dan kembali sebelum/sesudah respons; tombol Run harus pulih, tanpa kehabisan kuota sesi.
+- Periksa pilihan dan R, simpan penyelesaian, lalu cek progres dari web/akun yang sama. Ubah revisi materi pada admin dan coba jawaban dari layar lama.
+- Cari/urutkan forum, like/simpan/komentar, buka detail dari ketiga daftar, buat posting dengan foto HEIC dan screenshot panjang; uji gagal upload dan izin galeri ditolak.
+- Tinjau konteks AI, kirim, uji retry, pindah pelajaran saat request berjalan, muat riwayat, dan konfirmasi penghapusan.
+- Periksa keyboard, safe area, VoiceOver, ukuran teks besar, koneksi LAN, PDF/tautan referensi, dan WebView Shiny. Login akun lain harus menampilkan data akun tersebut saja.

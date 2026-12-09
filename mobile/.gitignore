@@ -10,15 +10,6 @@ npm-debug.*
 *.orig.*
 web-build/
 .env
-.env.*
-!.env.example
-
-# credentials
-google-services.json
-GoogleService-Info.plist
-credentials.json
-client?secret*.json
-client_*.plist
 
 # macOS
 .DS_Store
@@ -28,3 +19,14 @@ client_*.plist
 
 expo-env.d.ts
 # @end expo-cli
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+firebase-admin*.json
+serviceAccount*.json
+
+.migration-cache/
+.local-export-ios/
+
+dist-*/

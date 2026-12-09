@@ -1,8 +1,10 @@
 "use client";
 
+
 import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { AuthContextProvider } from "./context/authContext";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function ClientWrapper({
   children,
@@ -10,12 +12,9 @@ export default function ClientWrapper({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    AOS.init({
-      once: true,
-      duration: 700,
-      easing: "ease-out-cubic",
-    });
+    const onError = (event: Event) => toast.error((event as CustomEvent<string>).detail, { toastId: (event as CustomEvent<string>).detail });
+    window.addEventListener("api-error", onError);
+    return () => window.removeEventListener("api-error", onError);
   }, []);
-
-  return <>{children}</>;
+  return <AuthContextProvider>{children}<ToastContainer position="bottom-right" autoClose={5000} /></AuthContextProvider>;
 }

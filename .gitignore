@@ -1,60 +1,23 @@
-# dependencies
 node_modules/
-
-# build output
 .next/
 .expo/
-dist/
-build/
-coverage/
-out/
-web-build/
-
-# local env
+.local/
+.superpowers/
 .env
 .env.*
 !.env.example
-
-# logs/runtime
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-firebase-debug.log*
-firebase-debug.*.log*
-*.pid
-*.pid.lock
-
-# credentials
-**/*firebase-adminsdk*.json
-**/serviceAccount*.json
-**/credentials.json
-**/client?secret*.json
-**/client_*.plist
-**/google-services.json
-**/GoogleService-Info.plist
-*.pem
-*.p8
-*.p12
-*.key
-*.jks
-*.mobileprovision
-
-# Firebase project binding
-backend/.firebaserc
-
-# OS/editor
-.DS_Store
 *.tsbuildinfo
-*.orig.*
-
-# AI tooling
-.claude/
-AGENTS.md
-CLAUDE.md
-
-# runtime artifacts (generated at runtime, not committed)
-backend/server.err
-backend/shiny.js
-backend/shiny_log.txt
+*.log
+**/*firebase-adminsdk*.json
+**/credentials.json
+**/client_secret*.json
+**/client_*.plist
+**/GoogleService-Info.plist
+**/google-services.json
+backend/uploads/
+backend/seed/*.csv
+backend/seed/*.xlsx
+backend/temp/
+mobile/dist/
+test-results/
+playwright-report/

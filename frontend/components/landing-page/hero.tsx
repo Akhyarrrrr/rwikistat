@@ -1,52 +1,70 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
+import Typed from "typed.js";
+import React from "react";
+import mipa from "@/public/mipa.jpeg";
 
 export default function Hero() {
-  return (
-    <section className="relative overflow-hidden bg-ink-50 pt-28 md:pt-32">
-      <div className="relative mx-auto grid min-h-[calc(100dvh-7rem)] max-w-6xl items-center gap-10 px-4 pb-16 md:grid-cols-[1.02fr_0.98fr] md:px-6">
-        <div className="rw-reveal">
-          <p className="mb-5 inline-flex rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm">
-            Statistik, R, dan diskusi dalam satu ruang belajar
-          </p>
-          <h1 className="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.04em] text-ink-950 md:text-7xl">
-            Belajar statistika R dengan alur yang rapi.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-ink-600">
-            Baca modul, jalankan kode R, simpan grafik, dan tanya komunitas tanpa pindah platform.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/signin" className="btn-primary px-6 py-3 text-base">
-              Mulai Belajar
-            </Link>
-            <Link href="#fitur" className="btn-secondary px-6 py-3 text-base">
-              Lihat Fitur
-            </Link>
-          </div>
-        </div>
+  const el = React.useRef(null);
 
-        <div className="rw-reveal stagger-2">
-          <div className="rw-panel overflow-hidden p-4">
-            <div className="flex items-center justify-between border-b border-ink-100 pb-3">
-              <div>
-                <p className="text-sm font-semibold text-ink-950">R Compiler</p>
-                <p className="text-xs text-ink-500">Modul 03: regresi linear</p>
+  React.useEffect(() => {
+    const typed = new Typed(el.current, {
+      strings: ["Lebih Mudah", "Lebih Seru", "Lebih Interaktif"],
+      typeSpeed: 100,
+      backSpeed: 50,
+      loop: true,
+    });
+
+    return () => {
+      typed.destroy();
+    };
+  }, []);
+
+  return (
+    <section className="relative scroll-smooth bg-white">
+      <div
+        className="  absolute left-1/2 transform -translate-x-1/2 bottom-0 pointer-events-none -z-1 box-border"
+        aria-hidden="true"
+      >
+        <div className="flex flex-col h-screen w-screen sm:h-fit opacity-25">
+          <Image className="" src={mipa} alt={""} />
+        </div>
+      </div>
+
+      <div className="w-full mx-auto px-4 sm:px-6">
+        {/* Hero content */}
+        <div className="pt-32 pb-12 md:pt-40 md:pb-20 h-screen">
+          {/* Section header */}
+          <div className="text-center pb-12 md:pb-16">
+            <h1
+              className="bg-gradient-to-t from-[#00726B] to-[#38B68D] text-transparent bg-clip-text p-2  text-5xl md:text-7xl lg:text-8xl font-semibold leading-tighter tracking-tighter mb-4 md:mt-16 pb-4"
+              data-aos="zoom-y-out"
+            >
+              Belajar <span className="font-extrabold">Statistika </span>
+              <span ref={el}></span> <br /> Menggunakan{" "}
+              <span className="font-extrabold"> Rwikistat</span>
+            </h1>
+            <div className="max-w-4xl mx-auto">
+              <p
+                className="text-xl text-gray-600 mb-8"
+                data-aos="zoom-y-out"
+                data-aos-delay="150"
+              >
+                Dapatkan Modul yang Mudah Dipahami dan Praktik Secara Langsung!
+              </p>
+              <div
+                className="max-w-xs mx-auto sm:max-w-none sm:flex sm:justify-center"
+                data-aos="zoom-y-out"
+                data-aos-delay="300"
+              >
+                <a
+                  className="py-3 px-5 rounded-md text-white hover:bg-[#225754] shadow-md font-s bg-[#00726B] w-full mb-4 sm:w-auto sm:mb-0"
+                  href="/signin"
+                >
+                  Belajar Sekarang
+                </a>
               </div>
-              <span className="rounded-lg bg-brand-50 px-3 py-1 font-mono text-xs font-semibold text-brand-700">ready</span>
-            </div>
-            <pre className="mt-4 overflow-hidden rounded-xl bg-ink-950 p-4 font-mono text-xs leading-6 text-brand-100">
-{`model <- lm(nilai ~ latihan)
-summary(model)
-plot(model)`}
-            </pre>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {["Modul", "Forum", "Compiler"].map((item) => (
-                <div key={item} className="rounded-xl border border-ink-100 bg-white p-4">
-                  <p className="font-mono text-2xl font-semibold text-brand-700">R</p>
-                  <p className="mt-2 text-sm font-semibold text-ink-800">{item}</p>
-                </div>
-              ))}
             </div>
           </div>
         </div>

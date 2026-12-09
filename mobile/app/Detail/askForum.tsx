@@ -1,298 +1,44 @@
-import React, { useEffect, useState } from "react";
-import {
-  ScrollView,
-  TextInput,
-  Text,
-  TouchableOpacity,
-  View,
-  Image,
-  Animated,
-  StatusBar,
-  useColorScheme,
-} from "react-native";
-import { router, Stack } from "expo-router";
-import * as ImagePicker from "expo-image-picker";
-import { Ionicons } from "@expo/vector-icons";
-import { useAuth } from "@/context/authContext";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import config from "@/config";
+import React,{useRef,useState} from 'react';
+import {Text,View} from 'react-native';
+import {useRouter} from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
+import * as ImageManipulator from 'expo-image-manipulator';
+import {File} from 'expo-file-system';
+import {useAuth} from '@/context/authContext';
+import {apiFetch} from '@/lib/api';
+import {draftKey} from '@/lib/learning';
+import {useDraft} from '@/lib/useDraft';
+import {useScreenActive} from '@/lib/useScreenActive';
+import {AccountGate,Button,Field,Loading,Notice,Page,RemoteImage,s} from '@/components/ui';
 
-interface ImagePickerResult {
-  canceled: boolean;
-  assets: { uri: string }[] | null;
+export default function AskForum(){const {user}=useAuth();return <Page title="Tulis diskusi" back><AccountGate><PostComposer key={user?.uid}/></AccountGate></Page>;}
+function PostComposer(){
+  const {user}=useAuth();const router=useRouter();const active=useScreenActive();const draft=useDraft(draftKey(user?.uid,'forum-post',1),{title:'',topics:'',images:[] as string[]});const [busy,setBusy]=useState(false);const [processing,setProcessing]=useState(false);const [error,setError]=useState('');const locked=useRef(false);
+  const pick=async()=>{
+    if(locked.current||draft.value.images.length>=3)return;locked.current=true;setProcessing(true);setError('');
+    try{
+      const permission=await ImagePicker.requestMediaLibraryPermissionsAsync();if(!permission.granted)throw new Error('Izinkan akses foto di pengaturan iPhone untuk memilih lampiran.');
+      const result=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],allowsEditing:false,quality:1});if(result.canceled||!result.assets?.[0])return;
+      const asset=result.assets[0];
+      // Re-encode HEIC and other gallery formats so MIME matches the uploaded JPEG.
+      const resize=asset.width>=asset.height?{width:Math.min(asset.width||1280,1280)}:{height:Math.min(asset.height||1280,1280)};
+      const image=await ImageManipulator.manipulateAsync(asset.uri,[{resize}],{format:ImageManipulator.SaveFormat.JPEG,compress:.8});
+      if(new File(image.uri).size>5*1024*1024)throw new Error('Gambar masih lebih dari 5 MB. Pilih gambar yang lebih kecil.');
+      draft.setValue(value=>({...value,images:[...value.images,image.uri]}));
+    }catch(failure){setError(failure instanceof Error?failure.message:'Foto gagal diproses. Pilih foto lain.');}finally{locked.current=false;setProcessing(false);}
+  };
+  const send=async()=>{
+    if(locked.current)return;setError('');if(!draft.value.title.trim()||!draft.value.topics.trim()){setError('Isi judul dan pembahasan diskusi.');return;}
+    locked.current=true;setBusy(true);
+    try{
+      const form=new FormData();form.append('title',draft.value.title.trim());form.append('topics',draft.value.topics.trim());
+      for(const [index,uri] of draft.value.images.entries()){
+        if(!new File(uri).exists)throw new Error('Salah satu lampiran sudah tidak tersedia di perangkat. Hapus lampiran tersebut lalu pilih ulang. Draft teks tetap tersimpan.');
+        form.append('images',{uri,name:`lampiran-${index+1}.jpg`,type:'image/jpeg'} as unknown as Blob);
+      }
+      const result=await(await apiFetch('/api/forum',{method:'POST',body:form})).json();await draft.reset();if(active.current)router.replace({pathname:'/Detail/detailForum',params:{id:result.id}});
+    }catch(failure){setError(failure instanceof Error?failure.message:'Diskusi belum terkirim. Draft tetap tersimpan.');}finally{locked.current=false;setBusy(false);}
+  };
+  if(!draft.ready)return <Loading label="Memuat draft diskusi…"/>;
+  return <View style={s.section}><Text style={s.title}>Apa yang sedang kamu pelajari?</Text><Text style={s.body}>Sertakan data, kode, atau hasil yang membuatmu bingung agar pembahasan lebih jelas.</Text><Field label="Judul" value={draft.value.title} onChangeText={title=>draft.setValue(value=>({...value,title}))} maxLength={200} editable={!busy&&!processing}/><Field label="Isi diskusi" multiline value={draft.value.topics} onChangeText={topics=>draft.setValue(value=>({...value,topics}))} maxLength={50000} editable={!busy&&!processing} style={{minHeight:210}}/>{draft.value.images.map((uri,index)=><View key={uri} style={s.card}><RemoteImage uri={uri} label={`Lampiran ${index+1}`}/><Button title={`Hapus lampiran ${index+1}`} secondary disabled={busy||processing} onPress={()=>draft.setValue(value=>({...value,images:value.images.filter((_image,i)=>i!==index)}))}/></View>)}<Button title={`Tambah foto · ${draft.value.images.length}/3`} secondary busy={processing} disabled={busy||draft.value.images.length>=3} onPress={()=>void pick()}/><Text style={s.small}>Maksimal 3 foto. Foto diubah ke JPEG dan diperkecil sebelum dikirim. Draft disimpan pada perangkat ini.</Text><Notice error message={draft.storageError||error}/><Button title="Terbitkan diskusi" busy={busy} disabled={processing} onPress={()=>void send()}/></View>;
 }
-
-const AskForum = () => {
-  const [topic, setTopic] = useState("");
-  const [description, setDescription] = useState("");
-  const [images, setImages] = useState<string[]>([]);
-  const [image, setImage] = useState<string | null>(null);
-  const { getAccessToken, getUser } = useAuth();
-  const [user, setUser] = useState<any>(null);
-  const [successMessage, setSuccessMessage] = useState("");
-  const slideAnim = useState(new Animated.Value(0))[0];
-  const scheme = useColorScheme();
-
-  useEffect(() => {
-    const fetchUserData = async () => {
-      const dataUser = await getUser();
-      const storedUser = await AsyncStorage.getItem("user");
-
-      if (!dataUser?.uid) {
-        if (storedUser) {
-          setUser(JSON.parse(storedUser));
-        }
-      } else setUser(dataUser);
-    };
-    fetchUserData();
-  }, [getUser]);
-
-  useEffect(() => {
-    if (successMessage) {
-      Animated.timing(slideAnim, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-      }).start(() => {
-        setTimeout(() => {
-          Animated.timing(slideAnim, {
-            toValue: 0,
-            duration: 500,
-            useNativeDriver: true,
-          }).start(() => setSuccessMessage(""));
-        }, 2000);
-      });
-    }
-  }, [successMessage, slideAnim]);
-
-  const pickImage = async () => {
-    let result: ImagePickerResult = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      quality: 1,
-    });
-
-    if (!result.canceled) {
-      if (result.assets) {
-        const selectedUri = result.assets[0].uri;
-
-        // Check if the format is supported
-        const allowedFormats = [
-          "jpeg",
-          "jpg",
-          "png",
-          "heic",
-          "heif",
-          "webp",
-          "gif",
-          "bmp",
-          "tiff",
-          "tif",
-          "svg",
-          "raw",
-          "cr2",
-          "nef",
-          "pdf",
-        ];
-        const fileExtension = selectedUri.split(".").pop()?.toLowerCase();
-
-        if (allowedFormats.includes(fileExtension || "")) {
-          setImage(selectedUri);
-          setImages([...images, selectedUri]);
-        } else {
-          setSuccessMessage("Format file tidak didukung.");
-        }
-      }
-    }
-  };
-
-  const submitQuestion = async () => {
-    if (!topic || !description || !user?.uid) {
-      setSuccessMessage("Topik, deskripsi, dan user wajib diisi.");
-      return;
-    }
-
-    try {
-      const accessToken = await getAccessToken();
-      const formData: any = new FormData();
-      formData.append("topics", description);
-      formData.append("title", topic);
-      formData.append("uid", user?.uid);
-      images.forEach((imgUri, index) => {
-        formData.append(`images`, {
-          uri: imgUri,
-          name: `image${index + 1}.jpg`,
-          type: "image/jpeg",
-        });
-      });
-
-      const response = await fetch(
-        `${config.API_URL}/api/forum/`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-          body: formData,
-        }
-      );
-
-      if (response.ok) {
-        setSuccessMessage("Pertanyaan telah dikirim.");
-        setTopic("");
-        setDescription("");
-        setImages([]);
-        setImage(null);
-      } else {
-        setSuccessMessage("Terjadi kesalahan saat mengirim pertanyaan.");
-      }
-    } catch (error) {
-      console.error("Error submitting question:", error);
-      setSuccessMessage("Terjadi kesalahan saat mengirim pertanyaan.");
-    }
-  };
-
-  const handleBack = () => {
-    router.replace("../../main/Forum");
-  };
-
-  return (
-    <>
-      <StatusBar
-        barStyle={scheme === "dark" ? "dark-content" : "dark-content"}
-        backgroundColor="#ffffff"
-        translucent
-      />
-      <Stack.Screen
-        options={{
-          title: "Tanyakan Sesuatu",
-          headerStyle: { backgroundColor: "#00726B" },
-          headerTintColor: "#fff",
-          headerTitleStyle: { fontFamily: "poppinsSemiBold", fontSize: 18 },
-          headerBackTitle: "Forum",
-          headerLeft: () => (
-            <TouchableOpacity onPress={handleBack} className="mr-8">
-              <Ionicons name="chevron-back" size={24} color="#fff" />
-            </TouchableOpacity>
-          ),
-        }}
-      />
-      <ScrollView className="flex-1 p-4 bg-white">
-        <Text className="mb-1 text-base text-black font-poppinsSemiBold">
-          Judul Topik
-        </Text>
-
-        <TextInput
-          className="p-2 mb-4 border border-gray-300 rounded-md font-poppins"
-          placeholder="Berikan informasi yang spesifik..."
-          placeholderTextColor={"#9e9e9e"}
-          value={topic}
-          onChangeText={setTopic}
-          style={{ textAlignVertical: "center" }}
-        />
-
-        <Text className="text-base text-black font-poppinsSemiBold">
-          Deskripsi Penjelasan
-        </Text>
-        <TextInput
-          className="p-2 mb-4 border border-gray-300 rounded-md font-poppins"
-          placeholder="Jelaskan masalah anda sesuai dengan judul..."
-          placeholderTextColor={"#9e9e9e"}
-          value={description}
-          onChangeText={setDescription}
-          multiline
-          numberOfLines={5}
-          style={{ textAlignVertical: "top" }}
-        />
-
-        <TouchableOpacity
-          className="flex flex-row items-center justify-center p-4 mb-6 border border-gray-300 rounded-md bg-softgray font-poppins"
-          onPress={pickImage}
-        >
-          <Ionicons name="image-outline" size={24} color="#00726B" />
-          <Text className="ml-2 text-primary font-poppinsSemiBold">
-            Tambahkan Foto Dari Galeri
-          </Text>
-        </TouchableOpacity>
-
-        {image && (
-          <View style={{ width: "100%", aspectRatio: 1, position: "relative" }}>
-            <Image
-              source={{ uri: image }}
-              style={{
-                width: "100%",
-                height: "100%",
-                borderRadius: 5,
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.25,
-                shadowRadius: 3.84,
-              }}
-              resizeMode="contain"
-            />
-
-            <TouchableOpacity
-              onPress={() => {
-                setImage(null);
-                setImages(images.filter((imgUri) => imgUri !== image));
-              }}
-              style={{
-                position: "absolute",
-                top: 10,
-                right: 10,
-                backgroundColor: "#00726B",
-                borderRadius: 5,
-                borderColor: "#00726B",
-                padding: 5,
-              }}
-            >
-              <Ionicons name="close" size={30} color="white" />
-            </TouchableOpacity>
-          </View>
-        )}
-
-        <TouchableOpacity
-          className="bg-[#00726B] rounded-md p-4 items-center mt-2"
-          onPress={submitQuestion}
-        >
-          <Text className="text-white font-poppinsSemiBold">Tanyakan</Text>
-        </TouchableOpacity>
-      </ScrollView>
-
-      {successMessage && (
-        <Animated.View
-          style={{
-            position: "absolute",
-            bottom: 40,
-            alignSelf: "center",
-            paddingVertical: 10,
-            paddingHorizontal: 20,
-            backgroundColor: "#00726B",
-            borderRadius: 5,
-            opacity: slideAnim,
-            transform: [
-              {
-                translateY: slideAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [50, 0],
-                }),
-              },
-            ],
-          }}
-        >
-          <Text
-            style={{
-              color: "white",
-              fontFamily: "poppinsSemiBold",
-              textAlign: "center",
-            }}
-          >
-            {successMessage}
-          </Text>
-        </Animated.View>
-      )}
-    </>
-  );
-};
-
-export default AskForum;

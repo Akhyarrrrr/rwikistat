@@ -1,193 +1,54 @@
 "use client";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { UserAuth } from '@/app/context/authContext';
+import { communityApi, errorMessage } from '@/components/community/api';
+import useSavedDraft from '@/components/community/useSavedDraft';
+import ForumCard, { Author } from '@/components/forum/ForumCard';
+import type { ForumComment, ForumPost } from '@/components/forum/types';
 
-import React, { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import axios from "axios";
-import { auth } from "@/lib/firebase";
-import { usePathname } from "next/navigation";
-import Image from "next/image";
-import TimeAgo from "react-timeago";
-import { UserAuth } from "@/app/context/authContext";
-import { BiCommentDetail } from "react-icons/bi";
-import LikeButton from "@/components/LikeButton";
-import { MdVerified } from "react-icons/md";
-import Link from "next/link";
-import config from "@/lib/config";
-import Bookmark from "@/components/Bookmark";
-import { SkeletonBlock, SkeletonLine } from "@/components/Skeleton";
-
-function Avatar({ src, name, size = 50 }: { src?: string; name?: string; size?: number }) {
-  if (src) return <Image src={src} alt={name || "Avatar"} width={size} height={size} className="rounded-xl object-cover" />;
-  return (
-    <div className="flex rounded-xl bg-brand-50 font-semibold text-brand-700" style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
-      {(name || "U").slice(0, 1).toUpperCase()}
-    </div>
-  );
-}
-
-export default function DetailPage() {
-  useEffect(() => {
-    document.title = "Forum | RWikiStat";
-  }, []);
-
+export default function ForumDetail() {
+  const { forumId } = useParams<{ forumId: string }>();
   const { user } = UserAuth();
-  const pathname = usePathname();
-  const forumId = pathname.split("/")[2];
-  const [commentInput, setCommentInput] = useState({ text: "", uid: "" });
-  const [detailForum, setDetailForum] = useState<any>(null);
-  const [comments, setComments] = useState<any[]>([]);
-
-  const fetchComments = async (topicId: string, headers: { Authorization: string }) => {
-    const response = await fetch(`${config.API_URL}/api/forum/${topicId}/comments`, { headers });
-    if (!response.ok) throw new Error("Gagal mengambil komentar.");
-    const data = await response.json();
-    setComments(
-      data.sort((a: any, b: any) => {
-        const dateA = a.data.createdAt._seconds * 1000 + a.data.createdAt._nanoseconds / 1000000;
-        const dateB = b.data.createdAt._seconds * 1000 + b.data.createdAt._nanoseconds / 1000000;
-        return dateB - dateA;
-      })
-    );
-  };
-
-  useEffect(() => {
-    if (!forumId) return;
-    const storedToken = localStorage.getItem("customToken");
-    const headers = { Authorization: `Bearer ${storedToken}` };
-
-    fetch(`${config.API_URL}/api/forum/${forumId}`, { headers })
-      .then((response) => {
-        if (!response.ok) throw new Error("Gagal mengambil data postingan.");
-        return response.json();
-      })
-      .then((data) => setDetailForum(data))
-      .catch((error) => console.error("Gagal mengambil data postingan:", error));
-
-    fetchComments(forumId, headers).catch((error) => console.error("Gagal mengambil komentar:", error));
+  const router = useRouter();
+  const [post, setPost] = useState<ForumPost | null>(null);
+  const [comments, setComments] = useState<ForumComment[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [commentsLoading, setCommentsLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [commentError, setCommentError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const lock = useRef(false);
+  const generation = useRef(0);
+  const commentsGeneration = useRef(0);
+  const { draft, setDraft, ready, storageError } = useSavedDraft(`rwikistat:comment:${user?.uid}:${forumId}`, { text: '' });
+  const loadComments = useCallback(async () => {
+    const version = ++commentsGeneration.current;
+    setCommentsLoading(true); setCommentError('');
+    try { const result = await communityApi<ForumComment[]>(`/api/forum/${encodeURIComponent(forumId)}/comments`); if (version === commentsGeneration.current) setComments(result); }
+    catch (failure) { if (version === commentsGeneration.current) setCommentError(errorMessage(failure)); }
+    finally { if (version === commentsGeneration.current) setCommentsLoading(false); }
   }, [forumId]);
-
-  const handleCommentInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setCommentInput((input) => ({ ...input, [name]: value }));
-  };
-
-  const handleCommentSubmit = async (event: FormEvent, topicId: string) => {
-    event.preventDefault();
+  const load = useCallback(async () => {
+    const version = ++generation.current; setLoading(true); setError('');
+    try { const result = await communityApi<ForumPost>(`/api/forum/${encodeURIComponent(forumId)}`); if (version === generation.current) setPost(result); }
+    catch (failure) { if (version === generation.current) setError(errorMessage(failure)); }
+    finally { if (version === generation.current) setLoading(false); }
+  }, [forumId]);
+  const invalidate = useCallback(() => { generation.current++; commentsGeneration.current++; }, []);
+  useEffect(() => { void load(); void loadComments(); return invalidate; }, [load, loadComments, invalidate]);
+  async function comment(event: FormEvent) {
+    event.preventDefault(); if (lock.current || commentsLoading || !draft.text.trim()) return;
+    lock.current = true; setBusy(true); setCommentError('');
     try {
-      const uid = auth.currentUser ? auth.currentUser.uid : null;
-      if (!uid) return;
-
-      const storedToken = localStorage.getItem("customToken");
-      const headers = { Authorization: `Bearer ${storedToken}` };
-      const response = await axios.post(`${config.API_URL}/api/forum/${topicId}/comments`, { text: commentInput.text, uid }, { headers });
-
-      if (response.status === 200) {
-        setCommentInput({ text: "", uid: "" });
-        fetchComments(topicId, headers).catch((error) => console.error("Gagal mengambil komentar:", error));
-      }
-    } catch (error) {
-      console.error("Gagal menambahkan komentar:", error);
-    }
-  };
-
-  return (
-    <main className="rw-page max-w-4xl">
-      {detailForum ? (
-        <article className="rw-card p-5 md:p-6">
-          <Link href={`/profile/${detailForum.data.uid || ""}`} className="flex items-center gap-3">
-            <Avatar src={detailForum.user.photoURL} name={detailForum.user.displayName} />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1">
-                <p className="truncate font-semibold text-ink-950">{detailForum.user.displayName}</p>
-                {detailForum.user.verified ? <MdVerified size={17} className="shrink-0 text-brand-600" /> : null}
-              </div>
-              <p className="text-xs text-ink-500">
-                <TimeAgo date={new Date(detailForum.data.createdAt._seconds * 1000)} />
-              </p>
-            </div>
-          </Link>
-
-          <div className="mt-5">
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink-950 md:text-3xl">{detailForum.data.title}</h1>
-            <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-ink-700">{detailForum.data.topics}</p>
-            <div className="mt-5 grid gap-3">
-              {(detailForum.data.images || []).map((image: string, index: number) => (
-                <Image key={image} src={image} width={1200} height={800} alt={`Gambar ${index + 1}`} className="rounded-2xl border border-ink-200 object-cover" />
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-5 flex items-center gap-4 border-t border-ink-100 pt-4 text-sm text-ink-600">
-            <div className="flex items-center gap-1">
-              <LikeButton itemId={detailForum.id} />
-              <span>{detailForum.data.likes}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <BiCommentDetail size={20} />
-              <span>{detailForum.commentCount}</span>
-            </div>
-            <Bookmark itemId={detailForum.id} />
-          </div>
-
-          {user ? (
-            <form className="mt-5 flex gap-3 border-t border-ink-100 pt-5" onSubmit={(e) => handleCommentSubmit(e, detailForum.id)}>
-              <input
-                type="text"
-                name="text"
-                autoComplete="off"
-                className="input-field"
-                placeholder="Tambahkan komentar"
-                value={commentInput.text}
-                onChange={handleCommentInputChange}
-                required
-              />
-              <button type="submit" className="btn-primary min-w-36">
-                Kirim
-              </button>
-            </form>
-          ) : (
-            <p className="mt-5 rounded-xl bg-ink-50 px-4 py-3 text-sm text-ink-600">Login terlebih dahulu untuk berkomentar.</p>
-          )}
-        </article>
-      ) : (
-        <div className="animate-pulse space-y-4 p-6">
-          <div className="flex items-center gap-3">
-            <SkeletonBlock className="size-12 rounded-xl" />
-            <div className="flex-1 space-y-2">
-              <SkeletonLine width="w-1/3" />
-              <SkeletonLine width="w-1/4" />
-            </div>
-          </div>
-          <SkeletonBlock className="h-6 w-3/4" />
-          <SkeletonBlock className="h-4 w-full" />
-          <SkeletonBlock className="h-4 w-2/3" />
-          <SkeletonBlock className="h-24 w-full" />
-        </div>
-      )}
-
-      {comments.length > 0 ? (
-        <section className="mt-5 rw-card p-5">
-          <h2 className="text-lg font-semibold text-ink-950">Komentar</h2>
-          <div className="mt-4 grid gap-4">
-            {comments.map((comment: any) => (
-              <article key={comment.id} className="rounded-xl border border-ink-100 bg-ink-50/60 p-4">
-                <div className="flex items-center gap-3">
-                  <Avatar src={comment.user.photoURL} name={comment.user.displayName} />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1">
-                      <p className="truncate font-semibold text-ink-950">{comment.user.displayName}</p>
-                      {comment.user.verified ? <MdVerified size={17} className="shrink-0 text-brand-600" /> : null}
-                    </div>
-                    <p className="text-xs text-ink-500">
-                      <TimeAgo date={new Date(comment.data.createdAt._seconds * 1000)} />
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-ink-700">{comment.data.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-    </main>
-  );
+      const result = await communityApi<{ id: string }>(`/api/forum/${encodeURIComponent(forumId)}/comments`, { method: 'POST', body: JSON.stringify({ text: draft.text.trim() }) });
+      const text = draft.text.trim(); setDraft({ text: '' });
+      setPost(current => current && { ...current, commentCount: current.commentCount + 1 });
+      if (user) setComments(current => [{ id: result.id, data: { uid: user.uid, text, createdAt: { _seconds: Math.floor(Date.now() / 1000) } }, user: { uid: user.uid, displayName: user.displayName || 'Anda', photoURL: user.photoURL || '' } }, ...current]);
+    } catch (failure) { setCommentError(errorMessage(failure)); }
+    finally { lock.current = false; setBusy(false); }
+  }
+  return <div className="community-page community-narrow"><Link className="community-link" href="/forum">Kembali ke forum</Link>{loading ? <p role="status">Memuat diskusi…</p> : error ? <div role="alert" className="community-alert"><p>{error}</p><button className="community-button" onClick={() => void load()}>Coba lagi</button></div> : post && <><ForumCard detail post={post} onChange={setPost} onDelete={() => router.replace('/forum')} onDeleting={() => setDeleting(true)} />{!deleting && <section className="community-panel community-stack" id="komentar"><h2>Komentar · {post.commentCount || 0}</h2><form className="community-stack" onSubmit={comment}><label className="community-field">Tambahkan penjelasan atau jawaban<textarea rows={4} required maxLength={10000} disabled={busy || !ready} value={draft.text} onChange={event => setDraft({ text: event.target.value })} /></label><p className="community-muted">Draf komentar tersimpan untuk akun ini pada browser ini.</p><button className="learning-button" disabled={busy || !ready || !draft.text.trim()}>{busy ? 'Mengirim komentar…' : 'Kirim komentar'}</button></form>{storageError && <p role="alert" className="community-alert">{storageError}</p>}{commentError && <div role="alert" className="community-alert"><p>{commentError}</p><button className="community-button" disabled={busy} onClick={() => void loadComments()}>Muat ulang komentar</button></div>}{commentsLoading ? <p role="status">Memuat komentar…</p> : comments.length === 0 ? <p>Belum ada komentar. Mulai dengan penjelasan atau pertanyaan lanjutan.</p> : comments.map(item => <article className="community-comment" key={item.id}><Author user={{ ...item.user, uid: item.data.uid }} seconds={item.data.createdAt?._seconds} /><p className="forum-body">{item.data.text}</p></article>)}</section>}</>}</div>;
 }

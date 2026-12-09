@@ -5,43 +5,39 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start -p 3100",
-    "lint": "eslint ."
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@headlessui/react": "^2.2.10",
-    "@monaco-editor/react": "^4.7.0",
-    "@mui/icons-material": "^9.2.0",
-    "@mui/joy": "^5.0.0-beta.52",
-    "@mui/material": "^9.2.0",
-    "@tailwindcss/postcss": "^4.3.2",
-    "@uiw/react-markdown-preview": "^5.2.1",
-    "aos": "^2.3.4",
-    "axios": "^1.18.1",
-    "firebase": "^12.15.0",
-    "monaco-editor": "^0.55.1",
-    "next": "^16.2.10",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-icons": "^5.7.0",
-    "react-timeago": "^8.3.0"
-  },
-  "devDependencies": {
-    "@types/aos": "^3.0.8",
-    "@types/node": "^26.1.0",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "autoprefixer": "^10.5.2",
-    "eslint": "^9.39.4",
-    "eslint-config-next": "^16.2.10",
-    "postcss": "^8.5.16",
-    "tailwindcss": "^4.3.2",
-    "typescript": "^6.0.3"
+    "axios": "^1.6.1",
+    "firebase": "13.1.0",
+    "flowbite": "^2.0.0",
+    "next": "15.5.28",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "react-icons": "^4.12.0",
+    "react-markdown": "^9.0.1",
+    "react-toastify": "11.1.0",
+    "remark-gfm": "^4.0.0",
+    "typed.js": "^2.1.0"
   },
   "overrides": {
-    "dompurify": "^3.4.11",
-    "postcss": "^8.5.16"
+    "postcss-selector-parser": "7.1.7",
+    "postcss": "$postcss",
+    "@grpc/grpc-js": "1.14.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10",
+    "eslint": "^8",
+    "eslint-config-next": "15.5.28",
+    "postcss": "8.5.31",
+    "tailwindcss": "^3",
+    "typescript": "^5"
   }
 }
