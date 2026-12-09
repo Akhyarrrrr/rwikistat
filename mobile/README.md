@@ -1,6 +1,6 @@
-# RWikiStat mobile — Expo Go lokal
+# RWikiStat mobile
 
-Target: Expo Go SDK 58, Expo 58.0.19, React 19.3.0, React Native 0.88.0. Gunakan Node 24.18 atau lebih baru. Tidak diperlukan native build untuk alur ini.
+Target Expo Go SDK 58 dengan Expo 58.1.2, React 19.3.0, dan React Native 0.88.2. Gunakan Node 24.18 atau lebih baru.
 
 ## Menjalankan di iPhone
 
@@ -12,6 +12,21 @@ Target: Expo Go SDK 58, Expo 58.0.19, React 19.3.0, React Native 0.88.0. Gunakan
 Firebase JS SDK web/mobile disamakan ke 13.1.0. Layar 4.0.3 memakai NativeWind dan Tailwind seperti source asli. Gunakan akun NIM demo untuk autentikasi di Expo Go lokal.
 
 Tanpa env, host berasal dari Expo `hostUri`. Endpoint cloud ditolak; `localhost` pada iPhone menunjuk ke iPhone sendiri. API 8080, Auth Emulator 9099, dan port Metro harus terjangkau melalui LAN.
+
+## Build APK lokal di Windows
+
+Siapkan Android Studio dengan Android SDK Platform 37.0, Build-Tools 37.0.0, dan NDK 27.1.12297006. Atur `JAVA_HOME` ke JBR Android Studio dan `ANDROID_HOME` ke Android SDK. Isi `.env.local` dengan alamat LAN seperti di atas sebelum membuat APK, karena alamat API dan Auth Emulator disertakan saat bundling.
+
+Untuk build Android di Windows, gunakan salinan folder `mobile` di path pendek seperti `D:\r403`. Opsi Gradle di bawah membatasi panjang path berkas objek CMake agar dapat dibuat oleh Ninja bawaan Android SDK. Dari folder tersebut, jalankan:
+
+```powershell
+npm ci
+npx expo prebuild --platform android --no-install
+Set-Location android
+.\gradlew.bat :app:assembleRelease "-PreactNativeArchitectures=arm64-v8a,x86_64" "-Pexpo.android.cmakeObjectPathMax=240"
+```
+
+APK ada di `android/app/build/outputs/apk/release/app-release.apk`. Template Expo menandatangani APK ini dengan kunci debug untuk pengujian lokal. APK dapat dibuka tanpa Metro dan tetap memerlukan API, Firebase Emulator, serta runtime R di jaringan lokal.
 
 ## Alur aplikasi
 
