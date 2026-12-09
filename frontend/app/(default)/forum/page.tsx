@@ -13,7 +13,7 @@ import Bookmark from "@/components/Bookmark";
 import ModalClose from "@mui/joy/ModalClose";
 import Sheet from "@mui/joy/Sheet";
 import Modal from "@mui/joy/Modal";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import { IoSearch } from "react-icons/io5";
 import { MdVerified } from "react-icons/md";
 import { ToastContainer, toast } from "react-toastify";

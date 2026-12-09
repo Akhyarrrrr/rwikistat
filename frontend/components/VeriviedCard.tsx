@@ -1,5 +1,5 @@
 import { MdVerified } from "react-icons/md";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import Link from "next/link";
 import * as React from "react";
 import Button from "@mui/joy/Button";

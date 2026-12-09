@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import profile from "@/assets/images/profile.png";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import axios from "axios";
 import Tabs from "@mui/joy/Tabs";
 import TabList from "@mui/joy/TabList";

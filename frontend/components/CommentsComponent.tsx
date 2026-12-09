@@ -6,7 +6,7 @@ import { auth } from "../app/firebaseConfig";
 import { usePathname } from "next/navigation";
 import Spinner from "./Spinner";
 import UserInfo from "./UserInfo";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import BaseTimeAgo from "react-timeago";
 const TimeAgo = BaseTimeAgo as React.ComponentType<React.ComponentProps<typeof BaseTimeAgo> & { className?: string }>;

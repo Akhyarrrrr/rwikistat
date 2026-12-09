@@ -4,7 +4,7 @@ import axios from "axios";
 import { auth } from "@/app/firebase";
 import { usePathname } from "next/navigation";
 import Spinner from "@/components/Spinner";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import BaseTimeAgo from "react-timeago";
 const TimeAgo = BaseTimeAgo as React.ComponentType<React.ComponentProps<typeof BaseTimeAgo> & { className?: string }>;

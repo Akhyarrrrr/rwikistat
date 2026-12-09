@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import Link from "next/link";
 import BaseTimeAgo from "react-timeago";
 const TimeAgo = BaseTimeAgo as React.ComponentType<React.ComponentProps<typeof BaseTimeAgo> & { className?: string }>;

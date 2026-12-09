@@ -17,7 +17,7 @@ import TabList from "@mui/joy/TabList";
 import Tab from "@mui/joy/Tab";
 import TabPanel from "@mui/joy/TabPanel";
 import { ListItemDecorator } from "@mui/joy";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import Pagination from "@/components/Pagination";
 import { MdVerified } from "react-icons/md";
 import StarRating from "@/components/StarRating";

@@ -34,7 +34,7 @@ import { KeyboardArrowDown as KeyboardArrowDownIcon } from "@mui/icons-material"
 import { LibraryBooks as LibraryBooksIcon } from "@mui/icons-material";
 import { Verified as VerifiedIcon } from "@mui/icons-material";
 import { Sms as SmsIcon } from "@mui/icons-material";
-import Image from "next/image";
+import Image from "@/components/MediaImage";
 import RwikiLogo from "@/public/logo-horizontal.png";
 import { History as HistoryIcon } from "@mui/icons-material";
 import config from "@/config.js";
