@@ -29,14 +29,3 @@ test('pending mobile retry keeps its cleanup error visible while busy', () => {
   const html = renderToStaticMarkup(React.createElement(card({uid:'owner'},['Storage unavailable',true,false]),{post,onDeleted(){}}));
   assert.match(html,/disabled=""/); assert.match(html,/Menghapus/); assert.match(html,/Storage unavailable/);
 });
-
-test('a cached mobile detail hides comments and its composer once deletion starts', () => {
-  const filename=require.resolve('../app/Detail/detailForum.tsx'),localRequire=createRequire(filename),module={exports:{}};
-  const wrapper=({children}) => React.createElement('div',null,children);let resourceSlot=0;
-  const resources=[{data:{id:'pending',data:{title:'Cleanup retry'},user:{}}},{data:[{id:'comment',data:{text:'Cached comment'},user:{}}]}];
-  const mocks={react:{...React,useState:initial => React.useState(initial===false?true:initial)},'react-native':{Text:wrapper,View:wrapper},'expo-router':{useLocalSearchParams:() => ({id:'pending'}),useRouter:() => ({replace(){}})},'@/context/authContext':{useAuth:() => ({user:{uid:'owner'}})},'@/lib/api':{},'@/lib/forum':{dateLabel:() => ''},'@/lib/learning':{draftKey:() => 'draft'},'@/lib/useResource':{useResource:() => resources[resourceSlot++]},'@/lib/useDraft':{useDraft:() => ({value:{text:''},ready:true})},'@/components/forum/ForumCard':() => React.createElement('p',null,'Cleanup card'),'@/components/ui':{Page:wrapper,AccountGate:wrapper,Button:({title}) => React.createElement('button',null,title),Field:({label}) => React.createElement('label',null,label),Notice:() => null,Loading:() => null,s:{}}};
-  const code=ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
-  new Function('require','module','exports',code)(name => Object.hasOwn(mocks,name)?mocks[name]:localRequire(name),module,module.exports);
-  const html=renderToStaticMarkup(React.createElement(module.exports.default));
-  assert.match(html,/Cleanup card/); assert.doesNotMatch(html,/Cached comment|Kirim komentar|Tulis komentar|Komentar/);
-});

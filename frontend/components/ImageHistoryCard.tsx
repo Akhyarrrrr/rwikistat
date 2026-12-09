@@ -1,43 +1,141 @@
-"use client";
-import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import * as React from 'react';
+import Button from '@mui/joy/Button';
+import Modal from '@mui/joy/Modal';
+import ModalClose from '@mui/joy/ModalClose';
+import Sheet from '@mui/joy/Sheet';
+import { FaDownload } from 'react-icons/fa';
+import { MdDeleteForever } from 'react-icons/md';
 import { apiFetch } from '@/lib/api';
-import config from '@/config.js';
-import Image from '@/components/SafeImage';
 
-interface HistoryCardProps { id: number | string; onDelete?: (id: number | string) => void; imageName: string; imageUrl: string; status?: string; cleanupNotice?: string }
-export default function ImageHistoryCard({ id, imageName, onDelete, status = 'ready', cleanupNotice }: HistoryCardProps) {
-  const ready = status === 'ready';
-  const [open, setOpen] = useState(false);
-  const [url, setUrl] = useState('');
-  const [previewError, setPreviewError] = useState('');
-  const [error, setError] = useState('');
-  const [retry, setRetry] = useState(0);
-  const [busy, setBusy] = useState('');
-  const lock = useRef(false);
-  useEffect(() => {
-    if (!open || !ready) return;
-    let active = true, objectUrl = '';
-    setUrl(''); setPreviewError('');
-    apiFetch(`${config.API_URL}/api/history/download/${encodeURIComponent(id)}`).then(response => response.blob()).then(blob => { objectUrl = URL.createObjectURL(blob); if (active) setUrl(objectUrl); else URL.revokeObjectURL(objectUrl); }).catch(failure => { if (active) setPreviewError(failure instanceof Error ? failure.message : 'Gambar belum dapat dimuat.'); });
-    return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
-  }, [id, open, ready, retry]);
-  async function download() {
-    if (lock.current || !ready) return;
-    lock.current = true; setBusy('download'); setError('');
+interface ImageHistoryProps {
+  id: string | number;
+  imageName: string;
+  imageUrl: string;
+  status?: string;
+  onDelete?: (id: string | number) => void;
+}
+
+export default function ImageHistoryCard({ id, imageName, status, onDelete }: ImageHistoryProps) {
+  const [open, setOpen] = React.useState(false);
+  const [url, setUrl] = React.useState('');
+  const [error, setError] = React.useState('');
+  const [busy, setBusy] = React.useState(false);
+  const [deleted, setDeleted] = React.useState(false);
+  const pending = status === 'pending-delete';
+
+  React.useEffect(() => {
+    if (!open || pending) return;
+    const controller = new AbortController();
+    let media = '';
+    apiFetch('/api/history/download/' + encodeURIComponent(id), { signal: controller.signal })
+      .then(response => response.blob())
+      .then(blob => {
+        if (!controller.signal.aborted) {
+          media = URL.createObjectURL(blob);
+          setUrl(media);
+        }
+      })
+      .catch(failure => { if (!controller.signal.aborted) setError(failure.message); });
+    return () => { controller.abort(); if (media) URL.revokeObjectURL(media); };
+  }, [id, open, pending]);
+
+  function close() { setOpen(false); setUrl(''); setError(''); }
+
+  function handleDownload() {
+    if (!url) return;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = imageName;
+    link.click();
+  }
+
+  async function handleDelete() {
+    if (busy) return;
+    setBusy(true);
     try {
-      const response = await apiFetch(`${config.API_URL}/api/history/download/${encodeURIComponent(id)}`);
-      const blob = await response.blob(); const objectUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement('a'); anchor.href = objectUrl; anchor.download = imageName.toLowerCase().endsWith('.png') ? imageName : `${imageName}.png`;
-      document.body.appendChild(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-    } catch (failure) { setError(failure instanceof Error ? failure.message : 'Gambar belum dapat diunduh. Coba lagi.'); }
-    finally { lock.current = false; setBusy(''); }
+      await apiFetch('/api/history/delete/' + encodeURIComponent(id), {method: 'DELETE'});
+      close();
+      setDeleted(true);
+      onDelete?.(id);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Gagal menghapus gambar.');
+    } finally { setBusy(false); }
   }
-  async function remove() {
-    if (lock.current || !window.confirm(`Hapus ${ready ? 'grafik' : 'file belum selesai'} “${imageName}”? File ini tidak dapat dipulihkan.`)) return;
-    lock.current = true; setBusy('delete'); setError('');
-    try { await apiFetch(`${config.API_URL}/api/history/delete/${encodeURIComponent(id)}`, { method: 'DELETE' }); onDelete?.(id); }
-    catch (failure) { setError(failure instanceof Error ? failure.message : 'Penghapusan belum selesai. Coba hapus kembali.'); }
-    finally { lock.current = false; setBusy(''); }
-  }
-  return <article className="community-panel community-stack"><h2>{imageName}</h2>{!ready && <p className="community-notice" role="status">{cleanupNotice || 'Penyimpanan gambar belum selesai. Hapus file sebelum mencoba lagi.'}</p>}<div className="community-actions">{ready && <><button className="community-button" aria-expanded={open} disabled={!!busy} onClick={() => setOpen(value => !value)}>{open ? 'Tutup pratinjau' : 'Lihat'}</button><button className="community-button" disabled={!!busy} onClick={() => void download()}>{busy === 'download' ? 'Mengunduh…' : 'Unduh gambar'}</button></>}<button className="community-danger" disabled={!!busy} onClick={() => void remove()}>{busy === 'delete' ? 'Menghapus…' : ready ? 'Hapus grafik' : 'Hapus file belum selesai'}</button></div>{open && ready && (previewError ? <div className="community-alert" role="alert"><p>{previewError}</p><button className="community-button" onClick={() => setRetry(value => value + 1)}>Coba muat gambar</button></div> : url ? <div className="forum-media"><Image unoptimized src={url} width={800} height={600} alt={imageName} /></div> : <p role="status">Memuat gambar…</p>)}{error && <p role="alert" className="community-alert">{error}</p>}</article>;
+
+  if (deleted) return null;
+  return (
+    <div className="p-3 shadow-sm flex justify-between bg-white rounded-md border items-center ">
+      <p className="text-base text-[#00726B]">{imageName}</p>
+      <div>
+        <React.Fragment>
+          <Button
+            variant="outlined"
+            color="neutral"
+            onClick={() => setOpen(true)}
+          >
+            {pending ? "Coba hapus kembali" : "Lihat"}
+          </Button>
+          <Modal
+            open={open}
+            onClose={close}
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              zIndex: 999999,
+              p: 2,
+            }}
+          >
+            <Sheet
+              variant="plain"
+              sx={{
+                width: 700,
+                borderRadius: "md",
+                p: 3,
+                boxShadow: "lg",
+              }}
+            >
+              <ModalClose
+                variant="plain"
+                sx={{ m: 1 }}
+                onClick={close}
+              />
+              <div className="px-4 py-2 mt-10  mx-auto">
+                <div className="mb-5">
+                  <p className="text-base text-[#00726B]">{imageName}</p>
+                  {url && <Image
+                    src={url}
+                    unoptimized
+                    alt={"plot image"}
+                    width={500}
+                    height={500}
+                  />}
+                  {error && <p role="alert">{error}</p>}
+                </div>
+                <div className="flex flex-row gap-3 items-end">
+                  {!pending && <button
+                    aria-label="Unduh grafik"
+                    disabled={!url}
+                    onClick={handleDownload}
+                    className=" bg-[#00726B] py-2 px-10 rounded-lg hover:-translate-y-1 transition-all duration-500 text-white font-semibold mb-2"
+                  >
+                    <FaDownload size={16} />
+                  </button>}
+                  <button
+                    aria-label="Hapus grafik"
+                    disabled={busy}
+                    onClick={handleDelete}
+                    className=" bg-red-600 py-2 px-10 rounded-lg hover:-translate-y-1 transition-all duration-500 text-white font-semibold mb-2"
+                  >
+                    <MdDeleteForever size={16} />
+                  </button>
+                </div>
+              </div>
+            </Sheet>
+          </Modal>
+        </React.Fragment>
+      </div>
+    </div>
+  );
 }

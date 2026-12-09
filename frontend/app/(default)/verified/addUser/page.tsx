@@ -1,23 +1,162 @@
 "use client";
-import { useRef, useState, type FormEvent } from 'react';
-import Link from 'next/link';
-import { communityApi, errorMessage } from '@/components/community/api';
-export default function AddUser() {
-  const [fields, setFields] = useState({ nama: '', nim: '', password: '', foto: '' });
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
+
+import { useState, useEffect } from "react";
+import { apiFetch } from '@/lib/api';
+
+export default function Page() {
+  const [userData, setUserData] = useState({
+    nama: "",
+    nim: "",
+    password: "",
+    foto: "https://lh3.googleusercontent.com/a/ACg8ocKAuEkaBrnfZeyNP1l1D4sv2XIrFOrOa5isqAvi8-93=s96-c",
+  });
+  const [loading, setLoading] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const lock = useRef(false);
-  async function submit(event: FormEvent) {
-    event.preventDefault(); if (lock.current) return;
-    lock.current = true; setBusy(true); setError(''); setNotice('');
+  const [useDefaultPassword, setUseDefaultPassword] = useState(false);
+
+  useEffect(() => {
+    if (modalOpen) {
+      const timer = setTimeout(() => setModalOpen(false), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [modalOpen]);
+
+  const handleChange = (e: any) => {
+    setUserData({ ...userData, [e.target.name]: e.target.value });
+  };
+
+  const handlePasswordToggle = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleDefaultPassword = () => {
+    setUseDefaultPassword(!useDefaultPassword);
+    setUserData({
+      ...userData,
+      password: useDefaultPassword ? "" : userData.nim,
+    });
+  };
+
+  const handleSubmit = async (event: any) => {
+    event.preventDefault();
+    setLoading(true);
+
     try {
-      await communityApi('/api/user', { method: 'POST', body: JSON.stringify(fields) });
-      setNotice(`Akun ${fields.nama} berhasil dibuat dengan email ${fields.nim}@example.com. Sesi admin Anda tetap aktif.`);
-      setFields({ nama: '', nim: '', password: '', foto: '' });
-    } catch (failure) { setError(errorMessage(failure)); }
-    finally { lock.current = false; setBusy(false); }
-  }
-  return <div className="community-page community-narrow"><Link className="community-link" href="/verified">Kembali ke pengguna</Link><header><h1>Tambah pengguna</h1><p>Akun NPM memakai alamat masuk NPM@example.com. Untuk akun email pribadi, pengguna dapat mendaftar sendiri dari halaman masuk.</p></header><form className="community-panel community-stack" onSubmit={submit}><label className="community-field">Nama pengguna<input required minLength={2} maxLength={100} value={fields.nama} disabled={busy} onChange={event => setFields({ ...fields, nama: event.target.value })} autoComplete="off" /></label><label className="community-field">NPM<input required pattern="[0-9]{13}" minLength={13} maxLength={13} inputMode="numeric" value={fields.nim} disabled={busy} onChange={event => setFields({ ...fields, nim: event.target.value })} /><small>13 digit. Email masuk: {fields.nim || 'NPM'}@example.com</small></label><label className="community-field">Kata sandi awal<input required minLength={8} maxLength={128} type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={fields.password} disabled={busy} onChange={event => setFields({ ...fields, password: event.target.value })} /><small>Minimal 8 karakter. Berikan langsung kepada pemilik akun.</small></label><label className="community-actions"><input type="checkbox" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />Tampilkan kata sandi</label><label className="community-field">URL foto, opsional<input type="url" maxLength={2048} value={fields.foto} disabled={busy} onChange={event => setFields({ ...fields, foto: event.target.value })} /></label>{error && <p role="alert" className="community-alert">{error} Periksa formulir lalu coba kembali.</p>}{notice && <p role="status" className="community-notice">{notice}</p>}<button className="learning-button" disabled={busy}>{busy ? 'Membuat akun…' : 'Buat akun pengguna'}</button></form></div>;
+      await apiFetch('/api/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData),
+      });
+      setModalOpen(true);
+      setUserData({ nama: "", nim: "", password: "", foto: "" });
+      setUseDefaultPassword(false);
+    } catch (error: any) {
+      console.error("Gagal menambahkan user:", error);
+      alert("Error: " + error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-center py-12 md:px-12">
+      <div className="w-full mx-auto bg-white">
+        <p className="py-2 px-9 text-2xl md:text-3xl font-extrabold text-[#00726B]">
+          Tambah User
+        </p>
+        <form className="py-6 px-9" onSubmit={handleSubmit}>
+          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
+            <div className="mb-5">
+              <label
+                htmlFor="nama"
+                className="block mb-3 text-base font-medium text-black"
+              >
+                Nama User
+              </label>
+              <input
+                type="text"
+                name="nama"
+                id="nama"
+                value={userData.nama}
+                onChange={handleChange}
+                required
+                placeholder="Masukkan nama user"
+                className="w-full rounded-md border border-[#e0e0e0] py-3 px-6 text-base text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+              />
+            </div>
+            <div className="mb-5">
+              <label
+                htmlFor="nim"
+                className="block mb-3 text-base font-medium text-black"
+              >
+                NIM User
+              </label>
+              <input
+                type="text"
+                name="nim"
+                id="nim"
+                value={userData.nim}
+                onChange={handleChange}
+                required
+                placeholder="Masukkan NIM user"
+                className="w-full rounded-md border border-[#e0e0e0] py-3 px-6 text-base text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+              />
+            </div>
+          </div>
+          <div className="relative mb-5">
+            <label
+              htmlFor="password"
+              className="block mb-3 text-base font-medium text-black"
+            >
+              Password User
+            </label>
+            <div className="flex items-center">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                id="password"
+                value={userData.password}
+                onChange={handleChange}
+                required
+                placeholder="Masukkan password user"
+                className="w-full rounded-md border border-[#e0e0e0] py-3 px-6 text-base text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+              />
+              <button
+                type="button"
+                onClick={handlePasswordToggle}
+                className="ml-3 text-gray-500"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+            <div className="flex items-center mt-2">
+              <input
+                type="checkbox"
+                id="defaultPassword"
+                checked={useDefaultPassword}
+                onChange={handleDefaultPassword}
+                className="mr-2"
+              />
+              <label
+                htmlFor="defaultPassword"
+                className="text-sm text-gray-600"
+              >
+                Gunakan NIM sebagai password
+              </label>
+            </div>
+          </div>
+          <div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-md bg-[#00726B] py-3 px-8 text-center text-base font-semibold text-white outline-none hover:shadow-form"
+            >
+              {loading ? "Menambahkan..." : "Tambah User Baru"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 }

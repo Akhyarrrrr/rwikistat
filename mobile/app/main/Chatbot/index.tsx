@@ -1,50 +1,265 @@
-import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
-import {Alert,Text,View} from 'react-native';
-import {useLocalSearchParams,useRouter} from 'expo-router';
-import * as Clipboard from 'expo-clipboard';
-import {useAuth} from '@/context/authContext';
-import {apiFetch,jsonRequest} from '@/lib/api';
-import {cleanContext,draftKey,type HelpContext} from '@/lib/learning';
-import {useDraft} from '@/lib/useDraft';
-import {useResource} from '@/lib/useResource';
-import {useScreenActive} from '@/lib/useScreenActive';
-import MarkdownBody from '@/components/MarkdownBody';
-import {AccountGate,Button,Field,Loading,Notice,Page,s,colors} from '@/components/ui';
+import {jsonRequest} from '@/lib/api';
+import React, { useState, useEffect, useRef } from "react";
+import {
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  Alert,
+  ActivityIndicator,
+  Image,
+  Keyboard,
+  StatusBar,
+  KeyboardAvoidingView,
+  Platform,
+  useColorScheme,
+} from "react-native";
+import { Stack } from "expo-router";
+import { MaterialIcons } from "@expo/vector-icons";
+import * as Clipboard from "expo-clipboard";
+import { useTabVisibility } from "../_layout";
+import Modal from "react-native-modal";
 
-type ChatRecord={id:string;message:string;response:string;context?:HelpContext};
-const contextLabels:Record<keyof HelpContext,string>={lessonId:'ID pelajaran',lessonTitle:'Pelajaran',question:'Pertanyaan / soal',code:'Kode R',error:'Pesan kesalahan'};
-const contextLimits:Record<keyof HelpContext,number>={lessonId:100,lessonTitle:200,question:5000,code:20000,error:4000};
+const Chatbot: React.FC = () => {
+  const [message, setMessage] = useState("");
+  const [chatHistory, setChatHistory] = useState<
+    {
+      sender: string;
+      text: string;
+    }[]
+  >([{ sender: "bot", text: "Halo, ada yang bisa saya bantu?" }]);
+  const [loadingChat, setLoadingChat] = useState(false);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const logo = require("../../../assets/images/icon.png");
+  const { setIsInputFocused } = useTabVisibility();
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const scheme = useColorScheme();
+  const [isModalVisible, setModalVisible] = useState(false);
 
-export default function Chatbot(){const {user}=useAuth();return <Page title="Bantuan belajar"><View style={s.section}><Text style={s.title}>Bahas langkah yang belum jelas.</Text><Text style={s.body}>Tanyakan konsep statistik atau kode R. Untuk konteks dari pelajaran, tinjau dulu isi yang akan dikirim.</Text></View><AccountGate action="Masuk untuk bertanya dan menyimpan riwayat percakapan pribadi."><ChatContent key={user?.uid}/></AccountGate></Page>;}
+  useEffect(() => {
+    inputRef.current?.focus();
+    setIsInputFocused(true);
 
-function ChatContent(){
-  const {user}=useAuth();const params=useLocalSearchParams<{context?:string}>();const router=useRouter();const active=useScreenActive();const draft=useDraft(draftKey(user?.uid,'chat-message',1),{message:''});
-  const currentContextSource=useRef(params.context);
-  useEffect(()=>{currentContextSource.current=params.context;},[params.context]);
-  const incoming=useMemo(()=>{try{const parsed=params.context?cleanContext(JSON.parse(params.context)):null;return {value:parsed&&Object.keys(parsed).length?parsed:null,error:''};}catch{return {value:null,error:'Konteks tidak dapat dibaca. Kembali ke pelajaran untuk menyiapkannya lagi.'};}},[params.context]);
-  const [editedContext,setEditedContext]=useState<{source:string|undefined;value:HelpContext|null}|null>(null);
-  const context=editedContext&&editedContext.source===params.context?editedContext.value:incoming.value;
-  const setContext=(value:HelpContext|null|((previous:HelpContext|null)=>HelpContext|null))=>setEditedContext({source:params.context,value:typeof value==='function'?value(context):value});
-  const [busy,setBusy]=useState(false);const [deleting,setDeleting]=useState(false);const [requestError,setError]=useState('');const [notice,setNotice]=useState('');const [sent,setSent]=useState<ChatRecord[]>([]);const locked=useRef(false);
-  const error=requestError||incoming.error;
-  const history=useResource(useCallback(async()=>{const data=await(await apiFetch(`/api/chatbot/chats/${encodeURIComponent(user!.uid)}`)).json();if(!Array.isArray(data))throw new Error('Riwayat percakapan belum dapat dibaca.');return data as ChatRecord[];},[user]),!!user);
-  const send=async()=>{
-    const message=draft.value.message.trim()||context?.question?.trim()||'';
-    if(locked.current||!message)return;locked.current=true;setBusy(true);setError('');setNotice('');
-    const reviewed=context?cleanContext(context):null;
-    try{
-      for(const [key,value] of Object.entries(reviewed||{}))if(value.length>contextLimits[key as keyof HelpContext])throw new Error(`${contextLabels[key as keyof HelpContext]} maksimal ${contextLimits[key as keyof HelpContext]} karakter. Perpendek konteks sebelum mengirim.`);
-      const result=await jsonRequest<{response:string}>('/api/chatbot/chat',{userMessage:message,...(reviewed&&Object.keys(reviewed).length?{context:reviewed,contextReviewed:true}:{})});
-      setSent(value=>[...value,{id:`local-${Date.now()}`,message,response:result.response,...(reviewed?{context:reviewed}:{})}]);
-      await draft.reset();setContext(null);if(active.current&&currentContextSource.current===params.context)router.setParams({context:''});void history.reload();
-    }catch(failure){setError(failure instanceof Error?failure.message:'AI belum dapat menjawab. Pesan dan konteks tetap tersedia untuk dicoba lagi.');}finally{locked.current=false;setBusy(false);}
+    const keyboardDidShowListener = Keyboard.addListener(
+      "keyboardDidShow",
+      () => setIsInputFocused(true)
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      "keyboardDidHide",
+      () => setIsInputFocused(false)
+    );
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    scrollViewRef.current?.scrollToEnd({ animated: true });
+  }, [chatHistory, loadingChat]);
+
+  const fetchBotResponse = async (userMessage: string) => {
+    setLoadingChat(true);
+    try {
+      const result = await jsonRequest<{response: string}>('/api/chatbot/chat', {userMessage});
+      let botResponse = result.response;
+
+      // 1. Hapus tanda kutip awal/akhir jika ada
+      if (botResponse.startsWith('"') && botResponse.endsWith('"')) {
+        botResponse = botResponse.slice(1, -1);
+      }
+
+      // 2. Unescape karakter seperti \" dan \n
+      botResponse = botResponse.replace(/\\"/g, '"').replace(/\\n/g, "\n");
+
+      // 3. Bersihkan **** jadi ** (maksimal 2 bintang untuk bold)
+      botResponse = botResponse.replace(/\*{3,}/g, "**");
+
+      // 4. Bersihkan markdown miring tidak lengkap (*teks)
+      botResponse = botResponse.replace(/(^|\s)\*(\S.*?)($|\s)/g, "$1$2$3");
+
+      // 5. Tambahkan ** pada bullet list jika belum ada
+      botResponse = botResponse.replace(
+        /(\*\s*)(?!\*\*)(.+?)(?=\n|$)/g,
+        (_: any, bullet: any, text: string) => {
+          return `${bullet}**${text.trim()}**`;
+        }
+      );
+
+      // 6. Trim whitespace di awal/akhir
+      botResponse = botResponse.trim();
+
+      setChatHistory((prev) => [...prev, { sender: "bot", text: botResponse }]);
+    } catch (error) {
+      console.error("Error fetching bot response:", error);
+      setChatHistory((prev) => [
+        ...prev,
+        {
+          sender: "bot",
+          text: "Maaf, terjadi kesalahan. Silakan coba lagi nanti.",
+        },
+      ]);
+      Alert.alert(
+        "Error",
+        "Terjadi kesalahan saat menghubungi chatbot. Pastikan API key Anda benar dan valid."
+      );
+    }
+    setLoadingChat(false);
   };
-  const remove=()=>Alert.alert('Hapus seluruh percakapan?','Riwayat AI akunmu akan dihapus dari semua perangkat.',[{text:'Batal',style:'cancel'},{text:'Hapus',style:'destructive',onPress:()=>{
-    if(locked.current||!user)return;locked.current=true;setDeleting(true);setError('');
-    void apiFetch(`/api/chatbot/chats/${encodeURIComponent(user.uid)}`,{method:'DELETE'}).then(()=>{setSent([]);setNotice('Percakapan dihapus.');return history.reload();}).catch(failure=>setError(failure.message)).finally(()=>{locked.current=false;setDeleting(false);});
-  }}]);
-  const records=[...(history.data||[]),...sent.filter(entry=>!history.data?.some(item=>item.message===entry.message&&item.response===entry.response))];
-  return <View style={{gap:20}}><Notice error message={history.error} retry={()=>void history.reload()}/>{history.loading&&!history.data&&<Loading label="Memuat percakapan…"/>}{!history.loading&&records.length===0&&<Notice message="Belum ada percakapan. Tulis pertanyaan pertamamu di bawah."/>}{records.map(record=><View key={record.id} style={{gap:12}}><View style={[s.card,{backgroundColor:colors.soft}]}><Text style={s.label}>Kamu</Text><Text selectable style={s.body}>{record.message}</Text>{record.context&&<SentContext context={record.context}/>}</View><View style={s.card}><Text style={s.label}>Bantuan RWikiStat</Text><MarkdownBody content={record.response}/><Button title="Salin jawaban" secondary onPress={()=>void Clipboard.setStringAsync(record.response).then(()=>setNotice('Jawaban disalin.')).catch(()=>setError('Jawaban gagal disalin.'))}/></View></View>)}{context&&<View style={s.card}><Text style={s.heading}>Tinjau konteks sebelum mengirim</Text><Text style={s.body}>Hanya isian berikut yang dilampirkan bersama pertanyaanmu. Ubah atau hapus bagian yang tidak diperlukan.</Text>{(Object.keys(context) as (keyof HelpContext)[]).map(key=><Field key={key} label={contextLabels[key]} value={context[key]||''} multiline={key==='question'||key==='code'||key==='error'} maxLength={contextLimits[key]} autoCapitalize="none" autoCorrect={false} editable={!busy&&!deleting} onChangeText={text=>setContext(value=>({...value,[key]:text}))}/>)}<Button title="Lepas konteks" secondary disabled={busy||deleting} onPress={()=>{setContext(null);router.setParams({context:''});}}/></View>}<View style={s.card}><Field label="Pertanyaanmu" multiline value={draft.value.message} onChangeText={message=>draft.setValue({message})} placeholder={context?.question||'Misalnya: kapan memakai median?'} maxLength={8000} editable={draft.ready&&!busy&&!deleting}/><Notice error message={error||draft.storageError}/><Notice message={notice}/><Button title={context?'Kirim pertanyaan dan konteks':'Kirim pertanyaan'} busy={busy} disabled={!draft.ready||deleting||!(draft.value.message.trim()||context?.question?.trim())} onPress={()=>void send()}/><Text style={s.small}>AI memakai hingga 10 pasang pesan dan jawaban sebelumnya. Lampiran konteks lama tidak dikirim ulang. Latihan tetap dinilai oleh pemeriksa pelajaran.</Text></View><Button title="Hapus percakapan" secondary busy={deleting} disabled={busy||history.loading||records.length===0} onPress={remove}/></View>;
-}
 
-function SentContext({context}:{context:HelpContext}){const [open,setOpen]=useState(false);return <View style={{gap:8}}><Button title={open?'Tutup konteks terkirim':'Lihat konteks yang dikirim'} secondary onPress={()=>setOpen(!open)}/>{open&&(Object.entries(context) as [keyof HelpContext,string][]).map(([key,value])=><View key={key}><Text style={s.label}>{contextLabels[key]}</Text><Text selectable style={key==='code'?s.code:s.small}>{value}</Text></View>)}</View>;}
+  const sendMessage = () => {
+    if (message.trim()) {
+      setChatHistory((prev) => [...prev, { sender: "user", text: message }]);
+      const userMessage = message;
+      setMessage("");
+      fetchBotResponse(userMessage);
+    }
+  };
+
+  const clearChat = () => {
+    setChatHistory([
+      { sender: "bot", text: "Halo, ada yang bisa saya bantu?" },
+    ]);
+  };
+
+  const copyToClipboard = async (text: string) => {
+    await Clipboard.setStringAsync(text);
+    setModalVisible(true);
+    setTimeout(() => setModalVisible(false), 2000);
+  };
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "padding"}
+      style={{ flex: 1 }}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 95 : 100}
+    >
+      <StatusBar
+        barStyle={scheme === "dark" ? "dark-content" : "dark-content"}
+      />
+      <Stack.Screen
+        options={{
+          title: "Chatbot",
+          headerStyle: { backgroundColor: "#ffffff" },
+          headerTintColor: "#00726B",
+          headerTitleStyle: { fontFamily: "poppinsSemiBold", fontSize: 20 },
+        }}
+      />
+      <ScrollView
+        ref={scrollViewRef}
+        contentContainerStyle={{ flexGrow: 1 }}
+        className="bg-softgray"
+        keyboardShouldPersistTaps="handled"
+      >
+        <View className="flex-1 p-2">
+          {chatHistory.map((chat, index) => (
+            <View
+              key={index}
+              className={`flex-row items-start my-1 mx-2 ${
+                chat.sender === "user" ? "justify-end" : "justify-start"
+              }`}
+            >
+              {chat.sender === "bot" && (
+                <View className="p-1 mr-2 border rounded-md border-primary">
+                  <Image source={logo} className="w-8 h-8 " />
+                </View>
+              )}
+              <View
+                className={`max-w-[70%] p-2 rounded-lg ${
+                  chat.sender === "user" ? "bg-white" : "bg-primary"
+                }`}
+              >
+                <Text
+                  className={
+                    chat.sender === "user"
+                      ? "text-green-500 font-poppins"
+                      : "text-white font-poppins"
+                  }
+                >
+                  {chat.text}
+                </Text>
+                {chat.sender === "bot" && (
+                  <View className="flex-row mt-2">
+                    <TouchableOpacity
+                      onPress={() => copyToClipboard(chat.text)}
+                      className="mr-2"
+                    >
+                      <MaterialIcons
+                        name="content-copy"
+                        size={20}
+                        color="#fff"
+                      />
+                    </TouchableOpacity>
+                  </View>
+                )}
+              </View>
+            </View>
+          ))}
+          {loadingChat && (
+            <View className="flex-row items-start justify-start mx-2 my-2">
+              <View className="p-1 mr-2 border rounded-md border-primary">
+                <Image source={logo} className="w-8 h-8 " />
+              </View>
+              <View className="flex-row items-center rounded-lg p-2 bg-primary max-w-[70%]">
+                <ActivityIndicator size="small" color="#fff" />
+                <Text className="ml-2 text-white font-poppins">
+                  Sedang memproses
+                </Text>
+              </View>
+            </View>
+          )}
+        </View>
+      </ScrollView>
+
+      <View className="flex-row items-center p-2 bg-white">
+        <TextInput
+          ref={inputRef}
+          className="flex-1 p-3 border rounded-lg border-primary font-poppins"
+          placeholder="Silahkan bertanya..."
+          placeholderTextColor="#A4A4A4"
+          value={message}
+          onChangeText={setMessage}
+          onSubmitEditing={sendMessage}
+          autoFocus={true}
+          multiline
+        />
+        <TouchableOpacity
+          onPress={sendMessage}
+          className="items-center justify-center p-2 ml-2 rounded-md bg-primary"
+        >
+          <MaterialIcons name="send" size={25} color="#fff" />
+        </TouchableOpacity>
+        {chatHistory.length > 1 && (
+          <TouchableOpacity
+            onPress={clearChat}
+            className="items-center justify-center p-2 ml-2 rounded-md bg-primary"
+          >
+            <Text className="py-1 text-white font-poppins">Hapus Chat</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+
+      <Modal
+        isVisible={isModalVisible}
+        onBackdropPress={() => setModalVisible(false)}
+      >
+        <View className="items-center p-6 bg-white rounded-lg">
+          <MaterialIcons name="check-circle" size={48} color="#00726B" />
+          <Text className="text-center text-gray-600 font-poppins">
+            Teks berhasil disalin!
+          </Text>
+          <TouchableOpacity
+            className="px-4 py-2 mt-4 rounded-md bg-primary"
+            onPress={() => setModalVisible(false)}
+          >
+            <Text className="text-white font-poppinsSemiBold">OK</Text>
+          </TouchableOpacity>
+        </View>
+      </Modal>
+    </KeyboardAvoidingView>
+  );
+};
+
+export default Chatbot;

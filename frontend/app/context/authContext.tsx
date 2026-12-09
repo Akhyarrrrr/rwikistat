@@ -32,14 +32,18 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
       if (accountChanged) {
         setLoading(true); setProfile(null); setIsAdmin(false);
       }
-      setError(''); setUser(currentUser);
+      setError('');
+      if (!currentUser) { localStorage.removeItem('customToken'); setUser(null); }
       try {
         if (currentUser) {
           const [response, token] = await Promise.all([
             apiFetch(`${config.API_URL}/api/auth/me`, { method: 'POST' }), currentUser.getIdTokenResult(),
           ]);
           const data: Profile = await response.json();
-          if (version === generation) { setProfile(data); setIsAdmin(token.claims.admin === true); }
+          if (version === generation) {
+            localStorage.setItem('customToken', token.token);
+            setUser(currentUser); setProfile(data); setIsAdmin(token.claims.admin === true);
+          }
         }
       } catch (failure) {
         if (version === generation && accountChanged) setError(failure instanceof Error ? failure.message : 'Gagal memuat akun.');
@@ -48,10 +52,12 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
     return () => { generation++; unsubscribe(); };
   }, []);
   const emailSignIn = async (email: string, password: string) => {
-    await signInWithEmailAndPassword(auth, email.trim(), password);
+    const credentials = await signInWithEmailAndPassword(auth, email.trim(), password);
+    localStorage.setItem('customToken', await credentials.user.getIdToken());
+    router.replace('/compiler');
   };
   const googleSignIn = async () => { throw new Error('Masuk dengan Google belum tersedia pada versi lokal. Gunakan email dan kata sandi.'); };
-  const logOut = async () => { await signOut(auth); router.replace('/signin'); };
+  const logOut = async () => { await signOut(auth); localStorage.removeItem('customToken'); router.replace('/signin'); };
   return <AuthContext.Provider value={{ user, profile, loading, error, isAdmin, googleSignIn, emailSignIn, logOut }}>{children}</AuthContext.Provider>;
 }
 export function UserAuth() {

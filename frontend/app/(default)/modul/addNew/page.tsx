@@ -1,26 +1,201 @@
 "use client";
-import { useRef, useState, type FormEvent } from 'react';
-import Link from 'next/link';
-import { communityApi, errorMessage } from '@/components/community/api';
-export default function AddLegacyModule() {
-  const [fields, setFields] = useState({ namaModul: '', judulModul: '', textMarkdown: '', codeSampel: '' });
-  const [pdf, setPdf] = useState<File | null>(null);
-  const [error, setError] = useState('');
-  const [created, setCreated] = useState('');
-  const [busy, setBusy] = useState(false);
-  const fileInput = useRef<HTMLInputElement>(null);
-  const lock = useRef(false);
-  async function submit(event: FormEvent) {
-    event.preventDefault(); if (lock.current) return;
-    if (!pdf) { setError('Pilih berkas PDF untuk arsip ini.'); return; }
-    if (pdf.size > 15 * 1024 * 1024 || !pdf.name.toLowerCase().endsWith('.pdf')) { setError('Gunakan PDF dengan ukuran maksimal 15 MB.'); return; }
-    lock.current = true; setBusy(true); setError(''); setCreated('');
+
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import MarkdownPreview from "@uiw/react-markdown-preview";
+import Editor from "@monaco-editor/react";
+import config from "@/config.js";
+
+export default function Page() {
+  useEffect(() => {
+    document.title = "Tambah Modul | Rwikistat";
+    return () => {};
+  }, []);
+
+  const [codeSampel, setCodeSampel] = useState("");
+  const [textMarkdown, setTextMarkdown] = useState("");
+  const [namaModul, setNamaModul] = useState("");
+  const [judulModul, setJudulModul] = useState("");
+  const [urlShiny, setUrlShiny] = useState("");
+  const [textData, setTextData] = useState("");
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setPdfFile(file);
+    }
+  };
+
+  const handleFormSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+
+    if (!namaModul || !codeSampel || !pdfFile) {
+      alert("Harap lengkapi semua field.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("pdfFile", pdfFile);
+    formData.append("namaModul", namaModul);
+    formData.append("codeSampel", codeSampel);
+    formData.append("judulModul", judulModul);
+    formData.append("urlShiny", urlShiny);
+    formData.append("textData", textData);
+    formData.append("textMarkdown", textMarkdown);
+
     try {
-      const body = new FormData(); Object.entries(fields).forEach(([name, value]) => body.append(name, value)); body.append('pdfFile', pdf);
-      const result = await communityApi<{ id: string }>('/api/modul', { method: 'POST', body });
-      setCreated(result.id); setFields({ namaModul: '', judulModul: '', textMarkdown: '', codeSampel: '' }); setPdf(null); if (fileInput.current) fileInput.current.value = '';
-    } catch (failure) { setError(errorMessage(failure)); }
-    finally { lock.current = false; setBusy(false); }
-  }
-  return <div className="community-page community-narrow"><Link className="community-link" href="/modul">Kembali ke modul</Link><header><h1>Tambah Modul</h1></header><form className="community-panel community-stack" onSubmit={submit}><label className="community-field">Nama modul<input required maxLength={100} disabled={busy} value={fields.namaModul} onChange={event => setFields({ ...fields, namaModul: event.target.value })} /></label><label className="community-field">Judul modul<input required maxLength={200} disabled={busy} value={fields.judulModul} onChange={event => setFields({ ...fields, judulModul: event.target.value })} /></label><label className="community-field">Berkas PDF<input ref={fileInput} required type="file" accept="application/pdf,.pdf" disabled={busy} onChange={event => setPdf(event.target.files?.[0] || null)} /><small>Maksimal 15 MB. Isi berkas diperiksa oleh server.</small></label><label className="community-field">Bacaan Markdown, opsional<textarea rows={8} maxLength={500000} disabled={busy} value={fields.textMarkdown} onChange={event => setFields({ ...fields, textMarkdown: event.target.value })} /></label><label className="community-field">Contoh kode R, opsional<textarea rows={6} maxLength={500000} disabled={busy} value={fields.codeSampel} onChange={event => setFields({ ...fields, codeSampel: event.target.value })} /></label>{error && <p role="alert" className="community-alert">{error} Isian tetap ada; periksa lalu coba kembali.</p>}{created && <p role="status" className="community-notice">Arsip tersimpan. <Link className="community-link" href={`/modul/${encodeURIComponent(created)}`}>Buka arsip baru</Link></p>}<button className="learning-button" disabled={busy}>{busy ? 'Menyimpan arsip…' : 'Simpan arsip PDF'}</button></form></div>;
+      // Mendapatkan token dari localStorage atau sumber lainnya
+      const storedToken = localStorage.getItem("customToken");
+
+      // Membuat header dengan menyertakan token
+      const headers = {
+        Authorization: `Bearer ${storedToken}`,
+      };
+      // Menggunakan fetch untuk mengirim data ke endpoint
+      const response = await fetch(`${config.API_URL}/api/modul`, {
+        method: "POST",
+        body: formData,
+        headers,
+      });
+
+      if (response.ok) {
+        window.location.href = "/modul";
+      } else {
+        alert("Gagal menambahkan modul.");
+      }
+    } catch (error) {
+      alert("Gagal menambahkan modul.");
+      console.error(error);
+    }
+  };
+  return (
+    <div className="flex items-center justify-center py-12 md:px-12">
+      <div className="mx-auto w-full  bg-white">
+        <p className="py-2 px-9 text-2xl md:text-3xl font-extrabold text-[#00726B] ">
+          Tambah Modul Pembelajaran
+        </p>
+        <form
+          className="py-6 px-9"
+          onSubmit={handleFormSubmit}
+          action=""
+          method=""
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
+            <div className="mb-5">
+              <label className="mb-3 block text-base font-medium text-[#07074D]">
+                Masukan Nama Modul
+              </label>
+              <input
+                type="namaModul"
+                name="namaModul"
+                id="namaModul"
+                value={namaModul}
+                onChange={(e) => setNamaModul(e.target.value)}
+                placeholder="contoh : Modul 1, Modul 2 dll.."
+                className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+              />
+            </div>
+            <div className="mb-5">
+              <label className="mb-3 block text-base font-medium text-[#07074D]">
+                Masukan Judul Modul
+              </label>
+              <input
+                type="judulModul"
+                name="judulModul"
+                id="judulModul"
+                value={judulModul}
+                onChange={(e) => setJudulModul(e.target.value)}
+                placeholder="contoh : Belajar Dasar Statistik"
+                className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+              />
+            </div>
+          </div>
+          <div className="mb-5">
+            <label className="mb-3 block text-base font-medium text-[#07074D]">
+              Masukan Url Shiny
+            </label>
+            <input
+              type="urlShiny"
+              name="urlShiny"
+              id="urlShiny"
+              value={urlShiny}
+              onChange={(e) => setUrlShiny(e.target.value)}
+              placeholder="local"
+              className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+            />
+          </div>
+
+          <div className="mb-5">
+            <label className="mb-3 block text-base font-medium text-[#07074D]">
+              Masukan Contoh Kode R
+            </label>
+            <textarea
+              value={codeSampel}
+              onChange={(e) => setCodeSampel(e.target.value)}
+              autoCorrect="false"
+              placeholder="contoh : 1 + 1"
+              className="font-mono w-full h-44 rounded-md border border-[#e0e0e0] bg-white p-6 text-sm font-medium text-[#6B7280] outline-none focus:border-[#00726B] focus:shadow-md"
+            />
+          </div>
+
+          <div className="mb-6 pt-4">
+            <label className="mb-5 block text-xl font-semibold text-[#07074D]">
+              Upload File Modul
+            </label>
+
+            <div className="mb-8 px-5 py-10 rounded-md border border-dashed border-[#e0e0e0]">
+              <input
+                name="file"
+                id="file"
+                type="file"
+                accept=".pdf"
+                onChange={handleFileChange}
+                className="block w-full text-sm text-gray-900  rounded-md cursor-pointer bg-gray-50  focus:outline-none "
+              />
+            </div>
+          </div>
+
+          <div className="mb-5">
+            <label className="mb-3 block text-base font-medium text-[#07074D]">
+              Masukan Markdown Text
+            </label>
+
+            <Editor
+              height="55vh"
+              width={`100%`}
+              language="markdown"
+              value={textData}
+              theme="vs-dark"
+              defaultValue="# Add some markdown text here"
+              onChange={(value) => setTextData(value || "")}
+              options={{
+                fontSize: 14,
+              }}
+            />
+          </div>
+
+          <div className="mb-5">
+            <label className="mb-3 block text-base font-medium text-[#07074D]">
+              Preview Markdown Text
+            </label>
+            <article
+              className="rounded-md border border-[#e0e0e0] p-3"
+              data-color-mode="light"
+            >
+              <MarkdownPreview source={textData} className="px-8 py-3" />
+            </article>
+          </div>
+
+          <div>
+            <button
+              type="submit"
+              className="hover:shadow-form w-full rounded-md bg-[#00726B] py-3 px-8 text-center text-base font-semibold text-white outline-none"
+            >
+              Tambah Modul Baru
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 }

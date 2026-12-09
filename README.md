@@ -1,6 +1,6 @@
 # RWikiStat
 
-Monorepo untuk RWikiStat dengan web Next.js, API Express/Firebase, dan aplikasi Expo. Versi ini memulihkan landing serta menu aplikasi lama dengan 10 modul asli, R Compiler, Forum, Chat Bot, Profil, dan Riwayat Gambar.
+Monorepo untuk RWikiStat dengan web Next.js, API Express/Firebase, dan aplikasi Expo. Tampilan web dan mobile berasal dari source asli 4.0.3. Dependensi dan koneksi lokal disesuaikan untuk menjalankan landing, menu aplikasi dengan 10 modul asli, R Compiler, Forum, Chat Bot, Profil, dan Riwayat Gambar.
 
 ## Menjalankan secara lokal
 

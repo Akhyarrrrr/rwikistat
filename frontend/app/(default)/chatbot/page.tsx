@@ -1,59 +1,184 @@
 "use client";
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import Link from 'next/link';
-import { UserAuth } from '@/app/context/authContext';
-import { communityApi, errorMessage } from '@/components/community/api';
-import useSavedDraft from '@/components/community/useSavedDraft';
-import { canSendChat } from '@/components/community/chat-state.mjs';
-import type { HelpContext } from '@/components/learning/ContextualHelp';
+import React, { useState, useEffect, FormEvent, useRef } from "react";
+import axios from "axios";
+import { auth } from "@/app/firebase";
+import { UserAuth } from "@/app/context/authContext";
+import { Send as SendIcon } from "@mui/icons-material";
+import Box from "@mui/material/Box";
+import config from "@/config.js";
 
-interface Chat { id: string; message: string; response: string; timestamp?: { _seconds: number }; context?: HelpContext }
-export default function ChatPage() {
-  const { user } = UserAuth();
-  const [chats, setChats] = useState<Chat[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState('');
-  const lock = useRef(false);
-  const bottom = useRef<HTMLDivElement>(null);
-  const { draft, setDraft, ready, storageError } = useSavedDraft(`rwikistat:chat:${user?.uid}`, { message: '' });
-  const sendingAllowed = canSendChat({ loading, busy: Boolean(busy), ready, signedIn: Boolean(user), message: draft.message });
-  const load = useCallback(async () => {
-    if (!user) return;
-    setLoading(true); setError('');
-    try { setChats(await communityApi<Chat[]>(`/api/chatbot/chats/${encodeURIComponent(user.uid)}`)); }
-    catch (failure) { setError(errorMessage(failure)); }
-    finally { setLoading(false); }
-  }, [user]);
-  useEffect(() => { void load(); }, [load]);
-  useEffect(() => { bottom.current?.scrollIntoView({ block: 'nearest' }); }, [chats.length, busy]);
-  async function send(event: FormEvent) {
-    event.preventDefault(); if (lock.current || !sendingAllowed || !user) return;
-    const message = draft.message.trim(); lock.current = true; setBusy('send'); setError('');
-    try {
-      const result = await communityApi<{ response: string }>('/api/chatbot/chat', { method: 'POST', body: JSON.stringify({ userMessage: message }) });
-      setChats(current => [...current, { id: `local-${Date.now()}`, message, response: result.response, timestamp: { _seconds: Math.floor(Date.now() / 1000) } }]);
-      setDraft({ message: '' });
-    } catch (failure) { setError(errorMessage(failure)); }
-    finally { lock.current = false; setBusy(''); }
-  }
-  async function clear() {
-    if (lock.current || !user || !window.confirm('Hapus seluruh riwayat percakapan AI untuk akun ini? Percakapan tidak dapat dipulihkan.')) return;
-    lock.current = true; setBusy('delete'); setError('');
-    try { await communityApi(`/api/chatbot/chats/${encodeURIComponent(user.uid)}`, { method: 'DELETE' }); setChats([]); }
-    catch (failure) { setError(errorMessage(failure)); }
-    finally { lock.current = false; setBusy(''); }
-  }
-  return <div className="community-page community-narrow">
-    <header className="community-heading"><div><h1>Tutor AI</h1><p>Tanyakan konsep statistika atau cara membaca kode R. Periksa kembali jawaban dengan materi dan praktik.</p></div>{chats.length > 0 && <button className="community-danger" disabled={!!busy || loading} onClick={() => void clear()}>{busy === 'delete' ? 'Menghapus…' : 'Hapus riwayat'}</button>}</header>
-    <p className="community-muted">Percakapan tersimpan untuk akun Anda. AI memakai kembali hingga 10 pasangan pertanyaan dan jawaban terakhir. Lampiran konteks lama tidak dikirim ulang. </p>
-    <section className="community-panel community-stack" aria-label="Riwayat percakapan">
-      {loading ? <p role="status">Memuat percakapan…</p> : chats.length === 0 && !error ? <p>Belum ada percakapan. Mulai dengan konsep atau kode yang ingin Anda pahami.</p> : <div className="community-chat">{chats.map(chat => <article key={chat.id}><p className="community-muted">Anda{chat.timestamp?._seconds ? ` · ${new Date(chat.timestamp._seconds * 1000).toLocaleString('id-ID')}` : ''}</p><p className="community-chat-question forum-body">{chat.message}</p>{chat.context && <details><summary className="community-link">Konteks yang Anda kirim</summary><pre>{Object.entries(chat.context).map(([key, value]) => `${key}: ${value}`).join('\n\n')}</pre></details>}<p className="community-muted">Tutor AI</p><div className="community-chat-answer learning-prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{chat.response}</ReactMarkdown></div></article>)}<div ref={bottom} /></div>}
-      {busy === 'send' && <p role="status">Tutor AI sedang menyiapkan jawaban…</p>}
-      {error && <div className="community-alert" role="alert"><p>{error}</p><p>Pertanyaan tetap ada di formulir. Anda dapat mencoba mengirim kembali.</p><button className="community-button" disabled={!!busy || loading} onClick={() => void load()}>Muat ulang riwayat</button></div>}
-      <form onSubmit={send} className="community-chat-form community-stack"><label className="community-field">Pertanyaan Anda<textarea required maxLength={8000} value={draft.message} disabled={!!busy || !ready || loading} onChange={event => setDraft({ message: event.target.value })} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest' })} placeholder="Misalnya: bagaimana membaca simpangan baku?" /></label><p className="community-muted">Draf tersimpan pada browser ini. Enter membuat baris baru; gunakan tombol Kirim untuk mengirim.</p>{storageError && <p className="community-alert" role="alert">{storageError}</p>}<button className="learning-button" disabled={!sendingAllowed}>{busy === 'send' ? 'Menunggu jawaban…' : 'Kirim pertanyaan'}</button></form>
-    </section>
-  </div>;
+interface ChatData {
+  id: string;
+  userId: string;
+  message: string;
+  response: string;
+  timestamp: {
+    _seconds: number;
+    _nanoseconds: number;
+  };
 }
+
+const ChatBot = () => {
+  useEffect(() => {
+    document.title = "Chat Bot | Rwikistat";
+    scrollToBottom();
+    return () => {};
+  }, []);
+
+  const { user } = UserAuth();
+  const [loading, setLoading] = useState(false);
+  const [userMessage, setUserMessage] = useState("");
+  const [chatData, setChatData] = useState<ChatData[]>([]);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollToBottom(); // Memanggil fungsi untuk mengatur fokus pada percakapan terbaru setiap kali chatData berubah
+  }, [chatData]);
+
+  // Fungsi untuk mengatur fokus pada percakapan terbaru (di bagian bawah)
+  const scrollToBottom = () => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollIntoView({
+        behavior: "auto",
+        block: "end",
+      });
+    }
+  };
+
+  const fetchChatData = async () => {
+    try {
+      const storedToken = localStorage.getItem("customToken");
+      if (user) {
+        const userId = user.uid;
+        console.log(user);
+        // Fetch data dari endpoint berdasarkan userId
+        const response = await fetch(
+          `${config.API_URL}/api/chatbot/chats/${userId}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${storedToken}`,
+            },
+          }
+        );
+
+        const chatData = await response.json();
+        console.log(chatData);
+
+        const sortedChatData = chatData
+          .sort(
+            (
+              a: { timestamp: { _seconds: number; _nanoseconds: number } },
+              b: { timestamp: { _seconds: number; _nanoseconds: number } }
+            ) => {
+              const dateA = new Date(
+                a.timestamp._seconds * 1000 + a.timestamp._nanoseconds / 1000000
+              ).getTime();
+              const dateB = new Date(
+                b.timestamp._seconds * 1000 + b.timestamp._nanoseconds / 1000000
+              ).getTime();
+              return dateB - dateA; // Mengurangkan dateB dengan dateA
+            }
+          )
+          .reverse(); // Memanggil reverse() setelah sorting
+
+        setChatData(sortedChatData);
+      }
+    } catch (error) {
+      console.error("Error fetching chat data:", error);
+    }
+  };
+
+  const refreshChatbotData = async () => {
+    await fetchChatData();
+    setChatData((prevChatbotData) => [...prevChatbotData]);
+  };
+
+  const handleChatSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    console.log("Submitting chat...");
+    const storedToken = localStorage.getItem("customToken");
+    // Dapatkan ID user
+    const user = auth.currentUser;
+    const userId = user?.uid;
+    console.log(userId);
+
+    // Panggil API untuk menyimpan pertanyaan dan respons
+    const response = await fetch(`${config.API_URL}/api/chatbot/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${storedToken}`,
+      },
+      body: JSON.stringify({ userId, userMessage }),
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    // Refresh data chatbot setelah submit berhasil
+    await refreshChatbotData();
+    setLoading(false);
+
+    setUserMessage("");
+  };
+
+  useEffect(() => {
+    fetchChatData();
+  }, [user]);
+
+  return (
+    <div className="flex flex-col justify-between items-center h-screen overflow-hidden">
+      <div className="flex flex-col overflow-y-auto p-4 w-full md:px-28">
+        <div className="flex flex-col gap-7">
+          {chatData.map((chat, index) => (
+            <div
+              key={chat.id}
+              className={`mb-10 ${
+                index === chatData.length - 1 ? "last-chat" : ""
+              }`}
+            >
+              <div className="flex justify-end mb-3">
+                <div className="bg-gray-400 text-white font-medium px-8 py-3 rounded-l-2xl text-end">
+                  {chat.message}
+                </div>
+              </div>
+              <div className="flex">
+                <div className="bg-[#00726B] text-white px-8 py-3 rounded-r-2xl">
+                  <p>{chat.response}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div ref={chatContainerRef}></div>
+      </div>
+      <div className="w-full bottom-0 bg-gray-50">
+        <form
+          className="max-w-screen-lg m-auto w-full p-4 flex space-x-4 justify-center items-center"
+          onSubmit={handleChatSubmit}
+        >
+          <input
+            value={userMessage}
+            onChange={(e) => setUserMessage(e.target.value)}
+            type="text"
+            autoComplete="off"
+            className="border rounded-md p-2 flex-1 border-gray-300"
+            placeholder="Masukkan pesan Anda..."
+          />
+          <button
+            className="bg-gray-800 text-white px-4 py-2 rounded-md"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Sending..." : "Send"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default ChatBot;

@@ -15,7 +15,8 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "app/auth/index.tsx"
+    "app/auth/index.tsx",
+    "nativewind-env.d.ts"
   ],
   "exclude": [
     "node_modules",

@@ -9,7 +9,7 @@ Target: Expo Go SDK 58, Expo 58.0.19, React 19.3.0, React Native 0.88.0. Gunakan
 3. Isi `.env.local` seperti `.env.example`: `EXPO_PUBLIC_API_URL=http://<IP-LAN>:8080` dan `EXPO_PUBLIC_AUTH_EMULATOR_HOST=<IP-LAN>:9099`.
 4. Jalankan `npm ci`, lalu `npm start -- --lan`. Buka QR dengan Expo Go SDK 58.
 
-Firebase JS SDK web/mobile disamakan ke 13.1.0. UI memakai StyleSheet React Native; NativeWind/Tailwind lama sudah diarsipkan karena tidak ada pemakainya.
+Firebase JS SDK web/mobile disamakan ke 13.1.0. Layar 4.0.3 memakai NativeWind dan Tailwind seperti source asli. Gunakan akun NIM demo untuk autentikasi di Expo Go lokal.
 
 Tanpa env, host berasal dari Expo `hostUri`. Endpoint cloud ditolak; `localhost` pada iPhone menunjuk ke iPhone sendiri. API 8080, Auth Emulator 9099, dan port Metro harus terjangkau melalui LAN.
 

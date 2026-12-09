@@ -1,68 +1,163 @@
 "use client";
+import React, { useEffect, useState } from "react";
+import CodeEditorWindow from "@/components/compiler/CodeEditorWindows";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import config from "@/config.js";
 
-import { useState, type FormEvent } from 'react';
-import { UserAuth } from '@/app/context/authContext';
-import PracticeResults from '@/components/learning/PracticeResults';
-import { apiFetch } from '@/lib/api';
-import { memberLearning, type PracticeResult } from '@/lib/learning';
-import { useCompilerSession } from '@/lib/useCompilerSession';
+const CodeEditor = () => {
+  useEffect(() => {
+    document.title = "Compiler | Rwikistat";
+  }, []);
 
-export default function CompilerPage() {
-  const { user } = UserAuth();
-  const session = useCompilerSession(user?.uid || '');
-  const [code, setCode] = useState('');
-  const [mode, setMode] = useState('string');
-  const [output, setOutput] = useState('');
-  const [graph, setGraph] = useState<PracticeResult | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [code, setCode] = useState("");
+  const [output, setOutput] = useState("");
+  const [processing, setProcessing] = useState(false);
+  const [option, setOption] = useState("string");
+  const [shinyUrl, setShinyUrl] = useState("");
 
-  async function run(event: FormEvent) {
-    event.preventDefault();
-    if (busy || !code.trim()) return;
-    setBusy(true);
-    setError('');
-    let ticket: number | undefined;
+  const handleRunString = async () => {
     try {
-      ticket = await session.begin();
-      if (!session.isCurrent(ticket)) return;
-      setOutput('');
-      setGraph(null);
-      const body = JSON.stringify({ code });
-      if (mode === 'string') {
-        const response = await apiFetch('/api/compiler', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
-        const result = await response.text();
-        if (session.isCurrent(ticket)) setOutput(result);
-      } else {
-        const result = await memberLearning<PracticeResult>('/api/practice/run', { method: 'POST', body: JSON.stringify({ kind: 'code', code }) });
-        if (await session.accept(ticket, result.sessionId || '')) setGraph(result);
-      }
-    } catch (failure) {
-      if (ticket === undefined || session.isCurrent(ticket)) setError(failure instanceof Error ? failure.message : 'R belum berhasil dijalankan.');
-    } finally {
-      setBusy(false);
-    }
-  }
+      setProcessing(true);
+      const storedToken = localStorage.getItem("customToken");
 
-  return <section className="community-page">
-    <h1>R Compiler</h1>
-    <div className="grid gap-4 lg:grid-cols-2">
-      <form onSubmit={run} className="community-stack">
-        <div className="flex flex-wrap gap-3">
-          <select aria-label="Jenis compiler" className="rounded-md border border-gray-300 p-2 text-[#00726B]" value={mode} onChange={event => setMode(event.target.value)} disabled={busy}>
-            <option value="string">String Compiler</option>
-            <option value="graph">Graph Compiler</option>
-          </select>
-          <button type="submit" className="community-button" disabled={busy || !code.trim()}>{busy ? 'Menjalankan…' : 'Jalankan'}</button>
+      const response = await fetch(`${config.API_URL}/api/compiler/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${storedToken}`,
+        },
+        body: JSON.stringify({ code }),
+      });
+
+      const data = await response.text();
+      setOutput(data);
+    } catch (error) {
+      console.error("Error:", error);
+      setOutput("Terjadi kesalahan saat mengirim kode.");
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const handleRunGraph = async () => {
+    try {
+      setProcessing(true);
+      const storedToken = localStorage.getItem("customToken");
+
+      const response = await fetch(
+        `${config.API_URL}/api/compiler/newshiny-web`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${storedToken}`,
+          },
+          body: JSON.stringify({ code }),
+        }
+      );
+
+      const responseData = await response.json();
+      if (response.ok && responseData.success) {
+        setShinyUrl(responseData.link || "");
+        setOutput(""); // Clear text output when showing graph
+      } else {
+        setOutput(
+          `Error: ${responseData.error || "Failed to execute Shiny app."}`
+        );
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      setOutput("Error: Failed to execute Shiny app. Please try again.");
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const onChange = (action: string, data: string) => {
+    if (action === "code") {
+      setCode(data);
+    }
+  };
+
+  return (
+    <>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
+
+      <div className="px-5">
+        {/* Dropdown & Button in a responsive row */}
+        <div className="flex flex-col md:flex-row items-center gap-4 pb-4 px-3 justify-end">
+          <div className="flex">
+            <select
+              className="w-96 text-center text-[#00726B] font-semibold outline-none rounded-md font-poppins border border-gray-300 p-2 "
+              name="option"
+              id="pilihan"
+              onChange={(e) => {
+                setOption(e.target.value);
+                setOutput("");
+                setShinyUrl("");
+              }}
+            >
+              <option value="string">String Compiler</option>
+              <option value="graph">Graph Compiler</option>
+            </select>
+          </div>
+          <button
+            onClick={option === "string" ? handleRunString : handleRunGraph}
+            disabled={!code || processing}
+            className={`px-6 py-2 rounded-lg font-semibold text-white ${
+              processing ? "bg-gray-400" : "bg-[#00726B] hover:bg-[#005b54]"
+            }`}
+          >
+            {processing ? "Processing..." : "Compile"}
+          </button>
         </div>
-        <label htmlFor="r-code">Kode R</label>
-        <textarea id="r-code" className="min-h-[420px] w-full rounded-md border border-gray-300 p-4 font-mono" spellCheck={false} maxLength={100000} value={code} onChange={event => setCode(event.target.value)} disabled={busy}/>
-      </form>
-        <div className="community-stack" aria-label="Hasil R">
-          <h2>Output</h2>
-          {error && <p className="community-alert" role="alert">{error}</p>}
-          {graph ? <PracticeResults key={graph.sessionId || graph.code} result={graph} title="Hasil R"/> : <pre className="community-code min-h-[420px]" aria-live="polite">{output}</pre>}
+
+        {/* Code Editor */}
+        <div className="w-full">
+          <CodeEditorWindow
+            code={code}
+            onChange={onChange}
+            language="r"
+            theme="vs-dark"
+            defaultValue=""
+          />
         </div>
+
+        <h1 className="font-bold text-xl mb-2 mt-5 text-[#00726B]">Output</h1>
+        {/* Output Section */}
+        {option === "string" && (
+          <div className="flex flex-col">
+            <div className="w-full h-96 bg-[#1E1E1E] text-green-500 font-normal text-sm overflow-y-auto p-4">
+              {output}
+            </div>
+          </div>
+        )}
+
+        {option === "graph" && shinyUrl && (
+          <div className="flex flex-col">
+            <iframe
+              className="w-full h-[700px]"
+              src={shinyUrl}
+              width="100%"
+              height="100%"
+              title="Shiny Graph Output"
+            />
+          </div>
+        )}
       </div>
-  </section>;
-}
+    </>
+  );
+};
+
+export default CodeEditor;

@@ -1,35 +1,105 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { UserAuth } from '@/app/context/authContext';
-import { communityApi, errorMessage } from '@/components/community/api';
-interface ManagedUser { id: string; data: { displayName: string; email: string; nim?: string; verified?: boolean; role?: string } }
-export default function ManageUsers() {
-  const { user } = UserAuth();
-  const [users, setUsers] = useState<ManagedUser[]>([]);
-  const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
-  const [busy, setBusy] = useState('');
-  const lock = useRef(false);
-  const load = useCallback(async () => {
-    setLoading(true); setError('');
-    try { setUsers(await communityApi<ManagedUser[]>('/api/user')); }
-    catch (failure) { setError(errorMessage(failure)); }
-    finally { setLoading(false); }
-  }, []);
-  useEffect(() => { void load(); }, [load]);
-  async function action(item: ManagedUser, remove: boolean) {
-    if (lock.current || remove && !window.confirm(`Hapus akun “${item.data.displayName}” (${item.data.email})? Pengguna ini tidak dapat masuk kembali dengan akun tersebut. Tindakan ini tidak dapat dibatalkan.`)) return;
-    lock.current = true; setBusy(item.id); setError(''); setNotice('');
-    try {
-      await communityApi(`/api/user/${encodeURIComponent(item.id)}`, { method: remove ? 'DELETE' : 'POST', ...(remove ? {} : { body: '{}' }) });
-      setUsers(current => remove ? current.filter(row => row.id !== item.id) : current.map(row => row.id === item.id ? { ...row, data: { ...row.data, verified: true } } : row));
-      setNotice(remove ? 'Akun berhasil dihapus.' : 'Pengguna berhasil diverifikasi.');
-    } catch (failure) { setError(errorMessage(failure)); }
-    finally { lock.current = false; setBusy(''); }
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import axios from "axios";
+import ChipDelete from "@mui/joy/ChipDelete";
+import { BiSolidEditAlt, BiX } from "react-icons/bi";
+import Button from "@mui/joy/Button";
+import Divider from "@mui/joy/Divider";
+import DialogTitle from "@mui/joy/DialogTitle";
+import DialogContent from "@mui/joy/DialogContent";
+import DialogActions from "@mui/joy/DialogActions";
+import Modal from "@mui/joy/Modal";
+import ModalDialog from "@mui/joy/ModalDialog";
+import { WarningRounded as WarningRoundedIcon } from "@mui/icons-material";
+import IconButton from "@mui/joy/IconButton";
+import { MdVerified } from "react-icons/md";
+import VeriviedCard from "@/components/VeriviedCard";
+import AvatarTest from "@/public/avatar-test.png";
+import config from "@/config.js";
+
+function Verivied() {
+  // Buat sebuah jenis yang mencerminkan struktur data dari API
+  interface UserData {
+    id: number;
+    data: {
+      photoURL: string;
+      displayName: string;
+      email: string;
+      verified: boolean;
+    };
   }
-  const filtered = users.filter(item => `${item.data.displayName} ${item.data.email} ${item.data.nim || ''}`.toLowerCase().includes(search.toLowerCase()));
-  return <div className="community-page"><header className="community-heading"><div><h1>Kelola pengguna</h1><p>Verifikasi anggota dan buat akun melalui layanan admin. Sesi admin tetap aktif saat akun dibuat.</p></div><Link className="learning-button" href="/verified/addUser">Tambah pengguna</Link></header><label className="community-field">Cari nama, email, atau NPM<input type="search" value={search} onChange={event => setSearch(event.target.value)} /></label>{error && <div role="alert" className="community-alert"><p>{error}</p><button className="community-button" disabled={!!busy} onClick={() => void load()}>Muat ulang pengguna</button></div>}{notice && <p role="status" className="community-notice">{notice}</p>}{loading ? <p role="status">Memuat pengguna…</p> : filtered.length === 0 ? <p>Tidak ada pengguna yang cocok dengan pencarian ini.</p> : <div className="community-panel community-table"><table><thead><tr><th scope="col">Pengguna</th><th scope="col">Status</th><th scope="col">Tindakan</th></tr></thead><tbody>{filtered.map(item => <tr key={item.id}><td><Link className="community-link" href={`/userId/${encodeURIComponent(item.id)}`}>{item.data.displayName}</Link><p className="community-muted">{item.data.email}</p>{item.data.nim && <p className="community-muted">NPM {item.data.nim}</p>}</td><td>{item.data.role === 'admin' ? 'Admin' : 'Anggota'}<br />{item.data.verified ? 'Terverifikasi' : 'Belum diverifikasi'}</td><td><div className="community-actions">{!item.data.verified && <button className="community-button" disabled={!!busy} onClick={() => void action(item, false)}>{busy === item.id ? 'Memproses…' : 'Verifikasi'}</button>}<button className="community-danger" disabled={!!busy || item.id === user?.uid} onClick={() => void action(item, true)}>{busy === item.id ? 'Memproses…' : item.id === user?.uid ? 'Akun Anda' : 'Hapus akun'}</button></div></td></tr>)}</tbody></table></div>}</div>;
+
+  useEffect(() => {
+    document.title = "Verified | Rwikistat";
+    return () => {};
+  }, []);
+
+  // Kemudian gunakan jenis ini untuk menentukan jenis state
+  const [testData, setTestData] = useState<UserData[]>([]);
+  const [open, setOpen] = React.useState<number | null>(null);
+
+  const fetchData = async () => {
+    try {
+      // Mendapatkan token dari localStorage atau sumber lainnya
+      const storedToken = localStorage.getItem("customToken");
+
+      // Membuat header dengan menyertakan token
+      const headers = {
+        Authorization: `Bearer ${storedToken}`,
+      };
+      const response = await axios.get(`${config.API_URL}/api/user/`, {
+        headers,
+      });
+      if (response.status === 200) {
+        setTestData(response.data);
+        console.log(response.data);
+      } else {
+        console.error("Gagal mengambil data:", response.statusText);
+      }
+    } catch (error) {
+      console.error("Gagal mengambil data:", error);
+    }
+  };
+
+  const handleDeleteUser = (id: number) => {
+    setTestData((prevData) => prevData.filter((user) => user.id !== id));
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  return (
+    <div className="px-4 md:px-7">
+      <div className="flex items-center justify-between h-16 mb-5">
+        <h2 className="font-bold text-2xl text-[#00726B] ">Manage User</h2>
+        <Link href={`/verified/addUser`}>
+          <button
+            type="submit"
+            className=" w-full bg-[#00726B] py-2 px-10 rounded-lg hover:-translate-y-1 transition-all duration-500 text-white font-semibold mb-2"
+          >
+            Tambah User
+          </button>
+        </Link>
+      </div>
+
+      <div className="grid w-full grid-cols-1 gap-3 mx-auto md:grid-cols-3 ">
+        {testData.map((item) => (
+          <VeriviedCard
+            key={item.id}
+            profileImage={item.data.photoURL}
+            name={item.data.displayName}
+            email={item.data.email}
+            verified={item.data.verified}
+            link={`userId/${item.id}`}
+            id={item.id}
+            onDelete={handleDeleteUser}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
+
+export default Verivied;
