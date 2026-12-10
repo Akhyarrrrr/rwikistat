@@ -1,0 +1,24 @@
+# Local services for development: `docker compose up -d`
+name: rwikistat
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: rwikistat
+      POSTGRES_PASSWORD: rwikistat
+      POSTGRES_DB: rwikistat
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+
+  # Catches every email the API sends. Inbox: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  postgres:
