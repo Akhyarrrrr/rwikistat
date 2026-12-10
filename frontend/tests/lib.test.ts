@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import LZString from 'lz-string';
 import { timeAgo } from '../lib/format.ts';
 import { packagesIn } from '../lib/r.ts';
+import { sameOriginPath } from '../lib/redirect.ts';
 import { shinyliveUrl } from '../lib/shinylive.ts';
 
 test('packagesIn finds loaded packages but skips the ones bundled with R', () => {
@@ -33,4 +34,12 @@ test('resumeTarget picks the latest unfinished chapter, else the first unfinishe
   assert.equal(resumeTarget(chapters, [row('bab-01', true, '2026-01-01'), row('bab-03', false, '2026-01-02')])?.chapter.slug, 'bab-03');
   assert.equal(resumeTarget(chapters, [row('bab-01', true, '2026-01-03'), row('bab-03', false, '2026-01-02')])?.chapter.slug, 'bab-02');
   assert.equal(resumeTarget(chapters, chapters.map((c) => row(c.slug, true, '2026-01-01'))), null);
+});
+
+test('sameOriginPath keeps local paths and rejects anything that leaves the site', () => {
+  const origin = 'http://localhost:3000';
+  assert.equal(sameOriginPath('/forum?q=r#atas', origin), '/forum?q=r#atas');
+  for (const value of ['//evil.com', '/\\evil.com', 'https://evil.com/x', '/.//evil.com', '/a/..//evil.com', null]) {
+    assert.equal(sameOriginPath(value, origin), null, String(value));
+  }
 });

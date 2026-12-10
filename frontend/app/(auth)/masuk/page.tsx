@@ -5,13 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { authMessage } from '@/lib/auth-errors';
-
-/** `ke` comes from the URL, so only follow it within this site (`/\evil.com` resolves elsewhere). */
-function sameOriginPath(value: string | null): string | null {
-  if (!value) return null;
-  const url = new URL(value, location.origin);
-  return url.origin === location.origin ? url.pathname + url.search + url.hash : null;
-}
+import { sameOriginPath } from '@/lib/redirect';
 
 export default function SignInPage() {
   const router = useRouter();
@@ -29,7 +23,7 @@ export default function SignInPage() {
     setBusy(false);
     if (!error) {
       // Only paths inside this site, so the link cannot send people elsewhere.
-      router.replace(sameOriginPath(next) ?? '/beranda');
+      router.replace(sameOriginPath(next, location.origin) ?? '/beranda');
       return;
     }
     setError(authMessage(error));
