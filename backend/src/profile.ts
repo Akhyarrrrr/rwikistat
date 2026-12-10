@@ -39,10 +39,11 @@ profileRouter.patch('/me', requireUser, async (req, res) => {
 
 profileRouter.post('/me/avatar', requireUser, upload.single('avatar'), async (req, res) => {
   if (!req.file) throw new HttpError(400, 'Pilih foto terlebih dahulu.');
-  const image = await saveImage(req.file.buffer, 'avatars');
+  const image = await saveImage(req.file.buffer, 'avatars', req.user.id);
   const [previous] = await db.select({ image: users.image }).from(users).where(eq(users.id, req.user.id));
   await db.update(users).set({ image }).where(eq(users.id, req.user.id));
-  if (previous?.image?.startsWith('/uploads/avatars/')) await removeImage(previous.image);
+  // Sign-up accepts any `image` value, so delete only a file this user uploaded.
+  if (previous?.image?.startsWith(`/uploads/avatars/${req.user.id}-`)) await removeImage(previous.image);
   res.json(await findMe(req.user.id));
 });
 

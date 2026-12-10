@@ -19,8 +19,9 @@ export const env = Object.freeze({
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  // Without SMTP_URL, emails are kept in memory and printed to the console.
-  smtpUrl: process.env.SMTP_URL?.trim() || undefined,
+  // Without SMTP_URL, emails (with their sign-in links) are kept in memory and printed to the console,
+  // which is only acceptable outside production.
+  smtpUrl: process.env.NODE_ENV === 'production' ? required('SMTP_URL') : process.env.SMTP_URL?.trim() || undefined,
   mailFrom: process.env.MAIL_FROM ?? 'RWikiStat <no-reply@rwikistat.local>',
   geminiKey: process.env.GEMINI_API_KEY?.trim() || undefined,
   geminiModel: process.env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite',

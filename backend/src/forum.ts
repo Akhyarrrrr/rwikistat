@@ -85,16 +85,21 @@ forumRouter.post('/posts', upload.array('images', 3), async (req, res) => {
   const chapter = optionalText(req.body?.chapter, 'Bab', 20);
   if (chapter && !findChapter(chapter)) throw new HttpError(400, 'Bab tidak ditemukan.');
 
-  const [{ recent }] = await db
-    .select({ recent: count() })
-    .from(posts)
-    .where(and(eq(posts.authorId, req.user.id), gt(posts.createdAt, sql`now() - interval '1 hour'`)));
-  if (recent >= POSTS_PER_HOUR) throw new HttpError(429, `Batas ${POSTS_PER_HOUR} postingan per jam tercapai. Coba lagi nanti.`);
-
+  const userId = req.user.id;
   const images: string[] = [];
   try {
-    for (const file of (req.files ?? []) as Express.Multer.File[]) images.push(await saveImage(file.buffer, 'posts'));
-    const [{ id }] = await db.insert(posts).values({ authorId: req.user.id, title, body, chapter, images }).returning({ id: posts.id });
+    for (const file of (req.files ?? []) as Express.Multer.File[]) images.push(await saveImage(file.buffer, 'posts', userId));
+    // The lock makes check-then-insert atomic per user, so parallel requests cannot exceed the limit.
+    const id = await db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`posts:${userId}`}))`);
+      const [{ recent }] = await tx
+        .select({ recent: count() })
+        .from(posts)
+        .where(and(eq(posts.authorId, userId), gt(posts.createdAt, sql`now() - interval '1 hour'`)));
+      if (recent >= POSTS_PER_HOUR) throw new HttpError(429, `Batas ${POSTS_PER_HOUR} postingan per jam tercapai. Coba lagi nanti.`);
+      const [row] = await tx.insert(posts).values({ authorId: userId, title, body, chapter, images }).returning({ id: posts.id });
+      return row.id;
+    });
     res.status(201).json(await findPost(id, req.user));
   } catch (error) {
     await Promise.all(images.map(removeImage));

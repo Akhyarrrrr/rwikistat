@@ -91,7 +91,7 @@ chatRouter.post('/chat', async (req, res) => {
   const userId = req.user.id;
   // The lock makes check-then-insert atomic per user, so parallel requests cannot exceed the quota.
   const question = await db.transaction(async (tx) => {
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${userId}))`);
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`chat:${userId}`}))`);
     if ((await quotaOf(userId, tx)).remaining === 0) {
       throw new HttpError(429, `Kuota tutor hari ini habis (${env.chatDailyLimit} pertanyaan). Coba lagi besok.`);
     }

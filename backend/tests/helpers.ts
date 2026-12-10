@@ -83,9 +83,9 @@ export function lastMailLink(email: string): string {
 }
 
 /** Signs up, follows the verification link, and signs in. */
-export async function signUp(baseUrl: string, email: string, name = 'Mahasiswa Uji') {
+export async function signUp(baseUrl: string, email: string, name = 'Mahasiswa Uji', extra: Record<string, unknown> = {}) {
   const c = client(baseUrl);
-  await c.call('POST', '/api/auth/sign-up/email', { json: { email, password: PASSWORD, name } });
+  await c.call('POST', '/api/auth/sign-up/email', { json: { ...extra, email, password: PASSWORD, name } });
   await c.request('GET', lastMailLink(email));
   const signIn = await c.call('POST', '/api/auth/sign-in/email', { json: { email, password: PASSWORD } });
   if (signIn.status !== 200) throw new Error(`Sign-in failed: ${JSON.stringify(signIn.body)}`);

@@ -52,8 +52,9 @@ test('avatar accepts only real images and replaces the old file', async () => {
 
 test('the image field cannot be set to another upload, so no one else\'s file can be deleted', async () => {
   const owner = await signUp(app.url, 'pemilik-foto@example.com');
-  const attacker = await signUp(app.url, 'penyerang@example.com');
   const victim = (await owner.call('POST', '/api/me/avatar', { form: imageForm({}, 'avatar', [{ bytes: pngBytes, name: 'v.png' }]) })).body.image;
+  // Sign-up accepts an `image` field, so an attacker can start out pointing at someone else's file.
+  const attacker = await signUp(app.url, 'penyerang@example.com', 'Penyerang', { image: victim });
 
   const hijack = await attacker.call('POST', '/api/auth/update-user', { json: { image: victim } });
   assert.equal(hijack.status, 404);

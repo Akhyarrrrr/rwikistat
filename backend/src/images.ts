@@ -35,9 +35,12 @@ export function validImage(buffer: Buffer): 'png' | 'jpg' {
   throw new HttpError(400, 'Gambar harus berupa file PNG atau JPEG yang valid (maks. 5 MB).');
 }
 
-/** Validates and stores an image, returning its public path such as `/uploads/posts/<uuid>.jpg`. */
-export async function saveImage(buffer: Buffer, folder: Folder): Promise<string> {
-  const name = `${randomUUID()}.${validImage(buffer)}`;
+/**
+ * Validates and stores an image, returning its public path such as `/uploads/posts/<ownerId>-<uuid>.jpg`.
+ * The owner prefix lets callers check whose file a stored path is before deleting it.
+ */
+export async function saveImage(buffer: Buffer, folder: Folder, ownerId: string): Promise<string> {
+  const name = `${ownerId}-${randomUUID()}.${validImage(buffer)}`;
   await mkdir(path.join(env.uploadDir, folder), { recursive: true });
   await writeFile(path.join(env.uploadDir, folder, name), buffer);
   return `/uploads/${folder}/${name}`;
