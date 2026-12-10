@@ -1,7 +1,4 @@
-const { getDefaultConfig } = require("expo/metro-config");
-const { withNativeWind } = require("nativewind/metro");
+const { getDefaultConfig } = require('expo/metro-config');
+const { withNativeWind } = require('nativewind/metro');
 
-const config = getDefaultConfig(__dirname);
-config.maxWorkers = 2;
-
-module.exports = withNativeWind(config, { input: "./global.css" });
+module.exports = withNativeWind(getDefaultConfig(__dirname), { input: './global.css' });
