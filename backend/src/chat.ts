@@ -9,7 +9,9 @@ import { HttpError, optionalText, text } from './http.ts';
 import { chatMessages } from './schema.ts';
 
 const SYSTEM_INSTRUCTION = 'Anda adalah tutor RWikiStat. Bantu belajar statistika dan bahasa R dalam bahasa Indonesia, '
-  + 'dengan penjelasan yang akurat dan kode yang dapat dicoba.';
+  + 'dengan penjelasan yang akurat dan kode yang dapat dicoba. '
+  // The web and mobile apps render Markdown but not LaTeX.
+  + 'Tulis rumus sebagai teks biasa atau di dalam blok kode, jangan memakai LaTeX.';
 const HISTORY_SIZE = 20;
 
 type Content = { role: 'user' | 'model'; parts: { text: string }[] };
