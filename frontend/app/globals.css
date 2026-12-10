@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+
+  /* RWikiStat identity: the teal R of the logo and its mint gradient. */
+  --color-teal: #00726b;
+  --color-teal-dark: #00544f;
+  --color-mint: #38b68d;
+  --color-mint-soft: #e3f4ee;
+  --color-ink: #0e2f2c;
+  --color-muted: #557370;
+  --color-paper: #f5f9f8;
+  --color-line: #d5e4e1;
+  /* The R console box inside the logo. */
+  --color-console: #132826;
+  --color-console-text: #d8efe8;
+  --color-amber: #f2b33d;
+  --color-danger: #b42318;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Shared building blocks, usable with variants (hover:, md:) like any utility. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-teal text-white hover:bg-teal-dark;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:border-teal hover:text-teal;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-mint-soft hover:text-teal;
+}
+@utility btn-danger {
+  @apply btn border border-danger/30 bg-white text-danger hover:bg-danger hover:text-white;
+}
+@utility field {
+  @apply grid gap-1.5 text-sm font-semibold;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base font-normal text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20;
+}
+@utility panel {
+  @apply rounded-2xl border border-line bg-white;
+}
+@utility notice {
+  @apply rounded-lg px-3 py-2.5 text-sm;
+}
+@utility notice-error {
+  @apply notice bg-danger/8 text-danger;
+}
+@utility notice-ok {
+  @apply notice bg-mint-soft text-teal-dark;
+}
+
+/* Book text. Chapter Markdown comes from the API. */
+.book {
+  @apply prose max-w-none prose-headings:font-semibold prose-headings:text-ink prose-a:text-teal prose-img:mx-auto prose-img:rounded-lg prose-table:text-sm prose-th:bg-paper prose-code:before:content-none prose-code:after:content-none;
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-mint);
+  --tw-prose-counters: var(--color-teal);
+}
+.book :not(pre) > code {
+  @apply rounded bg-mint-soft px-1 py-0.5 font-mono text-[0.9em] font-normal text-teal-dark;
+}
