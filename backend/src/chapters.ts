@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { eq, sql } from 'drizzle-orm';
 import { Router } from 'express';
-import type { Chapter, ChapterSummary, Progress, Section } from './api-types.ts';
+import type { Chapter, ChapterSummary, Progress, Quiz, Section } from './api-types.ts';
 import { requireUser } from './auth.ts';
 import { db } from './db.ts';
 import { env } from './env.ts';
@@ -48,12 +48,14 @@ function loadChapters(dir: string): Chapter[] {
       // Image paths in the files are relative to the chapter folder.
       const markdown = readFileSync(path.join(folder, 'index.md'), 'utf8').replaceAll('](img/', `](/content/${slug}/img/`);
       const labFile = path.join(folder, 'lab.R');
+      const quizFile = path.join(folder, 'quiz.json');
       return {
         slug,
         number: Number(slug.slice(4)),
         ...parseChapter(markdown),
         pdfUrl: `/content/${slug}/book.pdf`,
         lab: existsSync(labFile) ? readFileSync(labFile, 'utf8') : null,
+        quiz: existsSync(quizFile) ? (JSON.parse(readFileSync(quizFile, 'utf8')) as Quiz) : null,
       };
     });
 }
@@ -87,9 +89,10 @@ const progressColumns = {
   chapter: chapterProgress.chapter,
   lastSection: chapterProgress.lastSection,
   completedAt: chapterProgress.completedAt,
+  quizBest: chapterProgress.quizBest,
 };
 
-function toProgress(row: { chapter: string; lastSection: string; completedAt: Date | null }): Progress {
+function toProgress(row: Omit<Progress, 'completedAt'> & { completedAt: Date | null }): Progress {
   return { ...row, completedAt: row.completedAt?.toISOString() ?? null };
 }
 
@@ -114,6 +117,23 @@ chaptersRouter.put('/progress/:slug', requireUser, async (req, res) => {
       target: [chapterProgress.userId, chapterProgress.chapter],
       // Finishing a chapter is permanent; revisiting it later does not undo it.
       set: { lastSection, completedAt: sql`coalesce(${chapterProgress.completedAt}, ${completed ? sql`now()` : sql`null`})` },
+    })
+    .returning(progressColumns);
+  res.json(toProgress(row));
+});
+
+chaptersRouter.put('/progress/:slug/quiz', requireUser, async (req, res) => {
+  const chapter = chapterOr404(String(req.params.slug));
+  const score = req.body?.score;
+  if (!chapter.quiz || !Number.isInteger(score) || score < 0 || score > chapter.quiz.questions.length) {
+    throw new HttpError(400, 'Skor kuis tidak valid.');
+  }
+  const [row] = await db
+    .insert(chapterProgress)
+    .values({ userId: req.user.id, chapter: chapter.slug, lastSection: chapter.sections[0].id, quizBest: score })
+    .onConflictDoUpdate({
+      target: [chapterProgress.userId, chapterProgress.chapter],
+      set: { quizBest: sql`greatest(${chapterProgress.quizBest}, ${score})` },
     })
     .returning(progressColumns);
   res.json(toProgress(row));

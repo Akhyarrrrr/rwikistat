@@ -66,3 +66,22 @@ test('progress rejects a section that does not exist', async () => {
   assert.equal(status, 400);
   assert.equal(body.error, 'Bagian tidak ditemukan.');
 });
+
+test('every chapter has a five-question draft quiz with valid answers', async () => {
+  const c = client(app.url);
+  for (let n = 1; n <= 10; n++) {
+    const { body } = await c.call('GET', `/api/chapters/bab-${String(n).padStart(2, '0')}`);
+    assert.equal(body.quiz.questions.length, 5, body.slug);
+    for (const q of body.quiz.questions) assert.ok(q.answer >= 0 && q.answer < q.options.length, q.question);
+  }
+});
+
+test('the quiz keeps the best score and rejects impossible ones', async () => {
+  const c = await signUp(app.url, 'kuis@example.com');
+  assert.equal((await c.call('PUT', '/api/progress/bab-03/quiz', { json: { score: 3 } })).body.quizBest, 3);
+  assert.equal((await c.call('PUT', '/api/progress/bab-03/quiz', { json: { score: 1 } })).body.quizBest, 3);
+  const worse = await c.call('PUT', '/api/progress/bab-03/quiz', { json: { score: 6 } });
+  assert.equal(worse.status, 400);
+  assert.equal(worse.body.error, 'Skor kuis tidak valid.');
+  assert.equal((await c.call('PUT', '/api/progress/bab-03/quiz', { json: { score: '5' } })).status, 400);
+});

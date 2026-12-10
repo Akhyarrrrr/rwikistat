@@ -68,6 +68,7 @@ export const chapterProgress = pgTable('chapter_progress', {
   chapter: text('chapter').notNull(),
   lastSection: text('last_section').notNull(),
   completedAt: timestamptz('completed_at'),
+  quizBest: integer('quiz_best'),
   updatedAt: updatedAt(),
 }, (t) => [primaryKey({ columns: [t.userId, t.chapter] })]);
 

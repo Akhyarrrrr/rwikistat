@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Data 1, 4, 6, 9 punya rata-rata 5, sedangkan data 1, 4, 6, 27 punya rata-rata 9,5. Apa pelajarannya?",
+      "options": [
+        "Median sensitif terhadap pencilan",
+        "Mean sensitif terhadap pencilan",
+        "Data kedua tidak punya modus",
+        "Rata-rata selalu lebih besar dari median"
+      ],
+      "answer": 1,
+      "explanation": "Satu nilai ekstrim (27) menggeser mean jauh ke atas. Median kedua data sama-sama 5."
+    },
+    {
+      "question": "Berapa median dari data 3, 7, 1, 9, 5, 8?",
+      "options": [
+        "5",
+        "6",
+        "6,5",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "Urutkan dulu: 1, 3, 5, 7, 8, 9. Banyak data genap, jadi median = rata-rata dua data tengah = (5 + 7) / 2 = 6."
+    },
+    {
+      "question": "Menurut buku, berapa modus dari data 1, 1, 1, 3, 3, 3, 8, 8, 8?",
+      "options": [
+        "1",
+        "3",
+        "8",
+        "Tidak ada modus"
+      ],
+      "answer": 3,
+      "explanation": "Semua nilai muncul sama sering (tiga kali), jadi tidak ada nilai yang paling sering muncul."
+    },
+    {
+      "question": "Fungsi R mana yang sekaligus menampilkan minimum, Q1, median, mean, Q3, dan maksimum?",
+      "options": [
+        "`mean()`",
+        "`quantile()`",
+        "`summary()`",
+        "`range()`"
+      ],
+      "answer": 2,
+      "explanation": "`summary()` menampilkan statistik lima serangkai ditambah mean. `quantile()` tidak menampilkan mean."
+    },
+    {
+      "question": "Persentil ke-50 (P50) sama dengan...",
+      "options": [
+        "Kuartil pertama (Q1)",
+        "Desil ke-4 (D4)",
+        "Median",
+        "Kuartil ketiga (Q3)"
+      ],
+      "answer": 2,
+      "explanation": "P50 membagi data menjadi dua bagian sama besar, sama dengan median, Q2, dan D5."
+    }
+  ]
+}

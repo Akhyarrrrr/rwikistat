@@ -25,6 +25,11 @@ export type Section = { id: string; title: string; markdown: string };
 
 export type ChapterSummary = { slug: string; number: number; title: string; sectionCount: number; hasLab: boolean };
 
+export type QuizQuestion = { question: string; options: string[]; /** Index into `options`. */ answer: number; explanation: string };
+
+/** `reviewed` is false while the questions are drafts that a lecturer has not checked yet. */
+export type Quiz = { reviewed: boolean; questions: QuizQuestion[] };
+
 /** Image and PDF URLs are paths on the API, such as `/content/bab-01/img/gambar-01.png`. */
 export type Chapter = {
   slug: string;
@@ -33,10 +38,12 @@ export type Chapter = {
   pdfUrl: string;
   /** Shiny app source for the interactive lab, or null. */
   lab: string | null;
+  quiz: Quiz | null;
   sections: Section[];
 };
 
-export type Progress = { chapter: string; lastSection: string; completedAt: string | null };
+/** `quizBest` is the best quiz score so far (number of correct answers), or null if never taken. */
+export type Progress = { chapter: string; lastSection: string; completedAt: string | null; quizBest: number | null };
 
 export type PostDetail = {
   id: number;
