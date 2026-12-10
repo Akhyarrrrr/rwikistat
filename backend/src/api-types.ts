@@ -43,7 +43,7 @@ export type Chapter = {
 };
 
 /** `quizBest` is the best quiz score so far (number of correct answers), or null if never taken. */
-export type Progress = { chapter: string; lastSection: string; completedAt: string | null; quizBest: number | null };
+export type Progress = { chapter: string; lastSection: string; completedAt: string | null; quizBest: number | null; updatedAt: string };
 
 export type PostDetail = {
   id: number;

@@ -90,10 +90,11 @@ const progressColumns = {
   lastSection: chapterProgress.lastSection,
   completedAt: chapterProgress.completedAt,
   quizBest: chapterProgress.quizBest,
+  updatedAt: chapterProgress.updatedAt,
 };
 
-function toProgress(row: Omit<Progress, 'completedAt'> & { completedAt: Date | null }): Progress {
-  return { ...row, completedAt: row.completedAt?.toISOString() ?? null };
+function toProgress(row: Omit<Progress, 'completedAt' | 'updatedAt'> & { completedAt: Date | null; updatedAt: Date }): Progress {
+  return { ...row, completedAt: row.completedAt?.toISOString() ?? null, updatedAt: row.updatedAt.toISOString() };
 }
 
 chaptersRouter.get('/progress', requireUser, async (req, res) => {
@@ -116,7 +117,7 @@ chaptersRouter.put('/progress/:slug', requireUser, async (req, res) => {
     .onConflictDoUpdate({
       target: [chapterProgress.userId, chapterProgress.chapter],
       // Finishing a chapter is permanent; revisiting it later does not undo it.
-      set: { lastSection, completedAt: sql`coalesce(${chapterProgress.completedAt}, ${completed ? sql`now()` : sql`null`})` },
+      set: { lastSection, updatedAt: new Date(), completedAt: sql`coalesce(${chapterProgress.completedAt}, ${completed ? sql`now()` : sql`null`})` },
     })
     .returning(progressColumns);
   res.json(toProgress(row));
@@ -133,7 +134,7 @@ chaptersRouter.put('/progress/:slug/quiz', requireUser, async (req, res) => {
     .values({ userId: req.user.id, chapter: chapter.slug, lastSection: chapter.sections[0].id, quizBest: score })
     .onConflictDoUpdate({
       target: [chapterProgress.userId, chapterProgress.chapter],
-      set: { quizBest: sql`greatest(${chapterProgress.quizBest}, ${score})` },
+      set: { quizBest: sql`greatest(${chapterProgress.quizBest}, ${score})`, updatedAt: new Date() },
     })
     .returning(progressColumns);
   res.json(toProgress(row));
