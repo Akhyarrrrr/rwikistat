@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import WebView, { type WebViewMessageEvent } from 'react-native-webview';
 import { packagesIn, R_PAGE, WEBR_URL } from './webr';
 
-export type ROutput = { kind: 'out' | 'err'; text: string };
+type ROutput = { kind: 'out' | 'err'; text: string };
 export type RResult = { output: ROutput[]; plots: string[] };
 
 type PageMessage =

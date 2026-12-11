@@ -17,7 +17,7 @@ type Folder = 'avatars' | 'posts';
 export const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_BYTES, files: 3 } });
 
 /** Accepts only images that fully decode, judged by content rather than file name or MIME type. */
-export function validImage(buffer: Buffer): 'png' | 'jpg' {
+function validImage(buffer: Buffer): 'png' | 'jpg' {
   try {
     if (buffer.subarray(0, 8).equals(PNG_SIGNATURE)) {
       // Check the header before decoding, so a tiny file cannot claim a huge canvas.

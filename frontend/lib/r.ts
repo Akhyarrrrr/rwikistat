@@ -2,7 +2,7 @@
 // One R session is shared by every cell on the page, like a single R console.
 import type { WebR } from 'webr';
 
-export type ROutput = { kind: 'out' | 'err'; text: string };
+type ROutput = { kind: 'out' | 'err'; text: string };
 export type RResult = { output: ROutput[]; plots: string[] };
 
 const BUNDLED_PACKAGES = new Set([
@@ -21,7 +21,7 @@ let queue: Promise<unknown> = Promise.resolve();
 const installed = new Set<string>();
 
 /** Starts R once. The first call downloads about 20 MB, which the browser then caches. */
-export function startR(): Promise<WebR> {
+function startR(): Promise<WebR> {
   session ??= import('webr').then(async ({ WebR, ChannelType }) => {
     // PostMessage works without cross-origin isolation headers.
     const webR = new WebR({ channelType: ChannelType.PostMessage });

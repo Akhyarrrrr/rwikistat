@@ -16,7 +16,7 @@ const HISTORY_SIZE = 20;
 
 type Content = { role: 'user' | 'model'; parts: { text: string }[] };
 
-export async function generateReply(contents: Content[]): Promise<string> {
+async function generateReply(contents: Content[]): Promise<string> {
   if (!env.geminiKey) throw new HttpError(503, 'Tutor AI belum dikonfigurasi.');
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.geminiModel)}:generateContent`;
   const timedOut = (error: Error) => error.name === 'TimeoutError' || error.name === 'AbortError';
