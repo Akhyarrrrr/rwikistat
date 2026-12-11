@@ -1,42 +1,63 @@
 # RWikiStat
 
-Monorepo untuk RWikiStat dengan web Next.js, API Express/Firebase, dan aplikasi Expo. Tampilan web dan mobile berasal dari source asli 4.0.3. Dependensi dan koneksi lokal disesuaikan untuk menjalankan landing, menu aplikasi dengan 10 modul asli, R Compiler, Forum, Chat Bot, Profil, dan Riwayat Gambar.
+Aplikasi belajar statistika dan R berbasis 10 bab buku Prof. Hizir.
 
-## Menjalankan secara lokal
+- `backend/` — API Express + PostgreSQL
+- `frontend/` — web Next.js
+- `mobile/` — aplikasi Expo
 
-Dibutuhkan Node.js 24 dan Docker Desktop dengan mesin Linux. Dari akar repo, jalankan:
+## Menjalankan backend
 
-```powershell
-npm run setup
-npm run dev
-```
-
-`setup` memasang dependensi dari lockfile, menyiapkan emulator serta image R, dan mengisi data demo jika belum ada. `dev` menjalankan API dan web.
-
-| Layanan | Alamat lokal |
-| --- | --- |
-| Web | http://localhost:3000 |
-| API | http://localhost:8080/health |
-| Firebase Emulator UI | http://localhost:4000 |
-| Expo Metro | http://localhost:8081 |
-
-Untuk menjalankan Metro di terminal terpisah, gunakan `npm run dev:mobile`. Ponsel harus bisa mengakses laptop melalui jaringan lokal. `npm run qr:iphone` menampilkan lokasi gambar QR untuk Expo Go.
-
-Akun demo menggunakan NIM `0000000000001` (admin), `0000000000002`, atau `0000000000003` dan kata sandi `LocalDemo123!`. Format emailnya adalah NIM diikuti `@example.com`. Admin mengelola pengguna di `/verified` dan modul di `/modul`.
-
-`npm run doctor` memeriksa kesiapan layanan. Gunakan `npm run stop` agar Firebase Emulator mengekspor data ke `.local/firebase` saat berhenti normal.
-
-## Pengujian
+Butuh Node 24 dan Docker.
 
 ```powershell
-npm test
-npm --prefix frontend test
-npm --prefix frontend run build
-npm --prefix mobile test
-npm --prefix mobile run typecheck
-npm run test:integration
-node --test backend/tests/compiler.integration.js
-node --test backend/tests/lessons.integration.js
+cd backend
+copy .env.example .env   # isi BETTER_AUTH_SECRET dan GEMINI_API_KEY
+docker compose up -d     # PostgreSQL + Mailpit (kotak email: http://localhost:8025)
+npm install
+npm run dev              # API di http://localhost:8080
 ```
 
-Integrasi memerlukan layanan lokal. Chat Bot memakai konfigurasi Gemini pada `backend/.env.local`. Simpan nilai key hanya di file lokal itu. Hasil pengujian pemulihan awal Oktober tersedia di [catatan verifikasi](docs/verification-report.md).
+- `npm test`: jalankan test (perlu `docker compose up -d`).
+- `npm run make-admin -- email@contoh.com`: jadikan akun admin.
+- `npm run db:generate`: buat migrasi setelah mengubah `src/schema.ts`.
+
+Materi buku ada di `backend/content/bab-NN/`: `index.md` (teks), `lab.R` (lab Shiny), `book.pdf`, dan `img/`. Setelah mengubah file, restart API.
+
+## Menjalankan web
+
+```powershell
+cd frontend
+copy .env.example .env.local   # API_URL, default http://localhost:8080
+npm install
+npm run dev                    # http://localhost:3000
+```
+
+## Menjalankan aplikasi HP
+
+Pasang Expo Go di HP, lalu sambungkan HP ke Wi-Fi yang sama dengan laptop.
+
+```powershell
+cd mobile
+copy .env.example .env.local   # EXPO_PUBLIC_API_URL = IP laptop di jaringan, mis. http://192.168.1.10:8080
+npm install
+npm start                      # pindai QR code dengan Expo Go
+```
+
+R berjalan di HP lewat webR; pertama kali butuh unduhan sekitar 20 MB.
+
+## Deploy ke server
+
+Butuh server Linux dengan Docker dan domain yang mengarah ke server itu. Caddy mengurus HTTPS otomatis.
+
+```sh
+git clone https://github.com/Akhyarrrrr/rwikistat.git && cd rwikistat
+cp deploy/.env.example deploy/.env   # isi semua nilai
+docker compose -f deploy/compose.prod.yaml --env-file deploy/.env up -d --build
+docker compose -f deploy/compose.prod.yaml --env-file deploy/.env exec api node src/make-admin.ts email@contoh.com
+```
+
+- Update: `git pull`, lalu jalankan lagi perintah `up -d --build`. Migrasi database jalan otomatis saat API start.
+- Backup harian: pasang `deploy/backup.sh` di cron (contoh ada di dalam file). Isinya dump database dan foto upload, disalin ke `RCLONE_REMOTE`.
+- Pulihkan database: `gunzip -c db-TANGGAL.sql.gz | docker compose -f deploy/compose.prod.yaml --env-file deploy/.env exec -T db psql -U rwikistat rwikistat`.
+- Aplikasi HP versi rilis: build dengan EAS dan isi `EXPO_PUBLIC_API_URL=https://domain-kamu` di environment variable EAS.

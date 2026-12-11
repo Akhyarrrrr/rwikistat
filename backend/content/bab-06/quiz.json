@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Tiga koin seimbang dilempar bersamaan. Berapa peluang ketiganya muncul sisi gambar (GGG)?",
+      "options": [
+        "1/3",
+        "1/6",
+        "1/8",
+        "3/8"
+      ],
+      "answer": 2,
+      "explanation": "Ruang sampelnya punya 2³ = 8 hasil, dan hanya satu yang GGG."
+    },
+    {
+      "question": "Fungsi R mana yang menghitung P(X = x) untuk distribusi binomial?",
+      "options": [
+        "`pbinom()`",
+        "`dbinom()`",
+        "`rbinom()`",
+        "`qbinom()`"
+      ],
+      "answer": 1,
+      "explanation": "`dbinom()` memberi peluang tepat di x. `pbinom()` memberi peluang kumulatif P(X ≤ x)."
+    },
+    {
+      "question": "Dari 38 pendaftar, peluang seorang diterima 0,25. Berapa nilai harapan banyaknya yang diterima?",
+      "options": [
+        "0,25",
+        "7,125",
+        "38",
+        "9,5"
+      ],
+      "answer": 3,
+      "explanation": "Nilai harapan binomial μ = n · p = 38 × 0,25 = 9,5."
+    },
+    {
+      "question": "Manakah yang BUKAN sifat distribusi normal?",
+      "options": [
+        "Kurvanya simetris; mean, median, dan modus sama",
+        "Total luas di bawah kurva adalah 1",
+        "Makin besar σ, kurva makin runcing",
+        "Titik tertinggi kurva ada pada rata-rata"
+      ],
+      "answer": 2,
+      "explanation": "Kebalikannya: makin kecil σ, kurva makin runcing. σ yang besar membuat kurva melebar."
+    },
+    {
+      "question": "X berdistribusi normal dengan μ = 1000 dan σ = 100. Berapa nilai z untuk x = 1100?",
+      "options": [
+        "0,1",
+        "1",
+        "10",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "z = (x − μ) / σ = (1100 − 1000) / 100 = 1."
+    }
+  ]
+}

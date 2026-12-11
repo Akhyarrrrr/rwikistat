@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Peneliti mengukur tinggi 100 mahasiswa untuk menyimpulkan rata-rata tinggi seluruh mahasiswa USK. Ini termasuk cabang statistika apa?",
+      "options": [
+        "Statistika deskriptif",
+        "Statistika inferensial",
+        "Statistika matematis",
+        "Bukan statistika"
+      ],
+      "answer": 1,
+      "explanation": "Statistika inferensial membuat kesimpulan tentang populasi berdasarkan data sampel."
+    },
+    {
+      "question": "Nilai yang menggambarkan karakteristik sebuah populasi, misalnya rata-rata seluruh populasi, disebut...",
+      "options": [
+        "Statistik",
+        "Sampel",
+        "Parameter",
+        "Estimasi"
+      ],
+      "answer": 2,
+      "explanation": "Parameter menggambarkan populasi; statistik menggambarkan sampel."
+    },
+    {
+      "question": "Manakah contoh data diskrit?",
+      "options": [
+        "Tinggi badan",
+        "Suhu udara",
+        "Berat badan",
+        "Banyaknya mahasiswa di sebuah kelas"
+      ],
+      "answer": 3,
+      "explanation": "Data diskrit hanya dapat dinyatakan dalam jumlah tertentu (hasil membilang). Tinggi, suhu, dan berat adalah data kontinu."
+    },
+    {
+      "question": "Data yang diambil pada waktu yang sama dari populasi yang berbeda disebut data...",
+      "options": [
+        "Cross-sectional",
+        "Time series",
+        "Longitudinal",
+        "Primer"
+      ],
+      "answer": 0,
+      "explanation": "Cross-sectional = satu waktu, banyak populasi. Time series dan longitudinal diambil dari waktu ke waktu."
+    },
+    {
+      "question": "Kamu mengunduh data kemiskinan dari situs BPS untuk skripsimu. Bagi kamu, data itu adalah data...",
+      "options": [
+        "Primer",
+        "Sekunder",
+        "Longitudinal",
+        "Kontinu"
+      ],
+      "answer": 1,
+      "explanation": "Data sekunder diambil dari sumber yang sudah mengumpulkan atau mengolahnya. Data primer kamu kumpulkan sendiri dari sumber utama."
+    }
+  ]
+}
