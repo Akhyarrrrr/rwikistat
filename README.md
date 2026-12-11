@@ -45,3 +45,19 @@ npm start                      # pindai QR code dengan Expo Go
 ```
 
 R berjalan di HP lewat webR; pertama kali butuh unduhan sekitar 20 MB.
+
+## Deploy ke server
+
+Butuh server Linux dengan Docker dan domain yang mengarah ke server itu. Caddy mengurus HTTPS otomatis.
+
+```sh
+git clone https://github.com/Akhyarrrrr/rwikistat.git && cd rwikistat
+cp deploy/.env.example deploy/.env   # isi semua nilai
+docker compose -f deploy/compose.prod.yaml --env-file deploy/.env up -d --build
+docker compose -f deploy/compose.prod.yaml --env-file deploy/.env exec api node src/make-admin.ts email@contoh.com
+```
+
+- Update: `git pull`, lalu jalankan lagi perintah `up -d --build`. Migrasi database jalan otomatis saat API start.
+- Backup harian: pasang `deploy/backup.sh` di cron (contoh ada di dalam file). Isinya dump database dan foto upload, disalin ke `RCLONE_REMOTE`.
+- Pulihkan database: `gunzip -c db-TANGGAL.sql.gz | docker compose -f deploy/compose.prod.yaml --env-file deploy/.env exec -T db psql -U rwikistat rwikistat`.
+- Aplikasi HP versi rilis: build dengan EAS dan isi `EXPO_PUBLIC_API_URL=https://domain-kamu` di environment variable EAS.

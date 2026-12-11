@@ -17,3 +17,5 @@ mobile/dist*/
 **/client_*.plist
 **/GoogleService-Info.plist
 **/google-services.json
+
+deploy/backups/
