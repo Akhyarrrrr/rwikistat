@@ -2,6 +2,8 @@
 # Backs up the database and uploaded images, copies them to RCLONE_REMOTE, and keeps 14 days locally.
 # Cron, daily at 02:00:  0 2 * * * /path/to/rwikistat/deploy/backup.sh >> /var/log/rwikistat-backup.log 2>&1
 set -eu
+# Dumps hold every account, so only the owner may read them. Use an rclone crypt remote to encrypt them off the server.
+umask 077
 cd "$(dirname "$0")"
 . ./.env
 compose="docker compose -f compose.prod.yaml --env-file .env"
