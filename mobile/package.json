@@ -57,5 +57,8 @@
     "eslint-config-expo": "~58.0.4",
     "tailwindcss": "^3.4.17",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0"
   }
 }
