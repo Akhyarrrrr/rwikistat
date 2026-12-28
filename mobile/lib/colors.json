@@ -1,0 +1,15 @@
+{
+  "teal": "#00726B",
+  "teal-dark": "#00544F",
+  "mint": "#38B68D",
+  "mint-soft": "#E3F4EE",
+  "ink": "#0E2F2C",
+  "muted": "#557370",
+  "paper": "#F5F9F8",
+  "line": "#D5E4E1",
+  "white": "#FFFFFF",
+  "console": "#132826",
+  "console-text": "#D8EFE8",
+  "amber": "#F2B33D",
+  "danger": "#B42318"
+}

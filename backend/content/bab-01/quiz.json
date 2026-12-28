@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Saat mengetik `50 + 60`, R menampilkan `[1] 110`. Apa arti `[1]`?",
+      "options": [
+        "Nomor perintah yang sudah dijalankan",
+        "Indeks elemen pertama pada baris hasil itu",
+        "Jumlah angka yang dijumlahkan",
+        "Tanda bahwa hasilnya bilangan bulat"
+      ],
+      "answer": 1,
+      "explanation": "R mencetak indeks elemen pertama di awal setiap baris hasil. Gunanya terasa saat hasilnya vektor panjang yang memenuhi beberapa baris."
+    },
+    {
+      "question": "Operator mana yang dipakai buku untuk memberi nilai pada variabel?",
+      "options": [
+        "`<-`",
+        "`==`",
+        "`=>`",
+        "`:=`"
+      ],
+      "answer": 0,
+      "explanation": "`<-` adalah operator penugasan: panah yang menunjuk ke variabel yang diberi nilai, misalnya `berat <- c(60, 72, 57)`."
+    },
+    {
+      "question": "Kamu menjalankan `b <- 5`, lalu mengetik `B`. Apa yang terjadi?",
+      "options": [
+        "R menampilkan `[1] 5`",
+        "R menampilkan `[1] 0`",
+        "R menampilkan pesan error karena `B` belum didefinisikan",
+        "R otomatis mengubah `B` menjadi `b`"
+      ],
+      "answer": 2,
+      "explanation": "R bersifat case sensitive: `b` dan `B` adalah dua nama yang berbeda."
+    },
+    {
+      "question": "Fungsi apa yang menggabungkan beberapa nilai menjadi satu vektor, seperti `berat <- ...(60, 72, 57)`?",
+      "options": [
+        "`v()`",
+        "`vec()`",
+        "`join()`",
+        "`c()`"
+      ],
+      "answer": 3,
+      "explanation": "`c()` (combine) menggabungkan nilai-nilai menjadi satu vektor."
+    },
+    {
+      "question": "Apa yang dilakukan `rnorm(1000)`?",
+      "options": [
+        "Membuat urutan angka 1 sampai 1000",
+        "Menarik 1000 angka acak dari distribusi normal baku N(0,1)",
+        "Membulatkan 1000 angka",
+        "Menghitung rata-rata dari 1000 data"
+      ],
+      "answer": 1,
+      "explanation": "`rnorm` = random normal. Tanpa argumen lain, rata-ratanya 0 dan simpangan bakunya 1."
+    }
+  ]
+}

@@ -4,11 +4,11 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 export default defineConfig([
   ...nextVitals,
   {
-    files: ['app/**/*.{js,jsx,ts,tsx}', 'components/**/*.{js,jsx,ts,tsx}'],
     rules: {
-      'react-hooks/immutability': 'warn',
-      'react-hooks/set-state-in-effect': 'warn',
+      // Images come from the API (uploads, book figures) through the /uploads and /content rewrites,
+      // which next/image cannot optimize; plain <img> is intended.
+      '@next/next/no-img-element': 'off',
     },
   },
-  globalIgnores(['.next/**', 'public/monaco/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', 'next-env.d.ts']),
 ]);

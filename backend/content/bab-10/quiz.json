@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "ANOVA satu arah dipakai untuk...",
+      "options": [
+        "Menguji kesamaan rata-rata lebih dari dua populasi",
+        "Mengukur korelasi dua variabel",
+        "Menduga satu proporsi",
+        "Membandingkan dua varians saja"
+      ],
+      "answer": 0,
+      "explanation": "ANOVA menguji apakah rata-rata k populasi (k > 2) sama, sekaligus dalam satu uji."
+    },
+    {
+      "question": "Hipotesis nol dalam ANOVA satu arah adalah...",
+      "options": [
+        "Semua varians berbeda",
+        "Minimal satu rata-rata berbeda",
+        "μ₁ = μ₂ = … = μₖ",
+        "Semua rata-rata bernilai nol"
+      ],
+      "answer": 2,
+      "explanation": "H₀ menyatakan semua rata-rata perlakuan sama; H₁ menyatakan minimal ada satu yang berbeda."
+    },
+    {
+      "question": "Ada 4 kelompok dengan total 20 observasi. Berapa derajat bebas galat (error)?",
+      "options": [
+        "3",
+        "19",
+        "20",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "df error = n − k = 20 − 4 = 16. df perlakuan = k − 1 = 3, df total = n − 1 = 19."
+    },
+    {
+      "question": "Statistik F dalam tabel ANOVA dihitung dengan...",
+      "options": [
+        "F = MSTR / MSE",
+        "F = SST / SSE",
+        "F = MSE / MSTR",
+        "F = SSTR / (n − 1)"
+      ],
+      "answer": 0,
+      "explanation": "F membandingkan keragaman antar-perlakuan (MSTR) dengan keragaman dalam perlakuan (MSE)."
+    },
+    {
+      "question": "Manakah yang BUKAN asumsi ANOVA satu arah?",
+      "options": [
+        "Setiap populasi berdistribusi normal",
+        "Varians setiap populasi sama",
+        "Sampel saling bebas",
+        "Ukuran sampel tiap kelompok harus sama"
+      ],
+      "answer": 3,
+      "explanation": "Ukuran sampel boleh berbeda (rumus SSTR memakai nⱼ tiap kelompok). Normalitas, varians sama, dan kebebasan adalah asumsinya."
+    }
+  ]
+}

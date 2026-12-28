@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Statistik Θ disebut estimator tak bias dari parameter θ jika...",
+      "options": [
+        "E(Θ) = θ",
+        "Var(Θ) = 0",
+        "Θ = θ untuk setiap sampel",
+        "E(Θ) > θ"
+      ],
+      "answer": 0,
+      "explanation": "Tak bias artinya nilai harapan estimator sama dengan parameter yang diduga."
+    },
+    {
+      "question": "Di antara semua estimator tak bias, estimator yang paling efisien adalah yang...",
+      "options": [
+        "Rata-ratanya terbesar",
+        "Variansnya terkecil",
+        "Ukuran sampelnya terkecil",
+        "Selalu sama dengan parameter"
+      ],
+      "answer": 1,
+      "explanation": "Estimator paling efisien adalah estimator tak bias dengan varians terkecil."
+    },
+    {
+      "question": "Untuk selang kepercayaan 95% dengan σ diketahui, nilai z yang dipakai adalah...",
+      "options": [
+        "1,645",
+        "2,33",
+        "1,96",
+        "2,576"
+      ],
+      "answer": 2,
+      "explanation": "α = 0,05, jadi z₀,₀₂₅ = 1,96. Nilai 1,645 untuk 90% dan 2,576 untuk 99%."
+    },
+    {
+      "question": "σ populasi tidak diketahui dan sampelnya berukuran 20. Selang kepercayaan untuk μ memakai distribusi...",
+      "options": [
+        "Normal baku (z)",
+        "t dengan 20 derajat bebas",
+        "Chi-kuadrat dengan 19 derajat bebas",
+        "t dengan 19 derajat bebas"
+      ],
+      "answer": 3,
+      "explanation": "Saat σ tidak diketahui, dipakai distribusi t dengan n − 1 = 19 derajat bebas."
+    },
+    {
+      "question": "Dengan data yang sama, tingkat kepercayaan dinaikkan dari 90% menjadi 99%. Selang kepercayaannya menjadi...",
+      "options": [
+        "Lebih lebar",
+        "Lebih sempit",
+        "Sama saja",
+        "Tidak bisa dihitung"
+      ],
+      "answer": 0,
+      "explanation": "Agar lebih yakin memuat μ, selangnya harus lebih lebar (nilai kritisnya naik dari 1,645 ke 2,576)."
+    }
+  ]
+}

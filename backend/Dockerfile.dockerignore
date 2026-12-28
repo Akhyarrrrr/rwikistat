@@ -1,0 +1,6 @@
+*
+!backend/package.json
+!backend/package-lock.json
+!backend/drizzle
+!backend/content
+!backend/src

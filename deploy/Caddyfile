@@ -1,0 +1,12 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# The API, uploaded images and the book files go straight to the API; the rest is the web app.
+	@api path /api/* /uploads/* /content/*
+	handle @api {
+		reverse_proxy api:8080
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

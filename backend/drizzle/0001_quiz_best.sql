@@ -1,0 +1,1 @@
+ALTER TABLE "chapter_progress" ADD COLUMN "quiz_best" integer;

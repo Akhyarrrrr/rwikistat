@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Nilai koefisien korelasi selalu berada pada rentang...",
+      "options": [
+        "0 sampai 1",
+        "0 sampai 100",
+        "−1 sampai 1",
+        "−∞ sampai ∞"
+      ],
+      "answer": 2,
+      "explanation": "Korelasi bernilai −1 sampai 1. Tanda menunjukkan arah, besarnya menunjukkan kekuatan hubungan linear."
+    },
+    {
+      "question": "Korelasi antara jam bermain game dan nilai ujian adalah r = −0,9. Artinya...",
+      "options": [
+        "Hubungan linear positif yang lemah",
+        "Hubungan linear negatif yang kuat",
+        "Tidak ada hubungan",
+        "Bermain game pasti menyebabkan nilai turun"
+      ],
+      "answer": 1,
+      "explanation": "r dekat −1 = hubungan linear negatif yang kuat. Korelasi saja tidak membuktikan sebab-akibat."
+    },
+    {
+      "question": "Pada model Ŷ = b₀ + b₁X, koefisien b₁ menyatakan...",
+      "options": [
+        "Nilai Y saat X = 0",
+        "Perubahan rata-rata Y untuk setiap kenaikan satu satuan X",
+        "Korelasi antara X dan Y",
+        "Galat model"
+      ],
+      "answer": 1,
+      "explanation": "b₁ adalah kemiringan garis regresi. Nilai Y saat X = 0 adalah intersep b₀."
+    },
+    {
+      "question": "Fungsi R mana yang membangun model regresi linear sederhana?",
+      "options": [
+        "`lm()`",
+        "`cor()`",
+        "`plot()`",
+        "`summary()`"
+      ],
+      "answer": 0,
+      "explanation": "`lm(y ~ x, data = ...)` membuat model; `summary()` lalu menampilkan koefisien dan ujinya."
+    },
+    {
+      "question": "Diketahui r = 0,8, Sy = 10, dan Sx = 4. Berapa koefisien regresi b₁?",
+      "options": [
+        "0,32",
+        "2",
+        "3,2",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "b₁ = r · Sy / Sx = 0,8 × 10 / 4 = 2."
+    }
+  ]
+}

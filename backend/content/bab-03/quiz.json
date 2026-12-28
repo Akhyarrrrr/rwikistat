@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Rumus yang dipakai buku untuk menentukan banyaknya kelas (k) pada tabel distribusi frekuensi adalah...",
+      "options": [
+        "k = n / 2",
+        "k = 1 + 3,3 log n",
+        "k = range / n",
+        "k = √n + 1"
+      ],
+      "answer": 1,
+      "explanation": "Rumus Sturges: k = 1 + 3,3 log n, dengan n banyaknya data. Panjang kelas = range / k."
+    },
+    {
+      "question": "Dari 9 data, angka 6 muncul 1 kali. Berapa frekuensi relatifnya?",
+      "options": [
+        "1",
+        "9",
+        "0,111",
+        "0,9"
+      ],
+      "answer": 2,
+      "explanation": "Frekuensi relatif = frekuensi / banyak data = 1/9 ≈ 0,111."
+    },
+    {
+      "question": "Grafik yang tepat untuk menampilkan banyaknya mahasiswa per jurusan (data kategorik) adalah...",
+      "options": [
+        "Histogram",
+        "Grafik batang",
+        "Diagram stem-and-leaf",
+        "Boxplot"
+      ],
+      "answer": 1,
+      "explanation": "Grafik batang (`barplot()`) untuk data kategorik. Histogram, stem-and-leaf, dan boxplot untuk data numerik."
+    },
+    {
+      "question": "Pada boxplot, garis di dalam kotak menunjukkan...",
+      "options": [
+        "Mean",
+        "Modus",
+        "Kuartil ketiga (Q3)",
+        "Median"
+      ],
+      "answer": 3,
+      "explanation": "Garis tengah kotak adalah median. Tepi kotak adalah Q1 dan Q3."
+    },
+    {
+      "question": "Apa yang dihasilkan `plot(x, y, type = \"l\")`?",
+      "options": [
+        "Plot garis",
+        "Plot titik (scatterplot)",
+        "Fungsi tangga",
+        "Tidak ada plot, hanya sumbu"
+      ],
+      "answer": 0,
+      "explanation": "`type = \"l\"` artinya line. Default-nya `\"p\"` (titik), `\"s\"` fungsi tangga, dan `\"n\"` tanpa plot."
+    }
+  ]
+}

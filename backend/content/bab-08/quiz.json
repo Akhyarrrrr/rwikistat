@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Kesalahan jenis I (α) adalah...",
+      "options": [
+        "Menerima H₀ padahal H₀ salah",
+        "Menolak H₀ padahal H₀ benar",
+        "Menolak H₀ padahal H₀ salah",
+        "Salah menghitung statistik uji"
+      ],
+      "answer": 1,
+      "explanation": "Kesalahan jenis I = menolak H₀ yang benar. Menerima H₀ yang salah adalah kesalahan jenis II."
+    },
+    {
+      "question": "Peneliti ingin menguji apakah rata-rata tinggi mahasiswa kurang dari 160 cm. Rumusan hipotesis yang tepat adalah...",
+      "options": [
+        "H₀: μ ≥ 160 vs Ha: μ < 160",
+        "H₀: μ < 160 vs Ha: μ ≥ 160",
+        "H₀: μ = 160 vs Ha: μ ≠ 160",
+        "H₀: μ ≤ 160 vs Ha: μ > 160"
+      ],
+      "answer": 0,
+      "explanation": "Dugaan yang ingin dibuktikan (\"kurang dari 160\") menjadi hipotesis alternatif; ini uji satu arah ke kiri."
+    },
+    {
+      "question": "Kapan uji t dipakai sebagai pengganti uji z untuk nilai tengah?",
+      "options": [
+        "Saat sampel sangat besar",
+        "Saat varians populasi tidak diketahui",
+        "Saat data berupa kategori",
+        "Saat ada lebih dari dua kelompok"
+      ],
+      "answer": 1,
+      "explanation": "Uji z dipakai saat varians populasi diketahui; uji t saat varians populasi tidak diketahui dan diduga dari sampel."
+    },
+    {
+      "question": "Hasil uji memberikan p-value = 0,03 dengan α = 0,05. Keputusannya adalah...",
+      "options": [
+        "Terima H₀",
+        "Tolak H₀",
+        "Ulangi dengan α = 0,01",
+        "Tidak bisa diputuskan"
+      ],
+      "answer": 1,
+      "explanation": "p-value < α berarti H₀ ditolak pada taraf nyata 5%."
+    },
+    {
+      "question": "Nilai 20 mahasiswa diukur sebelum dan sesudah mengikuti pelatihan. Uji yang tepat untuk membandingkannya adalah...",
+      "options": [
+        "Uji dua sampel dengan varians sama",
+        "Uji z satu sampel",
+        "Uji t berpasangan",
+        "ANOVA satu arah"
+      ],
+      "answer": 2,
+      "explanation": "Sebelum dan sesudah diukur pada orang yang sama, jadi datanya berpasangan: `t.test(sesudah, sebelum, paired = TRUE)`."
+    }
+  ]
+}
