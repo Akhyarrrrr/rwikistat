@@ -3,9 +3,20 @@ updates:
   - package-ecosystem: npm
     directory: /backend
     schedule: { interval: weekly }
+    ignore:
+      # Follows the Node version the apps run on.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly }
+    ignore:
+      # Follows the Node version the apps run on.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint does not support TypeScript 7 yet.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /mobile
     schedule: { interval: weekly }
@@ -15,6 +26,18 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-native*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # The Expo SDK sets the React version.
+      - dependency-name: "react"
+      - dependency-name: "@types/react"
+      # NativeWind 4 needs Tailwind 3.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      # Follows the Node version the apps run on.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint does not support TypeScript 7 yet.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
