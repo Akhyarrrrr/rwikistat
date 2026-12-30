@@ -35,8 +35,12 @@ updates:
         update-types: ["version-update:semver-major"]
       # The Expo SDK sets the versions of these.
       - dependency-name: "react-native*"
+      - dependency-name: "@react-native-async-storage/async-storage"
       - dependency-name: "react"
       - dependency-name: "@types/react"
+      # Linting fails with eslint-config-expo 58 on ESLint 10.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
       # The Expo Babel preset uses Babel 7.
       - dependency-name: "@babel/core"
         update-types: ["version-update:semver-major"]
