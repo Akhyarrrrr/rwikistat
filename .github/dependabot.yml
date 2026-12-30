@@ -3,6 +3,9 @@ updates:
   - package-ecosystem: npm
     directory: /backend
     schedule: { interval: weekly }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
     ignore:
       # Follows the Node version the apps run on.
       - dependency-name: "@types/node"
@@ -10,6 +13,9 @@ updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
     ignore:
       # Follows the Node version the apps run on.
       - dependency-name: "@types/node"
@@ -20,15 +26,20 @@ updates:
   - package-ecosystem: npm
     directory: /mobile
     schedule: { interval: weekly }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
     # Expo SDK upgrades move many packages together; do them by hand with `npx expo install --fix`.
     ignore:
       - dependency-name: "expo*"
         update-types: ["version-update:semver-major"]
+      # The Expo SDK sets the versions of these.
       - dependency-name: "react-native*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      # The Expo SDK sets the React version.
       - dependency-name: "react"
       - dependency-name: "@types/react"
+      # The Expo Babel preset uses Babel 7.
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
       # NativeWind 4 needs Tailwind 3.
       - dependency-name: "tailwindcss"
         update-types: ["version-update:semver-major"]
